@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantShield MultCore — 100% Automated Multi-Asset Quantitative Ecosystem</title>
+  <meta name="description" content="100% automated multi-asset quantitative trading ecosystem with 6 independent engines across 5 global markets. Fixed 1.50% server-side Stop Loss. Zero Martingale, Zero Grid, Zero Overnight Risk." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            slatecard: '#0F172A',
+            emeraldbrand: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070B14;
+      color: #E2E8F0;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .glow-emerald {
+      box-shadow: 0 0 42px -12px rgba(16, 185, 129, 0.48);
+    }
+    .mt5-chart-bg {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(7, 11, 20, 0.98) 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-slate-800/80 bg-[#070B14]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <!-- Minimalist Geometric Shield + 6 Core Nodes -->
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="QuantShield MultCore Logo">
+          <path d="M24 4L40 10V23C40 33.4 33.1 41.7 24 44C14.9 41.7 8 33.4 8 23V10L24 4Z" fill="#0F172A" stroke="#10B981" stroke-width="2.2"/>
+          <path d="M24 12L33 17.2V27.6L24 32.8L15 27.6V17.2L24 12Z" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.2"/>
+          <line x1="24" y1="12" x2="24" y2="32.8" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+          <line x1="15" y1="17.2" x2="33" y2="27.6" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+          <line x1="33" y1="17.2" x2="15" y2="27.6" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+          <circle cx="24" cy="12" r="2.2" fill="#10B981"/>
+          <circle cx="33" cy="17.2" r="2.2" fill="#34D399"/>
+          <circle cx="33" cy="27.6" r="2.2" fill="#10B981"/>
+          <circle cx="24" cy="32.8" r="2.2" fill="#34D399"/>
+          <circle cx="15" cy="27.6" r="2.2" fill="#10B981"/>
+          <circle cx="15" cy="17.2" r="2.2" fill="#34D399"/>
+          <circle cx="24" cy="22.4" r="3" fill="#F8FAFC"/>
+        </svg>
+        <div class="leading-tight">
+          <div class="font-bold tracking-wider text-white text-sm sm:text-base">QUANTSHIELD</div>
+          <div class="font-mono text-[10px] tracking-[0.28em] text-emerald-400 uppercase">MULTCORE</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#audit" class="hover:text-emerald-400 transition" data-i18n="nav_audit">5-Year Audit</a>
+        <a href="#ecosystem" class="hover:text-emerald-400 transition" data-i18n="nav_eco">6 Engines</a>
+        <a href="#crises" class="hover:text-emerald-400 transition" data-i18n="nav_crises">Crisis Proof</a>
+        <a href="#calculator" class="hover:text-emerald-400 transition" data-i18n="nav_calc">Calculator</a>
+        <a href="#governance" class="hover:text-emerald-400 transition" data-i18n="nav_live">Live &amp; 3 Steps</a>
+        <a href="#ai-audit" class="hover:text-emerald-400 transition" data-i18n="nav_ai">AI Audit</a>
+        <a href="#faq" class="hover:text-emerald-400 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="langToggle" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-md border border-slate-700 bg-slate-900/90 font-mono text-xs font-semibold text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition" title="Switch language / Mudar idioma">
+          PT-BR
+        </button>
+        <a href="#subscribe" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20" data-i18n="nav_cta">
+          Subscribe on MQL5
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO (ABOVE THE FOLD) -->
+  <section id="top" class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 overflow-hidden grid-bg">
+    <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 font-mono text-xs mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="hero_badge">6 ENGINES · 5 MARKETS · HARD 1.50% SL · ZERO MARTINGALE · ZERO OVERNIGHT</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6" data-i18n="hero_title">
+          100% Automated Quantitative Ecosystem.<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Zero Martingale. Zero Grid. Zero Overnight Risk.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed mb-9" data-i18n="hero_sub">
+          100% automated Copy Trading grounded in classic price mechanics and mathematical risk management. <strong>QuantShield MultCore</strong> unites 6 independent engines across Nasdaq, DAX, Gold, Bitcoin, and USDCAD — validated over 5 years on MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, 50 ms latency) and verified live via MQL5 Signals and Myfxbook.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <a href="#subscribe" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base transition glow-emerald flex items-center justify-center gap-2" data-i18n="hero_cta_primary">
+            View Official MQL5 Signal →
+          </a>
+          <a href="#ai-audit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-slate-700 bg-slate-900/85 hover:border-emerald-500/60 text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2" data-i18n="hero_cta_secondary">
+            Download PDF &amp; Audit With Your AI ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 KPI CARDS -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto mb-10">
+        <div class="glass rounded-2xl p-5 text-center">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-400" data-i18n="kpi1_val">t = 6.99</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-semibold mt-1" data-i18n="kpi1_title">Proof Against Luck</div>
+          <div class="font-mono text-[11px] text-slate-400 mt-0.5" data-i18n="kpi1_sub">3,696 Real-Tick Trades</div>
+        </div>
+        <div class="glass rounded-2xl p-5 text-center">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-white" data-i18n="kpi2_val">3.09</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-semibold mt-1" data-i18n="kpi2_title">Quarterly Sharpe</div>
+          <div class="font-mono text-[11px] text-slate-400 mt-0.5" data-i18n="kpi2_sub">18 / 20 Positive Quarters</div>
+        </div>
+        <div class="glass rounded-2xl p-5 text-center">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-400">10 / 10</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-semibold mt-1" data-i18n="kpi3_title">Positive Semesters</div>
+          <div class="font-mono text-[11px] text-slate-400 mt-0.5" data-i18n="kpi3_sub">5/5 Years · 47/60 Months</div>
+        </div>
+        <div class="glass rounded-2xl p-5 text-center">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-white" data-i18n="kpi4_val">$0.00</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-semibold mt-1" data-i18n="kpi4_title">Overnight Swap Risk</div>
+          <div class="font-mono text-[11px] text-slate-400 mt-0.5" data-i18n="kpi4_sub">100% Intraday · 1.50% SL</div>
+        </div>
+      </div>
+
+      <!-- IMPACT CHECKLIST -->
+      <div class="glass rounded-2xl p-6 sm:p-8 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3.5 text-sm text-slate-300">
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+            <span data-i18n="chk1"><strong>100% Automated Copy Trading:</strong> connect your account, set your capital, and let statistics work — zero manual execution.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+            <span data-i18n="chk2"><strong>24/7 Dedicated VPS (Zero Human Intervention):</strong> 100% algorithmic execution (<em>100% Algo Trading</em>) faithfully replicating the Strategy Tester audited code.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+            <span data-i18n="chk3"><strong>Zero Martingale, Grid, or Averaging Down:</strong> lot sizes never double on losses. Every trade uses strict 1.50% mathematical sizing.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+            <span data-i18n="chk4"><strong>Pure Intraday (Zero Overnight Gaps):</strong> 100% of trades close before daily market close — never wake up to an account-destroying gap.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+            <span data-i18n="chk5"><strong>Extreme-Event Shielding:</strong> hard server-side Stop Loss on every order, max-spread filters, and US/EU holiday calendars.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+            <span data-i18n="chk6"><strong>5-Year Consistency (2022–2026):</strong> 5/5 positive years (worst year: +119.3%), 10/10 positive semesters, and 78.3% positive months.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+            <span data-i18n="chk7"><strong>Passed Both Global Quant Tests:</strong> t-stat = 6.99 (structural edge over chance) and Quarterly Sharpe = 3.09 (institutional grade).</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+            <span data-i18n="chk8"><strong>Institutional Governance:</strong> Weekly &amp; Monthly Adherence Reports verifying live performance, 100% code fidelity, and statistical bands.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CONSOLIDATED PORTFOLIO CURVE (ALL 6 ROBOTS TOGETHER) + 2 GLOBAL QUANT TESTS -->
+  <section id="audit" class="py-20 border-t border-slate-800/70 bg-slate-950/55">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="audit_tag">CONSOLIDATED PORTFOLIO · ALL 6 ROBOTS WORKING TOGETHER</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3" data-i18n="audit_title">Official QuantShield MultCore Ecosystem Curve (2022–2026)</h2>
+        <p class="text-slate-400 text-sm sm:text-base" data-i18n="audit_sub">
+          Combined performance of 3,696 real-tick trades executed across all 6 engines in parallel (fixed linear 1.50% risk per 1R, eliminating compounding distortion). Toggle between the full 60-month curve (MT5 report style) and quarterly view.
+        </p>
+      </div>
+
+      <!-- Large Consolidated Chart -->
+      <div class="glass mt5-chart-bg rounded-2xl p-6 mb-10 border-emerald-500/25">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="curve_title">Consolidated Growth Curve — 6 Integrated Engines (+796.4% / +530.91R)</h3>
+            <p class="text-xs text-slate-400 font-mono mt-0.5">MT5 Strategy Tester · Every Tick Based on Real Ticks (Exness · 50 ms) · 01/2022 – 12/2026</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <button onclick="setMainChartView('monthly')" id="btnViewMonthly" class="px-3 py-1.5 rounded-lg border border-emerald-500 bg-emerald-500/20 text-emerald-300 font-semibold transition" data-i18n="btn_monthly">Monthly (60m)</button>
+            <button onclick="setMainChartView('quarterly')" id="btnViewQuarterly" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 transition" data-i18n="btn_quarterly">Quarterly (20q)</button>
+            <button onclick="setMainChartUnit('pct')" id="btnUnitPct" class="px-3 py-1.5 rounded-lg border border-emerald-500 bg-emerald-500/20 text-emerald-300 font-semibold transition">%</button>
+            <button onclick="setMainChartUnit('r')" id="btnUnitR" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 transition">R</button>
+          </div>
+        </div>
+        <div class="h-80 sm:h-96">
+          <canvas id="portfolioMainChart"></canvas>
+        </div>
+      </div>
+
+      <!-- The 2 Global Quantitative Robustness Tests -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div class="glass rounded-2xl p-6 border-emerald-500/25">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold" data-i18n="t1_tag">GLOBAL TEST 1 · PROOF AGAINST LUCK</span>
+            <span class="font-mono text-2xl font-extrabold text-emerald-400" data-i18n="t1_val">t = 6.99</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="t1_title">Institutional-Grade Statistical Significance</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="t1_desc">
+            In quantitative finance, a <em>t-statistic</em> above <strong>2.0</strong> confirms statistical significance (&lt;5% chance of luck) and above <strong>3.0</strong> is institutional standard. QuantShield MultCore achieved <strong>6.99</strong> across <strong>3,696 trades</strong> — proving mathematically that the edge is structural.
+          </p>
+        </div>
+        <div class="glass rounded-2xl p-6 border-sky-500/25">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs uppercase tracking-wider text-sky-400 font-semibold" data-i18n="t2_tag">GLOBAL TEST 2 · RISK-ADJUSTED EFFICIENCY</span>
+            <span class="font-mono text-2xl font-extrabold text-sky-400" data-i18n="t2_val">3.09</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="t2_title">Quarterly Sharpe Above Global Quant Fund Benchmarks</h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="t2_desc">
+            The Sharpe Ratio measures return delivered per unit of volatility assumed. A Sharpe above <strong>2.0</strong> already ranks among top global funds; QuantShield MultCore delivered <strong>3.09</strong> quarterly, reflecting shallow drawdowns and rapid recoveries.
+          </p>
+        </div>
+      </div>
+
+      <!-- Year-by-Year Table + Radical Transparency Box -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+        <div class="lg:col-span-8 glass rounded-2xl p-6 overflow-x-auto">
+          <h3 class="text-base sm:text-lg font-bold text-white mb-4" data-i18n="yearly_title">Official Audited Year-by-Year Table (2022–2026)</h3>
+          <table class="w-full text-xs sm:text-sm font-mono">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 text-[11px] uppercase">
+                <th class="py-2.5 text-left" data-i18n="col_year">Year</th>
+                <th class="py-2.5 text-right">Trades</th>
+                <th class="py-2.5 text-right text-emerald-400" data-i18n="col_lin">Linear Return</th>
+                <th class="py-2.5 text-right" data-i18n="col_s1">1st Sem.</th>
+                <th class="py-2.5 text-right" data-i18n="col_s2">2nd Sem.</th>
+                <th class="py-2.5 text-center" data-i18n="col_q">Pos. Qtrs</th>
+              </tr>
+            </thead>
+            <tbody id="yearlyBody" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+
+        <div class="lg:col-span-4 glass rounded-2xl p-6 border-amber-500/30 bg-amber-500/[0.03] flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 font-mono text-[11px] font-semibold mb-3" data-i18n="honest_badge">
+              RADICAL TRANSPARENCY · LIVE REALITY
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="honest_title">What to Expect in Live Markets</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4" data-i18n="honest_desc">
+              Live trading always introduces extra slippage, news spreads, and regime shifts. We explicitly model a <strong>realistic -35% to -50% haircut</strong> on gross backtest averages.
+            </p>
+          </div>
+          <div class="space-y-2.5 font-mono text-xs border-t border-slate-800 pt-4">
+            <div class="flex justify-between items-baseline gap-3">
+              <span class="text-slate-400" data-i18n="honest_m1">Backtest Avg (Linear):</span>
+              <span class="text-slate-200 shrink-0 text-right" data-i18n="honest_v1">+13.27% / mo</span>
+            </div>
+            <div class="flex justify-between items-baseline gap-3">
+              <span class="text-slate-400" data-i18n="honest_m2">Realistic Range (-35% to -50%):</span>
+              <span class="text-emerald-400 font-bold shrink-0 text-right" data-i18n="honest_v2">+6.6% to +8.6% / mo</span>
+            </div>
+            <div class="flex justify-between items-baseline gap-3">
+              <span class="text-slate-400" data-i18n="honest_m3">Worst Historical Month (Oct/22):</span>
+              <span class="text-rose-400 font-bold shrink-0 text-right" data-i18n="honest_v3">-20.9%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 60-Month Heatmap -->
+      <div class="glass rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="heat_title">Full 60-Month Audited Heatmap (Ecosystem · Fixed 1.50% Risk)</h3>
+            <p class="text-xs text-slate-400" data-i18n="heat_sub">47 positive months (78.3%) · 13 negative months — every single losing month transparently disclosed.</p>
+          </div>
+          <span class="font-mono text-xs text-slate-400" data-i18n="heat_span">Jan 2022 — Dec 2026*</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-center font-mono text-xs border-separate border-spacing-1">
+            <thead id="heatmapHead">
+              <tr class="text-slate-400">
+                <th class="py-2 text-left pl-2">Year</th>
+                <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+                <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+                <th class="text-right pr-2 text-white">Total</th>
+              </tr>
+            </thead>
+            <tbody id="heatmapBody"></tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3" data-i18n="heat_foot">*Dec 2026 reflects real-tick data consolidated through Dec 11, 2026 (5-year audit freeze date).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WHY 80% BLOW UP + THE 4 RISKS OF TYPICAL COPY TRADING -->
+  <section id="reliability" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="trap_tag">BUILT TO LAST · ANTI-BLOWUP ENGINEERING</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4" data-i18n="trap_title">5 Green Reliability Bars vs. The Grid/Martingale Trap</h2>
+        <p class="text-slate-400 text-sm sm:text-base" data-i18n="trap_sub">
+          Most top-ranked retail signals fabricate smooth curves for a few months using hidden Grid or Martingale — until a single extreme trend wipes out subscriber equity. QuantShield MultCore is engineered in the exact opposite direction.
+        </p>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="glass rounded-2xl overflow-hidden max-w-5xl mx-auto mb-14">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-900/90 text-xs uppercase font-mono">
+                <th class="py-4 px-5 text-slate-400" data-i18n="tbl_metric">Safeguard / Metric</th>
+                <th class="py-4 px-5 text-emerald-400">QuantShield MultCore</th>
+                <th class="py-4 px-5 text-rose-400" data-i18n="tbl_retail">Typical Retail Grid / Gold Signal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 text-sm">
+              <tr>
+                <td class="py-4 px-5 font-medium text-slate-200" data-i18n="cmp_r1_k">Stop Loss Protection</td>
+                <td class="py-4 px-5 text-emerald-300 font-medium" data-i18n="cmp_r1_v1">Hard server-side SL on EVERY order (fixed 1.50%)</td>
+                <td class="py-4 px-5 text-rose-300/90" data-i18n="cmp_r1_v2">No SL or hidden 50–100% emergency stop</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-medium text-slate-200" data-i18n="cmp_r2_k">Equity vs. Balance Curve</td>
+                <td class="py-4 px-5 text-emerald-300 font-medium" data-i18n="cmp_r2_v1">Equity tracks Balance tightly — zero hidden floating loss</td>
+                <td class="py-4 px-5 text-rose-300/90" data-i18n="cmp_r2_v2">Deep underwater equity spikes masked behind green balance</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-medium text-slate-200" data-i18n="cmp_r3_k">Position Scaling</td>
+                <td class="py-4 px-5 text-emerald-300 font-medium" data-i18n="cmp_r3_v1">Pyramids ONLY into winning trends (+1R / +2R)</td>
+                <td class="py-4 px-5 text-rose-300/90" data-i18n="cmp_r3_v2">Averages down &amp; doubles lots into losing positions</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-medium text-slate-200" data-i18n="cmp_r4_k">True Diversification</td>
+                <td class="py-4 px-5 text-emerald-300 font-medium" data-i18n="cmp_r4_v1">6 uncorrelated engines across 5 markets &amp; 2 regimes</td>
+                <td class="py-4 px-5 text-rose-300/90" data-i18n="cmp_r4_v2">Single-asset concentration (100% Gold or EURUSD)</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-medium text-slate-200" data-i18n="cmp_r5_k">Overnight &amp; Gap Exposure</td>
+                <td class="py-4 px-5 text-emerald-300 font-medium" data-i18n="cmp_r5_v1">100% Intraday flat before close ($0.00 swap)</td>
+                <td class="py-4 px-5 text-rose-300/90" data-i18n="cmp_r5_v2">Holds losing baskets for days/weeks paying heavy swap</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-medium text-slate-200" data-i18n="cmp_r6_k">Transparency &amp; Audit</td>
+                <td class="py-4 px-5 text-emerald-300 font-medium" data-i18n="cmp_r6_v1">Exposes worst month (-20.9%), -35%/-50% haircut &amp; AI PDF</td>
+                <td class="py-4 px-5 text-rose-300/90" data-i18n="cmp_r6_v2">Cherry-picked 3-month screenshots &amp; hype claims</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- The 4 Hidden Risks of Typical Copy Trading -->
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-8">
+          <h3 class="text-2xl font-bold text-white" data-i18n="r4_title">The 4 Hidden Risks of Typical Copy Trading — and How We Eliminate Each</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="glass rounded-2xl p-6">
+            <div class="text-xs font-mono text-rose-400 uppercase mb-1" data-i18n="r4_1_bad">Risk 1 · Depending on an unknown human trader</div>
+            <div class="text-base font-bold text-white mb-2" data-i18n="r4_1_q">What if the operator slips up, travels, quits, or disappears?</div>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="r4_1_good">
+              <strong class="text-emerald-400">QuantShield Solution:</strong> 100% Algorithmic execution (<em>100% Algo Trading</em>). Zero human button-clicking required to open, protect, or close trades.
+            </p>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <div class="text-xs font-mono text-rose-400 uppercase mb-1" data-i18n="r4_2_bad">Risk 2 · Fragile home setup</div>
+            <div class="text-base font-bold text-white mb-2" data-i18n="r4_2_q">Power outages, residential Wi-Fi drops, or turned-off PCs.</div>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="r4_2_good">
+              <strong class="text-emerald-400">QuantShield Solution:</strong> Dedicated 24/7 high-availability Windows Server VPS executing every entry and daily close with automated telemetry.
+            </p>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <div class="text-xs font-mono text-rose-400 uppercase mb-1" data-i18n="r4_3_bad">Risk 3 · Emotional strategy drift</div>
+            <div class="text-base font-bold text-white mb-2" data-i18n="r4_3_q">Traders deleting stops or breaking rules on a bad day.</div>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="r4_3_good">
+              <strong class="text-emerald-400">QuantShield Solution:</strong> Immutable code + Weekly &amp; Monthly Adherence Reports proving 100% compliance with audited rules.
+            </p>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <div class="text-xs font-mono text-rose-400 uppercase mb-1" data-i18n="r4_4_bad">Risk 4 · Unverified marketing claims</div>
+            <div class="text-base font-bold text-white mb-2" data-i18n="r4_4_q">Praising a robot without opening real historical data.</div>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="r4_4_good">
+              <strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on MQL5 &amp; Myfxbook.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ECOSYSTEM: THE 6 ENGINES + INDIVIDUAL MT5 BACKTEST CHARTS -->
+  <section id="ecosystem" class="py-20 border-t border-slate-800/70 bg-slate-950/55">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="arch_tag">ECOSYSTEM ARCHITECTURE · 6 ENGINES ACROSS 2 REGIMES</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3" data-i18n="arch_title">Classic, Timeless Strategies — Every Engine Individually Audited</h2>
+          <p class="text-slate-400 text-sm sm:text-base" data-i18n="arch_note">
+            No fragile black boxes or "magic AI" buzzwords. We pair independent Trend/Breakout engines with Mean-Reversion/Liquidity engines. Below are the actual 5-year equity curves (2022–2026) rendered from official MT5 Strategy Tester logs (Real Ticks · 50 ms) for each of the 6 robots.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs text-emerald-300 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span data-i18n="mt5_badge">MT5 Real Ticks · 2022–2026 · 1.50% Fixed Risk</span>
+        </div>
+      </div>
+
+      <!-- Grid with the 6 Robots and their Individual MT5-style Charts -->
+      <div id="enginesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"></div>
+
+      <!-- Engine Contribution Bar Chart -->
+      <div class="glass rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-white" data-i18n="ea_chart_title">Audited Ecosystem Contribution by Engine (Total: +530.91R)</h3>
+            <p class="text-xs text-slate-400" data-i18n="ea_chart_sub">All 6 engines are independently profitable across 5 full years — zero dependence on a single lucky asset.</p>
+          </div>
+          <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" data-i18n="ea_corr_badge">QS-01 vs QS-06 Correlation: -0.111 (Shield Effect)</span>
+        </div>
+        <div class="h-64">
+          <canvas id="eaBarChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CRISIS RESILIENCE (THE 2 LARGEST DRAWDOWN EPISODES IN 5 YEARS) -->
+  <section id="crises" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="cr_tag">STRESS TEST · REAL CRISIS RESILIENCE</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3" data-i18n="cr_title">The 2 Largest Drawdown Episodes in 5 Years (and How the System Responded)</h2>
+        <p class="text-slate-400 text-sm sm:text-base" data-i18n="cr_sub">
+          Every honest system has losing periods. What separates an institutional portfolio from a ticking time bomb is strict loss containment and fast recovery without ever doubling lots.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
+        <!-- Episode 1 -->
+        <div class="glass rounded-2xl p-7 border-rose-500/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-rose-500/15 text-rose-300 font-semibold" data-i18n="ep1_badge">EPISODE 1 · WORST SINGLE MONTH</span>
+              <span class="font-mono text-lg font-bold text-rose-400" data-i18n="ep1_dd">-20.9%</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3" data-i18n="ep1_title">October 2022 — Nasdaq Bear Market Bottom</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4" data-i18n="ep1_what">
+              <strong>What happened:</strong> October 2022 marked the extreme bottom of the Federal Reserve rate-hike cycle and peak US inflation, triggering a rare cluster of false breakouts across global indices — a once-in-5-years event.
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ep1_resp">
+              <strong class="text-emerald-400">How QuantShield responded:</strong> Without doubling lots or changing a single line of code, the ecosystem absorbed the hit and delivered <strong class="text-emerald-400">+42.4%</strong> the very next month (<strong>Nov 2022</strong>) — recovering &gt;2x in 30 days and closing 2022 at <strong>+130.7%</strong>.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between font-mono text-xs">
+            <span class="text-rose-400" data-i18n="ep1_s1">Oct 2022: -20.9%</span>
+            <span class="text-slate-500">→</span>
+            <span class="text-emerald-400 font-bold" data-i18n="ep1_s2">Nov 2022: +42.4%</span>
+            <span class="text-slate-500">→</span>
+            <span class="text-white font-bold" data-i18n="ep1_s3">2022 Total: +130.7%</span>
+          </div>
+        </div>
+
+        <!-- Episode 2 -->
+        <div class="glass rounded-2xl p-7 border-amber-500/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 font-semibold" data-i18n="ep2_badge">EPISODE 2 · PROLONGED CHOP</span>
+              <span class="font-mono text-lg font-bold text-amber-400" data-i18n="ep2_dd">-18.1%</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3" data-i18n="ep2_title">April to July 2023 — Tight Index Consolidation</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4" data-i18n="ep2_what">
+              <strong>What happened:</strong> From April through July 2023, major global indices locked into a prolonged tight sideways range, accumulating -18.1% across the window (including Q2 2023 at -11.6%).
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ep2_resp">
+              <strong class="text-emerald-400">How QuantShield responded:</strong> Mean-reversion and liquidity engines cushioned the chop; once directional flow returned in August, the ecosystem accelerated strongly, posted zero negative semesters, and closed 2023 at <strong class="text-emerald-400">+142.9%</strong>.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between font-mono text-xs">
+            <span class="text-amber-400" data-i18n="ep2_s1">Apr–Jul 23: -18.1%</span>
+            <span class="text-slate-500">→</span>
+            <span class="text-emerald-400 font-bold" data-i18n="ep2_s2">Aug–Nov 23: +61.4%</span>
+            <span class="text-slate-500">→</span>
+            <span class="text-white font-bold" data-i18n="ep2_s3">2023 Total: +142.9%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE CAPITAL CALCULATOR -->
+  <section id="calculator" class="py-20 border-t border-slate-800/70 bg-slate-950/55">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="calc_tag">REALISTIC EXPECTATION SIMULATOR</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3" data-i18n="calc_title">Capital &amp; Subscription Efficiency Calculator</h2>
+        <p class="text-slate-400 text-sm sm:text-base" data-i18n="calc_sub">
+          Simulate QuantShield MultCore live performance after applying conservative -35% to -65% haircuts on historical averages — and see how modest the fixed monthly subscription is.
+        </p>
+      </div>
+
+      <div class="glass rounded-2xl p-6 sm:p-8 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="text-sm font-medium text-slate-300" data-i18n="calc_cap_lbl">Starting Broker Equity (USD)</label>
+              <span id="capDisplay" class="font-mono text-lg font-bold text-emerald-400">$3,000</span>
+            </div>
+            <input id="capSlider" type="range" min="1000" max="25000" step="500" value="3000" oninput="updateCalc()" class="w-full accent-emerald-500 cursor-pointer" />
+            <div class="flex justify-between font-mono text-[11px] text-slate-500 mt-1">
+              <span>$1,000</span>
+              <span>$5,000</span>
+              <span>$15,000</span>
+              <span>$25,000</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="calc_scen_lbl">Live Execution Haircut Scenario</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setHaircut(0.65)" id="btnH65" class="haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-slate-700 bg-slate-900 text-slate-300 transition">
+                -65%<br/><span class="text-[10px] text-slate-400" data-i18n="hc_ultra">Ultra Safe</span>
+              </button>
+              <button onclick="setHaircut(0.50)" id="btnH50" class="haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold transition">
+                -50%<br/><span class="text-[10px] text-emerald-400/80" data-i18n="hc_base">Base Live</span>
+              </button>
+              <button onclick="setHaircut(0.35)" id="btnH35" class="haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-slate-700 bg-slate-900 text-slate-300 transition">
+                -35%<br/><span class="text-[10px] text-slate-400" data-i18n="hc_opt">Optimal</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="text-sm font-medium text-slate-300" data-i18n="calc_fee_lbl">MQL5 Signal Subscription</label>
+              <span id="feeDisplay" class="font-mono text-sm font-bold text-white">$30 / mo</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+              <button onclick="setFee(30)" id="fee30" class="fee-btn py-1.5 rounded border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold" data-i18n="fbtn_1">$30 Tier 1</button>
+              <button onclick="setFee(39)" id="fee39" class="fee-btn py-1.5 rounded border border-slate-700 bg-slate-900 text-slate-300" data-i18n="fbtn_2">$39 Tier 2</button>
+              <button onclick="setFee(49)" id="fee49" class="fee-btn py-1.5 rounded border border-slate-700 bg-slate-900 text-slate-300" data-i18n="fbtn_3">$49 Tier 3</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o1">Est. Monthly Return (After Haircut)</div>
+            <div id="outMonthlyPct" class="font-mono text-2xl font-bold text-emerald-400">+6.64%</div>
+            <div id="outMonthlyUsd" class="font-mono text-sm text-slate-300 mt-1">~$199 / month</div>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o2">Est. 12-Month Net Profit (Linear)</div>
+            <div id="outYearlyUsd" class="font-mono text-2xl font-bold text-white">+$2,029</div>
+            <div id="outYearlyNetNote" class="font-mono text-xs text-slate-400 mt-1">After $360/yr signal fee</div>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o3">Monthly Fee % of Equity</div>
+            <div id="outFeePct" class="font-mono text-2xl font-bold text-sky-400">1.00%</div>
+            <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="calc_o3_sub">Shrinks as equity grows</div>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900/90 border border-rose-500/20">
+            <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o4">Stress Drawdown Buffer (-21%)</div>
+            <div id="outStressDd" class="font-mono text-2xl font-bold text-rose-400">-$630</div>
+            <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="calc_o4_sub">Must be comfortable holding</div>
+          </div>
+          <div class="sm:col-span-2 text-[11px] text-slate-500 leading-relaxed" data-i18n="calc_disc">
+            Illustrative simulation based on 2022–2026 MT5 real-tick averages adjusted by the selected haircut. Actual monthly outcomes fluctuate significantly (including losing months). Past results do not guarantee future performance.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. LIVE ADHERENCE REPORTS + CLOUD VPS + 3-STEP ACTIVATION -->
+  <section id="governance" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="live_tag">EXCLUSIVE EDGE · LIVE GOVERNANCE</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="live_title">Weekly &amp; Monthly Adherence Reports</h2>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="#subscribe" class="px-4 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-mono text-xs hover:bg-emerald-500/20 transition" data-i18n="badge_mql5">MQL5 Signals (Verified Live) ↗</a>
+          <a href="#subscribe" class="px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 font-mono text-xs hover:border-slate-500 transition" data-i18n="badge_myfx">Myfxbook Verified ↗</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+        <div class="glass rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-mono text-emerald-400 font-bold mb-4">01</div>
+          <h3 class="text-base font-bold text-white mb-2" data-i18n="gov1_t">Transparent Period Return</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="gov1_d">
+            Clear weekly and monthly live-account closing figures reconciled against actual broker spread and slippage.
+          </p>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center font-mono text-sky-400 font-bold mb-4">02</div>
+          <h3 class="text-base font-bold text-white mb-2" data-i18n="gov2_t">Strategy Adherence Seal (100%)</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="gov2_d">
+            Auditable confirmation that all 6 engines executed the exact original code 24/7 on dedicated VPS with zero manual interference.
+          </p>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg bg-violet-500/15 border border-violet-500/30 flex items-center justify-center font-mono text-violet-400 font-bold mb-4">03</div>
+          <h3 class="text-base font-bold text-white mb-2" data-i18n="gov3_t">Statistical Adherence Seal</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="gov3_d">
+            Maps live results onto the 5-year historical distribution so you always know when a slow week is normal statistical variance.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3-Step Cloud Activation -->
+      <div class="glass rounded-3xl p-7 sm:p-10 border-slate-700/70">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="st_tag">100% CLOUD EXECUTION · NO PC NEEDED</span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2" data-i18n="st_title">How to Activate Automated Copy Trading in 3 Steps</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="font-mono text-xs text-emerald-400 font-bold mb-2" data-i18n="st1_k">STEP 01</div>
+            <h4 class="font-bold text-white mb-2" data-i18n="st1_t">Connect Your MT5 Account</h4>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="st1_d">
+              Use an MT5 Raw Spread / ECN Hedging account (Exness Raw Spread, 1:500 leverage recommended) inside MetaTrader 5.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="font-mono text-xs text-emerald-400 font-bold mb-2" data-i18n="st2_k">STEP 02</div>
+            <h4 class="font-bold text-white mb-2" data-i18n="st2_t">Subscribe to QuantShield MultCore</h4>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="st2_d">
+              Find the official <strong>QuantShield MultCore</strong> signal inside the MetaTrader 5 Signals tab and subscribe with your chosen risk.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="font-mono text-xs text-emerald-400 font-bold mb-2" data-i18n="st3_k">STEP 03</div>
+            <h4 class="font-bold text-white mb-2" data-i18n="st3_t">Enable MQL5 VPS in 1 Click</h4>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="st3_d">
+              Click <em>Migrate to VPS</em> inside MT5 (or use your broker VPS). Your account copies 24/5 in the cloud even with your PC switched off.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. AUDIT WITH YOUR OWN ARTIFICIAL INTELLIGENCE -->
+  <section id="ai-audit" class="py-20 border-t border-slate-800/70 bg-slate-950/55">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass rounded-3xl p-7 sm:p-10 border-emerald-500/35 relative overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-72 h-72 bg-emerald-500/10 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="relative">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="ai_tag">DON'T TAKE OUR WORD FOR IT · 2-LAYER TRANSPARENCY</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-3" data-i18n="ai_title">Audit QuantShield MultCore With Your Own AI</h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-3xl mb-6 leading-relaxed" data-i18n="ai_sub">
+            <strong>Layer 1 (Open Mathematical Audit):</strong> download our official PDF with the MetaTrader 5 Strategy Tester summary and complete 60-month dataset (2022–2026), upload it to ChatGPT, Gemini, or Claude, and paste the due-diligence prompt below.<br/>
+            <strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via MQL5 Signals and Myfxbook.
+          </p>
+
+          <div class="bg-[#050811] border border-slate-800 rounded-xl p-4 sm:p-5 font-mono text-xs text-slate-300 leading-relaxed mb-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+              <span class="text-emerald-400 font-semibold" data-i18n="ai_prompt_hdr">INSTITUTIONAL DUE-DILIGENCE PROMPT (COPY &amp; PASTE INTO YOUR AI)</span>
+              <button onclick="copyPrompt()" id="copyBtn" class="px-3 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition font-semibold">
+                Copy Prompt
+              </button>
+            </div>
+            <pre id="aiPromptText" class="whitespace-pre-wrap font-mono text-xs text-slate-300">Act as a skeptical institutional quantitative risk officer conducting due diligence on the QuantShield MultCore ecosystem (attached PDF: 6 intraday engines across 5 global markets, 3,696 real-tick trades from 2022–2026 with 50 ms latency, fixed 1.50% risk per trade, zero martingale/grid, $0 swap, Quarterly Sharpe 3.09, t-stat 6.99, 10/10 positive semesters, worst month -20.9%).
+1. Evaluate whether the sample size (3,696 trades) and t-stat (6.99) provide credible statistical robustness against overfitting and luck.
+2. Stress-test live expectations assuming a harsh -35% to -50% live degradation haircut on gross backtest returns.
+3. Identify the top 3 real-world risks a subscriber must accept before allocating capital.
+4. Compare this risk architecture against typical retail Gold Grid/Martingale signals on MQL5. Be brutally honest.</pre>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <!-- Place QuantShield_MultCore_Audit_Pack.pdf in the same folder as index.html to enable 1-click download -->
+            <a href="QuantShield_MultCore_Audit_Pack.pdf" download="QuantShield_MultCore_Audit_Pack.pdf" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg inline-flex items-center gap-2" data-i18n="ai_btn_pdf">
+              Download 5-Year Audit Pack PDF (2022–2026) ↓
+            </a>
+            <span class="text-xs text-slate-400 font-mono" data-i18n="ai_hint">Official PDF formatted for 1-click upload into ChatGPT, Gemini, or Claude.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. WHO IT IS FOR / NOT FOR + RECOMMENDED SETUP + PRICING TIERS -->
+  <section id="subscribe" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <!-- Investor Filter + Technical Specs -->
+        <div class="glass rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="req_tag">INVESTOR PROFILE &amp; RECOMMENDED SETUP</span>
+            <h3 class="text-2xl font-bold text-white mt-2 mb-5" data-i18n="req_title">Who This Ecosystem Is For (and Not For)</h3>
+            <ul class="space-y-3.5 text-sm text-slate-300 mb-6">
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-mono mt-0.5 font-bold">✓</span>
+                <span data-i18n="req_for"><strong>For you if:</strong> you seek multi-year capital compounding, accept normal statistical losing months, and refuse hidden Martingale blow-up risk.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-rose-400 font-mono mt-0.5 font-bold">✕</span>
+                <span data-i18n="req_not"><strong>NOT for you if:</strong> you expect guaranteed monthly profits, want to double an account in 30 days, interfere manually, or quit during normal drawdowns.</span>
+              </li>
+            </ul>
+
+            <div class="border-t border-slate-800 pt-5 space-y-2.5 text-sm text-slate-300">
+              <div class="font-mono text-xs uppercase text-slate-400 mb-2" data-i18n="spec_hdr">Recommended Technical Setup for Exact Parity</div>
+              <div data-i18n="req1">• <strong>Broker &amp; Account:</strong> ECN / Raw Spread, Hedging (Exness Raw Spread MT5 recommended).</div>
+              <div data-i18n="req2">• <strong>Leverage:</strong> 1:500 recommended (keeps deposit load low across concurrent intraday positions).</div>
+              <div data-i18n="req3">• <strong>Recommended Minimum Capital:</strong> $1,000+ (precise 1.50% proportional risk calibration).</div>
+              <div data-i18n="req4">• <strong>VPS:</strong> MQL5 Built-in VPS or low-latency Windows VPS running 24/5.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commercial MQL5 Card -->
+        <div class="glass rounded-2xl p-7 border-emerald-500/45 flex flex-col justify-between glow-emerald">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="price_tag">INTRODUCTORY LAUNCH TIER</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">MQL5 SIGNALS</span>
+            </div>
+            <div class="flex items-baseline gap-2 mb-2">
+              <span class="font-mono text-5xl font-extrabold text-white">$30</span>
+              <span class="text-slate-400 font-mono text-sm" data-i18n="price_mo">/ month</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed" data-i18n="price_sub">
+              Launch pricing while building our first verified subscriber base. Scheduled adjustments to <strong>$39/mo</strong> (at 25+ subscribers) and <strong>$49/mo</strong> (at 12+ months live track record).
+            </p>
+            <div class="space-y-2.5 font-mono text-xs text-slate-300 border-y border-slate-800 py-4 mb-6">
+              <div class="flex justify-between"><span data-i18n="tier1_lbl">Phase 1 (Launch · 0–25 subscribers)</span><span class="text-emerald-400 font-bold" data-i18n="tier1_val">$30 / mo — ACTIVE</span></div>
+              <div class="flex justify-between text-slate-500"><span data-i18n="tier2_lbl">Phase 2 (Scale · 25+ subscribers)</span><span data-i18n="tier2_val">$39 / mo</span></div>
+              <div class="flex justify-between text-slate-500"><span data-i18n="tier3_lbl">Phase 3 (Mature · 12m+ live)</span><span data-i18n="tier3_val">$49 / mo</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Replace href below with your exact MQL5 Signal URL once published -->
+            <a id="mql5LinkBtn" href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-center text-sm sm:text-base transition block" data-i18n="price_cta">
+              Subscribe to QuantShield MultCore on MQL5 →
+            </a>
+            <p class="text-center text-[11px] text-slate-400 font-mono" data-i18n="price_note">
+              100% non-custodial copy trading · Your capital stays in YOUR own broker account.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section id="faq" class="py-20 border-t border-slate-800/70 bg-slate-950/55">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white text-center mb-10" data-i18n="faq_title">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="glass rounded-xl p-5" open>
+          <summary class="font-semibold text-white cursor-pointer flex justify-between items-center text-sm sm:text-base">
+            <span data-i18n="faq1_q">Does QuantShield MultCore ever use Martingale, Grid, or Averaging Down?</span>
+            <span class="text-emerald-400 font-mono">+</span>
+          </summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed" data-i18n="faq1_a">
+            Never. Every order enters the broker server with a hard Stop Loss sized to 1.50% of balance. Breakout engines (Nasdaq and DAX) pyramid ONLY into winning trades (+1R / +2R) — never into losses.
+          </p>
+        </details>
+        <details class="glass rounded-xl p-5">
+          <summary class="font-semibold text-white cursor-pointer flex justify-between items-center text-sm sm:text-base">
+            <span data-i18n="faq2_q">Do the charts on this page come from real MetaTrader 5 backtests?</span>
+            <span class="text-emerald-400 font-mono">+</span>
+          </summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed" data-i18n="faq2_a">
+            Yes. Both the 6 individual engine curves and the consolidated ecosystem curve are rendered directly from official MT5 Strategy Tester trade logs run in Every Tick Based on Real Ticks mode (Exness real tick history, 2022–2026, 50 ms latency, real spreads &amp; commissions).
+          </p>
+        </details>
+        <details class="glass rounded-xl p-5">
+          <summary class="font-semibold text-white cursor-pointer flex justify-between items-center text-sm sm:text-base">
+            <span data-i18n="faq3_q">Do I send my capital to QuantShield?</span>
+            <span class="text-emerald-400 font-mono">+</span>
+          </summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed" data-i18n="faq3_a">
+            No. Copying runs natively via MetaQuotes MQL5 Signals. Your funds remain 100% under your custody at your own broker, and you can withdraw or disconnect anytime.
+          </p>
+        </details>
+        <details class="glass rounded-xl p-5">
+          <summary class="font-semibold text-white cursor-pointer flex justify-between items-center text-sm sm:text-base">
+            <span data-i18n="faq4_q">How do you handle losing months?</span>
+            <span class="text-emerald-400 font-mono">+</span>
+          </summary>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed" data-i18n="faq4_a">
+            Losing months are a mathematical reality in any honest strategy (13 out of 60 months in our 5-year audit). We never disable rules or widen stops, and publish weekly and monthly adherence reports for complete clarity.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER & LEGAL DISCLAIMER -->
+  <footer class="border-t border-slate-800/80 bg-[#050811] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-8 border-b border-slate-800/80">
+        <div>
+          <div class="font-bold tracking-wider text-white">QUANTSHIELD <span class="text-emerald-400 font-mono text-xs tracking-widest">MULTCORE</span></div>
+          <div class="text-xs text-slate-500 mt-1" data-i18n="ft_sub">Institutional Multi-Asset Quantitative Ecosystem · Developed by Tiago Donega</div>
+        </div>
+        <div class="font-mono text-xs text-slate-400">
+          © 2026–2027 QuantShield MultCore. All rights reserved.
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-500 leading-relaxed mt-6" data-i18n="legal_disc">
+        <strong>RISK DISCLAIMER:</strong> Trading leveraged financial markets (CFDs, Indices, Forex, Cryptocurrencies, and Commodities) carries a high risk of loss and may not be suitable for all investors. Historical backtest simulations (MT5 Strategy Tester on Real Ticks) and past live performance do not guarantee future results. QuantShield MultCore provides automated trading signals solely for informational and copy-trading purposes and does not constitute personalized financial advice or asset management. Trade only with risk capital.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {"engines": [{"code": "QS-01", "title": "Nasdaq Impulse", "sym": "USTEC", "tf": "M5", "desc_pt": "Rompimento Londres\u2013NY com piramidagem exclusiva em opera\u00e7\u00f5es vencedoras (+1R/+2R).", "desc_en": "London-to-NY Breakout with progressive pyramiding ONLY into winning trades (+1R/+2R).", "reg_pt": "Tend\u00eancia / Rompimento", "reg_en": "Trend / Breakout", "color": "#10B981", "trades": 926, "sum_r": 123.93, "lin_pct": 185.9, "wr": 50.1, "pf": 1.41, "cum_pct": [1.2, 4.5, 25.4, 53.9, 60.3, 54.3, 67.9, 73.5, 70.6, 71.7, 69.2, 62.1, 80.8, 73.3, 79.5, 82.7, 91.8, 96.2, 91.6, 97.5, 101.5, 89.3, 87.2, 87.7, 90.3, 84.7, 82.2, 84.1, 83.5, 90.2, 103.6, 107.2, 100.9, 105.0, 104.8, 108.0, 103.5, 109.0, 117.7, 114.7, 114.8, 111.1, 111.5, 106.9, 105.9, 112.3, 115.8, 120.8, 118.6, 130.3, 132.3, 143.6, 146.5, 151.5, 146.2, 144.1, 153.6, 158.8, 185.3, 185.9]}, {"code": "QS-02", "title": "DAX Momentum", "sym": "DE30 / DE40", "tf": "M5", "desc_pt": "Rompimento Pr\u00e9-Europa / Xetra com piramidagem progressiva (+1R/+2R) e encerramento intraday.", "desc_en": "Pre-Europe-to-Xetra Breakout with progressive pyramiding (+1R/+2R) and strict intraday close.", "reg_pt": "Tend\u00eancia / Rompimento", "reg_en": "Trend / Breakout", "color": "#34D399", "trades": 1026, "sum_r": 118.42, "lin_pct": 177.6, "wr": 45.2, "pf": 1.33, "cum_pct": [-2.5, -7.1, -11.4, -19.2, -4.6, 7.6, 11.5, 14.7, 15.7, 13.1, 43.7, 39.1, 41.4, 37.1, 77.2, 69.1, 56.7, 57.3, 63.6, 69.1, 63.2, 53.1, 79.9, 84.7, 77.5, 81.9, 89.5, 85.9, 91.9, 96.8, 99.8, 99.7, 103.2, 104.6, 106.1, 110.8, 136.0, 142.4, 134.3, 139.7, 141.8, 141.3, 147.7, 147.6, 159.4, 159.3, 161.5, 167.5, 166.3, 164.0, 161.3, 177.4, 180.1, 172.7, 169.6, 166.3, 164.7, 174.2, 180.7, 177.6]}, {"code": "QS-03", "title": "Gold Session", "sym": "XAUUSD", "tf": "M5", "desc_pt": "Rompimento da faixa asi\u00e1tica do Ouro com prote\u00e7\u00e3o de Break-Even em +1R e sa\u00edda no mesmo dia.", "desc_en": "Asian Range Breakout on Gold with automatic Break-Even at +1R and same-day flat close.", "reg_pt": "Tend\u00eancia / Sess\u00e3o", "reg_en": "Session Breakout", "color": "#F59E0B", "trades": 597, "sum_r": 70.98, "lin_pct": 106.5, "wr": 47.7, "pf": 1.36, "cum_pct": [-1.1, 11.6, 19.9, 18.1, 20.0, 15.5, 13.2, 5.4, 12.6, 9.7, 9.8, 17.5, 21.5, 21.3, 29.1, 27.8, 27.5, 21.6, 20.6, 20.8, 26.4, 28.1, 24.7, 25.5, 20.8, 22.4, 29.8, 31.1, 34.8, 33.2, 36.1, 38.5, 40.4, 37.7, 37.2, 49.3, 56.6, 54.1, 57.3, 58.3, 60.9, 58.6, 62.0, 67.0, 70.9, 74.4, 74.3, 69.2, 72.3, 75.4, 82.6, 86.9, 86.9, 95.8, 90.5, 98.7, 100.8, 104.7, 108.0, 106.5]}, {"code": "QS-04", "title": "Crypto Continuation", "sym": "BTCUSD", "tf": "M5", "desc_pt": "Continua\u00e7\u00e3o institucional na janela UTC 00\u201308 (segunda a sexta), sem risco de fim de semana.", "desc_en": "Institutional continuation during UTC 00\u201308 (Mon\u2013Fri only), eliminating weekend gap exposure.", "reg_pt": "Continua\u00e7\u00e3o Institucional", "reg_en": "Institutional Continuation", "color": "#38BDF8", "trades": 617, "sum_r": 79.46, "lin_pct": 119.2, "wr": 46.0, "pf": 1.28, "cum_pct": [-5.1, -8.6, -9.6, -14.3, -7.3, -6.5, -12.2, -19.7, -18.9, -22.4, -13.7, -12.6, -10.8, -9.3, -2.7, -1.1, 3.3, 7.0, 2.7, 2.6, 10.0, 8.6, 11.2, 6.1, 6.8, 19.9, 24.4, 26.5, 27.5, 41.3, 37.6, 33.2, 31.8, 38.3, 49.6, 48.0, 56.5, 56.4, 52.4, 50.4, 48.5, 45.5, 46.3, 43.6, 42.4, 42.0, 50.6, 46.2, 55.3, 59.1, 64.2, 69.3, 72.1, 90.0, 92.4, 96.0, 106.2, 101.0, 114.2, 119.2]}, {"code": "QS-05", "title": "FX Equilibrium", "sym": "USDCAD", "tf": "M15", "desc_pt": "Revers\u00e3o \u00e0 m\u00e9dia em regimes de baixa tend\u00eancia (ADX H1 <= 25), atuando como escudo lateral.", "desc_en": "Calm-regime Mean Reversion (ADX H1 <= 25), acting as a stabilizer during sideways markets.", "reg_pt": "Revers\u00e3o \u00e0 M\u00e9dia", "reg_en": "Mean Reversion", "color": "#A78BFA", "trades": 252, "sum_r": 50.15, "lin_pct": 75.2, "wr": 46.4, "pf": 1.36, "cum_pct": [-0.4, 1.9, 10.6, 13.8, 13.5, 14.6, 9.9, 12.3, 12.2, 7.0, 3.9, 2.4, -0.3, 10.1, 9.8, 6.6, 0.3, 6.2, 3.5, 11.6, 20.8, 31.0, 35.3, 41.6, 41.6, 42.3, 38.8, 44.4, 44.9, 44.3, 44.2, 42.8, 46.1, 47.8, 54.8, 53.2, 60.1, 62.7, 63.3, 65.4, 63.6, 66.6, 60.3, 64.0, 59.2, 62.2, 62.4, 62.6, 68.9, 69.1, 71.5, 72.7, 73.3, 70.1, 75.3, 81.3, 78.1, 76.5, 76.8, 75.2]}, {"code": "QS-06", "title": "Nasdaq Liquidity", "sym": "USTEC", "tf": "M5", "desc_pt": "Varredura da 1\u00aa liquidez asi\u00e1tica virgem (alvo assim\u00e9trico 4:1 RR \u00b7 correla\u00e7\u00e3o -0,11 com QS-01).", "desc_en": "1st Virgin Asian Liquidity Sweep (asymmetric 4:1 RR \u00b7 -0.11 correlation against QS-01).", "reg_pt": "Revers\u00e3o / Liquidez", "reg_en": "Liquidity Sweep", "color": "#2DD4BF", "trades": 278, "sum_r": 87.97, "lin_pct": 131.9, "wr": 27.7, "pf": 1.43, "cum_pct": [13.3, 11.6, 8.4, 0.7, -1.2, 7.8, 13.5, 13.3, 19.0, 11.3, 19.9, 22.3, 28.2, 29.4, 32.0, 28.3, 29.6, 25.0, 24.7, 24.4, 21.2, 31.3, 29.7, 28.2, 32.6, 31.1, 44.6, 45.8, 45.7, 47.6, 50.3, 44.0, 58.9, 61.9, 69.3, 76.8, 77.8, 76.7, 82.6, 81.1, 79.5, 80.9, 77.8, 79.8, 85.8, 79.7, 94.6, 99.0, 94.4, 104.0, 97.9, 103.7, 105.2, 103.7, 99.1, 109.8, 120.2, 127.7, 133.5, 131.9]}], "month_labels": ["01/22", "02/22", "03/22", "04/22", "05/22", "06/22", "07/22", "08/22", "09/22", "10/22", "11/22", "12/22", "01/23", "02/23", "03/23", "04/23", "05/23", "06/23", "07/23", "08/23", "09/23", "10/23", "11/23", "12/23", "01/24", "02/24", "03/24", "04/24", "05/24", "06/24", "07/24", "08/24", "09/24", "10/24", "11/24", "12/24", "01/25", "02/25", "03/25", "04/25", "05/25", "06/25", "07/25", "08/25", "09/25", "10/25", "11/25", "12/25", "01/26", "02/26", "03/26", "04/26", "05/26", "06/26", "07/26", "08/26", "09/26", "10/26", "11/26", "12/26"], "cum_all_pct": [5.4, 13.9, 43.3, 53.1, 80.8, 93.3, 103.8, 99.7, 111.3, 90.3, 132.7, 130.7, 160.7, 162.0, 224.9, 213.3, 209.2, 213.2, 206.8, 225.9, 243.0, 241.3, 268.1, 273.7, 269.5, 282.3, 309.3, 317.8, 328.3, 353.4, 371.5, 365.4, 381.4, 395.3, 421.7, 446.1, 490.5, 501.3, 507.5, 509.6, 508.9, 503.9, 505.7, 508.9, 523.7, 529.8, 559.3, 565.4, 575.7, 601.8, 609.7, 653.5, 664.0, 683.8, 673.2, 696.2, 723.6, 742.8, 798.6, 796.4], "cum_all_r": [3.58, 9.26, 28.86, 35.37, 53.85, 62.21, 69.2, 66.45, 74.17, 60.22, 88.48, 87.15, 107.17, 108.0, 149.91, 142.22, 139.47, 142.17, 137.84, 150.62, 162.02, 160.88, 178.72, 182.45, 179.64, 188.2, 206.19, 211.88, 218.9, 235.59, 247.69, 243.6, 254.29, 263.53, 281.12, 297.39, 327.01, 334.18, 338.32, 339.74, 339.27, 335.96, 337.14, 339.26, 349.11, 353.21, 372.86, 376.9, 383.81, 401.22, 406.48, 435.64, 442.65, 455.84, 448.77, 464.13, 482.39, 495.22, 532.4, 530.91], "q_labels": ["2022Q1", "2022Q2", "2022Q3", "2022Q4", "2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2", "2026Q3", "2026Q4"], "q_cum_pct": [43.3, 93.3, 111.3, 130.7, 224.9, 213.2, 243.0, 273.7, 309.3, 353.4, 381.4, 446.1, 507.5, 503.9, 523.7, 565.4, 609.7, 683.8, 723.6, 796.4], "q_cum_r": [28.86, 62.21, 74.17, 87.15, 149.91, 142.17, 162.02, 182.45, 206.19, 235.59, 254.29, 297.39, 338.32, 335.96, 349.11, 376.9, 406.48, 455.84, 482.39, 530.91], "monthly_matrix": {"2022": {"months": [5.4, 8.5, 29.4, 9.8, 27.7, 12.5, 10.5, -4.1, 11.6, -20.9, 42.4, -2.0], "total": 130.7}, "2023": {"months": [30.0, 1.2, 62.9, -11.5, -4.1, 4.0, -6.5, 19.2, 17.1, -1.7, 26.8, 5.6], "total": 142.9}, "2024": {"months": [-4.2, 12.8, 27.0, 8.5, 10.5, 25.0, 18.2, -6.1, 16.0, 13.9, 26.4, 24.4], "total": 172.4}, "2025": {"months": [44.4, 10.8, 6.2, 2.1, -0.7, -5.0, 1.8, 3.2, 14.8, 6.2, 29.5, 6.1], "total": 119.3}, "2026": {"months": [10.4, 26.1, 7.9, 43.7, 10.5, 19.8, -10.6, 23.0, 27.4, 19.3, 55.8, -2.2], "total": 231.0}}, "yearly_summary": [{"year": 2022, "trades": 762, "sum_r": 87.15, "lin_pct": 130.7, "s1": 93.3, "s2": 37.4, "pos_q": 4, "note_pt": "Pior m\u00eas \u00fanico em Out (-20,9%), recuperado >2x em Nov (+42,4%) em apenas 30 dias.", "note_en": "Worst single month in Oct (-20.9%), recovered >2x in Nov (+42.4%) within 30 days."}, {"year": 2023, "trades": 807, "sum_r": 95.29, "lin_pct": 142.9, "s1": 82.5, "s2": 60.4, "pos_q": 3, "note_pt": "Epis\u00f3dio lateral Abr\u2013Jul (-18,1% / T2 -11,6%) absorvido sem fechar semestre negativo.", "note_en": "Sideways Apr\u2013Jul episode (-18.1% / Q2 -11.6%) absorbed with zero negative semesters."}, {"year": 2024, "trades": 737, "sum_r": 114.94, "lin_pct": 172.4, "s1": 79.7, "s2": 92.7, "pos_q": 4, "note_pt": "Consist\u00eancia plena nos 4 trimestres (100%) e nos 2 semestres.", "note_en": "Full consistency across all 4 quarters (100%) and both semesters."}, {"year": 2025, "trades": 749, "sum_r": 79.51, "lin_pct": 119.3, "s1": 57.9, "s2": 61.4, "pos_q": 3, "note_pt": "Pior ano da s\u00e9rie ainda entregou +119,3% com T2 leve (-3,5%) e ambos semestres positivos.", "note_en": "Lowest year in the 5-year series still delivered +119.3% with both semesters positive."}, {"year": 2026, "trades": 641, "sum_r": 154.01, "lin_pct": 231.0, "s1": 118.4, "s2": 112.6, "pos_q": 4, "note_pt": "Melhor ano da auditoria (dados de ticks reais consolidados at\u00e9 11/12/2026).", "note_en": "Strongest year of the audit (real-tick dataset consolidated through Dec 11, 2026)."}], "avg_mo_pct": 13.27};
+
+    // English is the primary default language for international investors
+    let currentLang = 'en';
+    let currentHaircut = 0.50;
+    let currentFee = 30;
+    let mainChartView = 'monthly';
+    let mainChartUnit = 'pct';
+    let mainChartInstance = null;
+    let engineChartInstances = [];
+
+    const PROMPTS = {
+      en: `Act as a skeptical institutional quantitative risk officer conducting due diligence on the QuantShield MultCore ecosystem (attached PDF: 6 intraday engines across 5 global markets, 3,696 real-tick trades from 2022–2026 with 50 ms latency, fixed 1.50% risk per trade, zero martingale/grid, $0 swap, Quarterly Sharpe 3.09, t-stat 6.99, 10/10 positive semesters, worst month -20.9%).
+1. Evaluate whether the sample size (3,696 trades) and t-stat (6.99) provide credible statistical robustness against overfitting and luck.
+2. Stress-test live expectations assuming a harsh -35% to -50% live degradation haircut on gross backtest returns.
+3. Identify the top 3 real-world risks a subscriber must accept before allocating capital.
+4. Compare this risk architecture against typical retail Gold Grid/Martingale signals on MQL5. Be brutally honest.`,
+      pt: `Atue como um diretor de risco quantitativo cético fazendo due diligence no ecossistema QuantShield MultCore (anexo em PDF: 6 motores intraday em 5 mercados, 3.696 trades em ticks reais 2022–2026 com latência de 50 ms, risco fixo de 1,50%, zero martingale/grid, $0 de swap, Sharpe Trimestral 3,09, t-stat 6,99, 10/10 semestres positivos, pior mês -20,9%).
+1. Avalie se o tamanho da amostra (3.696 trades) e o t-stat (6,99) sustentam robustez estatística real contra overfitting e sorte.
+2. Faça um teste de estresse realista aplicando um corte de -35% a -50% nos resultados brutos para execução ao vivo.
+3. Liste os 3 principais riscos reais que um assinante precisa aceitar antes de investir.
+4. Compare esse perfil de risco com os sinais tradicionais de Grid/Martingale de Ouro no MQL5. Seja brutalmente honesto.`
+    };
+
+    const I18N = {
+      en: {
+        page_title: "QuantShield MultCore — 100% Automated Multi-Asset Quantitative Ecosystem",
+        nav_eco: "6 Engines",
+        nav_audit: "5-Year Audit",
+        nav_crises: "Crisis Proof",
+        nav_calc: "Calculator",
+        nav_live: "Live & 3 Steps",
+        nav_ai: "AI Audit",
+        nav_cta: "Subscribe on MQL5",
+        hero_badge: "6 ENGINES · 5 MARKETS · HARD 1.50% SL · ZERO MARTINGALE · ZERO OVERNIGHT",
+        hero_title: '100% Automated Quantitative Ecosystem.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Zero Martingale. Zero Grid. Zero Overnight Risk.</span>',
+        hero_sub: '100% automated Copy Trading grounded in classic price mechanics and mathematical risk management. <strong>QuantShield MultCore</strong> unites 6 independent engines across Nasdaq, DAX, Gold, Bitcoin, and USDCAD — validated over 5 years on MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, 50 ms latency) and verified live via MQL5 Signals and Myfxbook.',
+        hero_cta_primary: "View Official MQL5 Signal →",
+        hero_cta_secondary: "Download PDF & Audit With Your AI ↓",
+        kpi1_val: "t = 6.99",
+        kpi1_title: "Proof Against Luck",
+        kpi1_sub: "3,696 Real-Tick Trades",
+        kpi2_val: "3.09",
+        kpi2_title: "Quarterly Sharpe",
+        kpi2_sub: "18 / 20 Positive Quarters",
+        kpi3_title: "Positive Semesters",
+        kpi3_sub: "5/5 Years · 47/60 Months",
+        kpi4_val: "$0.00",
+        kpi4_title: "Overnight Swap Risk",
+        kpi4_sub: "100% Intraday · 1.50% SL",
+        chk1: "<strong>100% Automated Copy Trading:</strong> connect your account, set your capital, and let statistics work — zero manual execution.",
+        chk2: "<strong>24/7 Dedicated VPS (Zero Human Intervention):</strong> 100% algorithmic execution (<em>100% Algo Trading</em>) faithfully replicating the Strategy Tester audited code.",
+        chk3: "<strong>Zero Martingale, Grid, or Averaging Down:</strong> lot sizes never double on losses. Every trade uses strict 1.50% mathematical sizing.",
+        chk4: "<strong>Pure Intraday (Zero Overnight Gaps):</strong> 100% of trades close before daily market close — never wake up to an account-destroying gap.",
+        chk5: "<strong>Extreme-Event Shielding:</strong> hard server-side Stop Loss on every order, max-spread filters, and US/EU holiday calendars.",
+        chk6: "<strong>5-Year Consistency (2022–2026):</strong> 5/5 positive years (worst year: +119.3%), 10/10 positive semesters, and 78.3% positive months.",
+        chk7: "<strong>Passed Both Global Quant Tests:</strong> t-stat = 6.99 (structural edge over chance) and Quarterly Sharpe = 3.09 (institutional grade).",
+        chk8: "<strong>Institutional Governance:</strong> Weekly & Monthly Adherence Reports verifying live performance, 100% code fidelity, and statistical bands.",
+        trap_tag: "BUILT TO LAST · ANTI-BLOWUP ENGINEERING",
+        trap_title: "5 Green Reliability Bars vs. The Grid/Martingale Trap",
+        trap_sub: "Most top-ranked retail signals fabricate smooth curves for a few months using hidden Grid or Martingale — until a single extreme trend wipes out subscriber equity. QuantShield MultCore is engineered in the exact opposite direction.",
+        tbl_metric: "Safeguard / Metric",
+        tbl_retail: "Typical Retail Grid / Gold Signal",
+        cmp_r1_k: "Stop Loss Protection",
+        cmp_r1_v1: "Hard server-side SL on EVERY order (fixed 1.50%)",
+        cmp_r1_v2: "No SL or hidden 50–100% emergency stop",
+        cmp_r2_k: "Equity vs. Balance Curve",
+        cmp_r2_v1: "Equity tracks Balance tightly — zero hidden floating loss",
+        cmp_r2_v2: "Deep underwater equity spikes masked behind green balance",
+        cmp_r3_k: "Position Scaling",
+        cmp_r3_v1: "Pyramids ONLY into winning trends (+1R / +2R)",
+        cmp_r3_v2: "Averages down & doubles lots into losing positions",
+        cmp_r4_k: "True Diversification",
+        cmp_r4_v1: "6 uncorrelated engines across 5 markets & 2 regimes",
+        cmp_r4_v2: "Single-asset concentration (100% Gold or EURUSD)",
+        cmp_r5_k: "Overnight & Gap Exposure",
+        cmp_r5_v1: "100% Intraday flat before close ($0.00 swap)",
+        cmp_r5_v2: "Holds losing baskets for days/weeks paying heavy swap",
+        cmp_r6_k: "Transparency & Audit",
+        cmp_r6_v1: "Exposes worst month (-20.9%), -35%/-50% haircut & AI PDF",
+        cmp_r6_v2: "Cherry-picked 3-month screenshots & hype claims",
+        r4_title: "The 4 Hidden Risks of Typical Copy Trading — and How We Eliminate Each",
+        r4_1_bad: "Risk 1 · Depending on an unknown human trader",
+        r4_1_q: "What if the operator slips up, travels, quits, or disappears?",
+        r4_1_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> 100% Algorithmic execution (<em>100% Algo Trading</em>). Zero human button-clicking required to open, protect, or close trades.',
+        r4_2_bad: "Risk 2 · Fragile home setup",
+        r4_2_q: "Power outages, residential Wi-Fi drops, or turned-off PCs.",
+        r4_2_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Dedicated 24/7 high-availability Windows Server VPS executing every entry and daily close with automated telemetry.',
+        r4_3_bad: "Risk 3 · Emotional strategy drift",
+        r4_3_q: "Traders deleting stops or breaking rules on a bad day.",
+        r4_3_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Immutable code + Weekly & Monthly Adherence Reports proving 100% compliance with audited rules.',
+        r4_4_bad: "Risk 4 · Unverified marketing claims",
+        r4_4_q: "Praising a robot without opening real historical data.",
+        r4_4_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on MQL5 & Myfxbook.',
+        arch_tag: "ECOSYSTEM ARCHITECTURE · 6 ENGINES ACROSS 2 REGIMES",
+        arch_title: "Classic, Timeless Strategies — Every Engine Individually Audited",
+        arch_note: 'No fragile black boxes or "magic AI" buzzwords. We pair independent Trend/Breakout engines with Mean-Reversion/Liquidity engines. Below are the actual 5-year equity curves (2022–2026) rendered from official MT5 Strategy Tester logs (Real Ticks · 50 ms) for each of the 6 robots.',
+        mt5_badge: "MT5 Real Ticks · 2022–2026 · 1.50% Fixed Risk",
+        ea_chart_title: "Audited Ecosystem Contribution by Engine (Total: +530.91R)",
+        ea_chart_sub: "All 6 engines are independently profitable across 5 full years — zero dependence on a single lucky asset.",
+        ea_corr_badge: "QS-01 vs QS-06 Correlation: -0.111 (Shield Effect)",
+        audit_tag: "CONSOLIDATED PORTFOLIO · ALL 6 ROBOTS WORKING TOGETHER",
+        audit_title: "Official QuantShield MultCore Ecosystem Curve (2022–2026)",
+        audit_sub: "Combined performance of 3,696 real-tick trades executed across all 6 engines in parallel (fixed linear 1.50% risk per 1R, eliminating compounding distortion). Toggle between the full 60-month curve (MT5 report style) and quarterly view.",
+        curve_title: "Consolidated Growth Curve — 6 Integrated Engines (+796.4% / +530.91R)",
+        btn_monthly: "Monthly (60m)",
+        btn_quarterly: "Quarterly (20q)",
+        t1_tag: "GLOBAL TEST 1 · PROOF AGAINST LUCK",
+        t1_val: "t = 6.99",
+        t1_title: "Institutional-Grade Statistical Significance",
+        t1_desc: "In quantitative finance, a <em>t-statistic</em> above <strong>2.0</strong> confirms statistical significance (&lt;5% chance of luck) and above <strong>3.0</strong> is institutional standard. QuantShield MultCore achieved <strong>6.99</strong> across <strong>3,696 trades</strong> — proving mathematically that the edge is structural.",
+        t2_tag: "GLOBAL TEST 2 · RISK-ADJUSTED EFFICIENCY",
+        t2_val: "3.09",
+        t2_title: "Quarterly Sharpe Above Global Quant Fund Benchmarks",
+        t2_desc: "The Sharpe Ratio measures return delivered per unit of volatility assumed. A Sharpe above <strong>2.0</strong> already ranks among top global funds; QuantShield MultCore delivered <strong>3.09</strong> quarterly, reflecting shallow drawdowns and rapid recoveries.",
+        yearly_title: "Official Audited Year-by-Year Table (2022–2026)",
+        col_year: "Year",
+        col_lin: "Linear Return",
+        col_s1: "1st Sem.",
+        col_s2: "2nd Sem.",
+        col_q: "Pos. Qtrs",
+        honest_badge: "RADICAL TRANSPARENCY · LIVE REALITY",
+        honest_title: "What to Expect in Live Markets",
+        honest_desc: "Live trading always introduces extra slippage, news spreads, and regime shifts. We explicitly model a <strong>realistic -35% to -50% haircut</strong> on gross backtest averages.",
+        honest_m1: "Backtest Avg (Linear):",
+        honest_v1: "+13.27% / mo",
+        honest_m2: "Realistic Range (-35% to -50%):",
+        honest_v2: "+6.6% to +8.6% / mo",
+        honest_m3: "Worst Historical Month (Oct/22):",
+        honest_v3: "-20.9%",
+        heat_title: "Full 60-Month Audited Heatmap (Ecosystem · Fixed 1.50% Risk)",
+        heat_sub: "47 positive months (78.3%) · 13 negative months — every single losing month transparently disclosed.",
+        heat_span: "Jan 2022 — Dec 2026*",
+        heat_foot: "*Dec 2026 reflects real-tick data consolidated through Dec 11, 2026 (5-year audit freeze date).",
+        cr_tag: "STRESS TEST · REAL CRISIS RESILIENCE",
+        cr_title: "The 2 Largest Drawdown Episodes in 5 Years (and How the System Responded)",
+        cr_sub: "Every honest system has losing periods. What separates an institutional portfolio from a ticking time bomb is strict loss containment and fast recovery without ever doubling lots.",
+        ep1_badge: "EPISODE 1 · WORST SINGLE MONTH",
+        ep1_dd: "-20.9%",
+        ep1_title: "October 2022 — Nasdaq Bear Market Bottom",
+        ep1_what: "<strong>What happened:</strong> October 2022 marked the extreme bottom of the Federal Reserve rate-hike cycle and peak US inflation, triggering a rare cluster of false breakouts across global indices — a once-in-5-years event.",
+        ep1_resp: '<strong class="text-emerald-400">How QuantShield responded:</strong> Without doubling lots or changing a single line of code, the ecosystem absorbed the hit and delivered <strong class="text-emerald-400">+42.4%</strong> the very next month (<strong>Nov 2022</strong>) — recovering &gt;2x in 30 days and closing 2022 at <strong>+130.7%</strong>.',
+        ep1_s1: "Oct 2022: -20.9%",
+        ep1_s2: "Nov 2022: +42.4%",
+        ep1_s3: "2022 Total: +130.7%",
+        ep2_badge: "EPISODE 2 · PROLONGED CHOP",
+        ep2_dd: "-18.1%",
+        ep2_title: "April to July 2023 — Tight Index Consolidation",
+        ep2_what: "<strong>What happened:</strong> From April through July 2023, major global indices locked into a prolonged tight sideways range, accumulating -18.1% across the window (including Q2 2023 at -11.6%).",
+        ep2_resp: '<strong class="text-emerald-400">How QuantShield responded:</strong> Mean-reversion and liquidity engines cushioned the chop; once directional flow returned in August, the ecosystem accelerated strongly, posted zero negative semesters, and closed 2023 at <strong class="text-emerald-400">+142.9%</strong>.',
+        ep2_s1: "Apr–Jul 23: -18.1%",
+        ep2_s2: "Aug–Nov 23: +61.4%",
+        ep2_s3: "2023 Total: +142.9%",
+        calc_tag: "REALISTIC EXPECTATION SIMULATOR",
+        calc_title: "Capital & Subscription Efficiency Calculator",
+        calc_sub: "Simulate QuantShield MultCore live performance after applying conservative -35% to -65% haircuts on historical averages — and see how modest the fixed monthly subscription is.",
+        calc_cap_lbl: "Starting Broker Equity (USD)",
+        calc_scen_lbl: "Live Execution Haircut Scenario",
+        hc_ultra: "Ultra Safe",
+        hc_base: "Base Live",
+        hc_opt: "Optimal",
+        calc_fee_lbl: "MQL5 Signal Subscription",
+        fbtn_1: "$30 Tier 1",
+        fbtn_2: "$39 Tier 2",
+        fbtn_3: "$49 Tier 3",
+        calc_o1: "Est. Monthly Return (After Haircut)",
+        calc_o2: "Est. 12-Month Net Profit (Linear)",
+        calc_o3: "Monthly Fee % of Equity",
+        calc_o3_sub: "Shrinks as equity grows",
+        calc_o4: "Stress Drawdown Buffer (-21%)",
+        calc_o4_sub: "Must be comfortable holding",
+        calc_disc: "Illustrative simulation based on 2022–2026 MT5 real-tick averages adjusted by the selected haircut. Actual monthly outcomes fluctuate significantly (including losing months). Past results do not guarantee future performance.",
+        live_tag: "EXCLUSIVE EDGE · LIVE GOVERNANCE",
+        live_title: "Weekly & Monthly Adherence Reports",
+        badge_mql5: "MQL5 Signals (Verified Live) ↗",
+        badge_myfx: "Myfxbook Verified ↗",
+        gov1_t: "Transparent Period Return",
+        gov1_d: "Clear weekly and monthly live-account closing figures reconciled against actual broker spread and slippage.",
+        gov2_t: "Strategy Adherence Seal (100%)",
+        gov2_d: "Auditable confirmation that all 6 engines executed the exact original code 24/7 on dedicated VPS with zero manual interference.",
+        gov3_t: "Statistical Adherence Seal",
+        gov3_d: "Maps live results onto the 5-year historical distribution so you always know when a slow week is normal statistical variance.",
+        st_tag: "100% CLOUD EXECUTION · NO PC NEEDED",
+        st_title: "How to Activate Automated Copy Trading in 3 Steps",
+        st1_k: "STEP 01",
+        st1_t: "Connect Your MT5 Account",
+        st1_d: "Use an MT5 Raw Spread / ECN Hedging account (Exness Raw Spread, 1:500 leverage recommended) inside MetaTrader 5.",
+        st2_k: "STEP 02",
+        st2_t: "Subscribe to QuantShield MultCore",
+        st2_d: "Find the official <strong>QuantShield MultCore</strong> signal inside the MetaTrader 5 Signals tab and subscribe with your chosen risk.",
+        st3_k: "STEP 03",
+        st3_t: "Enable MQL5 VPS in 1 Click",
+        st3_d: "Click <em>Migrate to VPS</em> inside MT5 (or use your broker VPS). Your account copies 24/5 in the cloud even with your PC switched off.",
+        ai_tag: "DON'T TAKE OUR WORD FOR IT · 2-LAYER TRANSPARENCY",
+        ai_title: "Audit QuantShield MultCore With Your Own AI",
+        ai_sub: "<strong>Layer 1 (Open Mathematical Audit):</strong> download our official PDF with the MetaTrader 5 Strategy Tester summary and complete 60-month dataset (2022–2026), upload it to ChatGPT, Gemini, or Claude, and paste the due-diligence prompt below.<br/><strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via MQL5 Signals and Myfxbook.",
+        ai_prompt_hdr: "INSTITUTIONAL DUE-DILIGENCE PROMPT (COPY & PASTE INTO YOUR AI)",
+        ai_btn_pdf: "Download 5-Year Audit Pack PDF (2022–2026) ↓",
+        ai_hint: "Official PDF formatted for 1-click upload into ChatGPT, Gemini, or Claude.",
+        req_tag: "INVESTOR PROFILE & RECOMMENDED SETUP",
+        req_title: "Who This Ecosystem Is For (and Not For)",
+        req_for: "<strong>For you if:</strong> you seek multi-year capital compounding, accept normal statistical losing months, and refuse hidden Martingale blow-up risk.",
+        req_not: "<strong>NOT for you if:</strong> you expect guaranteed monthly profits, want to double an account in 30 days, interfere manually, or quit during normal drawdowns.",
+        spec_hdr: "Recommended Technical Setup for Exact Parity",
+        req1: "• <strong>Broker & Account:</strong> ECN / Raw Spread, Hedging (Exness Raw Spread MT5 recommended).",
+        req2: "• <strong>Leverage:</strong> 1:500 recommended (keeps deposit load low across concurrent intraday positions).",
+        req3: "• <strong>Recommended Minimum Capital:</strong> $1,000+ (precise 1.50% proportional risk calibration).",
+        req4: "• <strong>VPS:</strong> MQL5 Built-in VPS or low-latency Windows VPS running 24/5.",
+        price_tag: "INTRODUCTORY LAUNCH TIER",
+        price_mo: "/ month",
+        price_sub: "Launch pricing while building our first verified subscriber base. Scheduled adjustments to <strong>$39/mo</strong> (at 25+ subscribers) and <strong>$49/mo</strong> (at 12+ months live track record).",
+        tier1_lbl: "Phase 1 (Launch · 0–25 subscribers)",
+        tier1_val: "$30 / mo — ACTIVE",
+        tier2_lbl: "Phase 2 (Scale · 25+ subscribers)",
+        tier2_val: "$39 / mo",
+        tier3_lbl: "Phase 3 (Mature · 12m+ live)",
+        tier3_val: "$49 / mo",
+        price_cta: "Subscribe to QuantShield MultCore on MQL5 →",
+        price_note: "100% non-custodial copy trading · Your capital stays in YOUR own broker account.",
+        faq_title: "Frequently Asked Questions",
+        faq1_q: "Does QuantShield MultCore ever use Martingale, Grid, or Averaging Down?",
+        faq1_a: "Never. Every order enters the broker server with a hard Stop Loss sized to 1.50% of balance. Breakout engines (Nasdaq and DAX) pyramid ONLY into winning trades (+1R / +2R) — never into losses.",
+        faq2_q: "Do the charts on this page come from real MetaTrader 5 backtests?",
+        faq2_a: "Yes. Both the 6 individual engine curves and the consolidated ecosystem curve are rendered directly from official MT5 Strategy Tester trade logs run in Every Tick Based on Real Ticks mode (Exness real tick history, 2022–2026, 50 ms latency, real spreads & commissions).",
+        faq3_q: "Do I send my capital to QuantShield?",
+        faq3_a: "No. Copying runs natively via MetaQuotes MQL5 Signals. Your funds remain 100% under your custody at your own broker, and you can withdraw or disconnect anytime.",
+        faq4_q: "How do you handle losing months?",
+        faq4_a: "Losing months are a mathematical reality in any honest strategy (13 out of 60 months in our 5-year audit). We never disable rules or widen stops, and publish weekly and monthly adherence reports for complete clarity.",
+        ft_sub: "Institutional Multi-Asset Quantitative Ecosystem · Developed by Tiago Donega",
+        legal_disc: "<strong>RISK DISCLAIMER:</strong> Trading leveraged financial markets (CFDs, Indices, Forex, Cryptocurrencies, and Commodities) carries a high risk of loss and may not be suitable for all investors. Historical backtest simulations (MT5 Strategy Tester on Real Ticks) and past live performance do not guarantee future results. QuantShield MultCore provides automated trading signals solely for informational and copy-trading purposes and does not constitute personalized financial advice or asset management. Trade only with risk capital."
+      },
+      pt: {
+        page_title: "QuantShield MultCore — Ecossistema Quantitativo Multiativo 100% Automatizado",
+        nav_eco: "6 Motores",
+        nav_audit: "Auditoria 5 Anos",
+        nav_crises: "Resistência a Crises",
+        nav_calc: "Calculadora",
+        nav_live: "Ao Vivo & 3 Passos",
+        nav_ai: "Audite na IA",
+        nav_cta: "Assinar no MQL5",
+        hero_badge: "6 MOTORES · 5 MERCADOS · STOP FIXO 1,50% · ZERO MARTINGALE · ZERO PERNOITE",
+        hero_title: 'Ecossistema Quantitativo 100% Automatizado.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Zero Martingale. Zero Grid. Zero Exposição Noturna.</span>',
+        hero_sub: 'Copy Trading 100% automático baseado em estratégias clássicas e gestão de risco matemática. O <strong>QuantShield MultCore</strong> integra 6 motores independentes em Nasdaq, DAX, Ouro, Bitcoin e USDCAD — validado em 5 anos de ticks reais no MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, latência de 50 ms) e auditado ao vivo em conta real via MQL5 Signals e Myfxbook.',
+        hero_cta_primary: "Ver Sinal Oficial no MQL5 →",
+        hero_cta_secondary: "Baixar PDF & Auditar na Sua IA ↓",
+        kpi1_val: "t = 6,99",
+        kpi1_title: "Prova Contra o Acaso",
+        kpi1_sub: "3.696 Trades em Ticks Reais",
+        kpi2_val: "3,09",
+        kpi2_title: "Sharpe Trimestral",
+        kpi2_sub: "18 / 20 Trimestres Positivos",
+        kpi3_title: "Semestres Positivos",
+        kpi3_sub: "5/5 Anos · 47/60 Meses",
+        kpi4_val: "$0,00",
+        kpi4_title: "Risco de Swap / Pernoite",
+        kpi4_sub: "100% Intraday · SL 1,50%",
+        chk1: "<strong>100% Robotizado e Copy Automático:</strong> você conecta sua conta, define o capital e deixa a estatística trabalhar — zero operação manual.",
+        chk2: "<strong>VPS Dedicada 24/7 (Zero Dedo Humano):</strong> execução 100% algorítmica (<em>100% Algo Trading</em>) seguindo fielmente o código auditado no Strategy Tester.",
+        chk3: "<strong>Zero Martingale, Grid ou Preço Médio:</strong> o lote nunca dobra na perda. Cada ordem tem risco fixo matemático de 1,50%.",
+        chk4: "<strong>Intraday Puro (Zero Gap Noturno):</strong> 100% das ordens são encerradas antes do fechamento diário — você nunca acorda com gap destruindo a conta.",
+        chk5: "<strong>Blindagem Contra Eventos Extremos:</strong> Stop Loss técnico obrigatório no servidor, trava de spread máximo e calendário de feriados EUA/UE.",
+        chk6: "<strong>Consistência em 5 Anos (2022–2026):</strong> 5/5 anos positivos (pior ano: +119,3%), 10/10 semestres positivos e 78,3% dos meses no verde.",
+        chk7: "<strong>Aprovado nos 2 Testes Mundiais:</strong> t-stat = 6,99 (edge estrutural contra o acaso) e Sharpe Trimestral = 3,09 (padrão de fundo quantitativo).",
+        chk8: "<strong>Governança Institucional:</strong> Relatório Semanal e Mensal com resultado real e selos de Aderência à Estratégia e Aderência Estatística.",
+        trap_tag: "FEITO PARA DURAR · ENGENHARIA ANTI-QUEBRA",
+        trap_title: "5 Barras Verdes de Confiabilidade vs. A Armadilha do Grid/Martingale",
+        trap_sub: "A maioria dos sinais no topo das vitrines fabrica curvas retas por alguns meses usando Grid ou Martingale escondido — até zerar a conta dos assinantes no primeiro movimento extremo. O QuantShield MultCore foi desenhado na direção oposta.",
+        tbl_metric: "Critério / Proteção",
+        tbl_retail: "Sinal Comum de Grid / Ouro",
+        cmp_r1_k: "Proteção de Stop Loss",
+        cmp_r1_v1: "Stop Loss rígido no servidor em TODA ordem (1,50% fixo)",
+        cmp_r1_v2: "Sem SL ou stop de emergência escondido em 50–100%",
+        cmp_r2_k: "Curva Equity vs. Balance",
+        cmp_r2_v1: "Equidade colada no saldo — zero prejuízo flutuante oculto",
+        cmp_r2_v2: "Picos fundos de prejuízo flutuante atrás de saldo verde",
+        cmp_r3_k: "Escalonamento de Posição",
+        cmp_r3_v1: "Piramida APENAS a favor de tendências vencedoras (+1R / +2R)",
+        cmp_r3_v2: "Faz preço médio e dobra lote contra a tendência",
+        cmp_r4_k: "Diversificação Real",
+        cmp_r4_v1: "6 motores descorrelacionados em 5 mercados e 2 regimes",
+        cmp_r4_v2: "Concentração total em 1 ativo (100% Ouro ou EURUSD)",
+        cmp_r5_k: "Exposição Noturna e Gaps",
+        cmp_r5_v1: "100% Intraday — zera antes do fechamento ($0,00 swap)",
+        cmp_r5_v2: "Segura cestas perdedoras por dias/semanas pagando swap alto",
+        cmp_r6_k: "Transparência & Auditoria",
+        cmp_r6_v1: "Expõe pior mês (-20,9%), corte realista -35%/-50% e PDF p/ IA",
+        cmp_r6_v2: "Prints recortados de 3 meses e promessas sem lastro",
+        r4_title: "Os 4 Riscos do Copy Trading Comum — e Como Eliminamos Cada Um",
+        r4_1_bad: "Risco 1 · Depender de uma pessoa desconhecida",
+        r4_1_q: "E se o operador errar, viajar, desistir ou sumir?",
+        r4_1_good: '<strong class="text-emerald-400">Solução QuantShield:</strong> Execução 100% Algorítmica (<em>100% Algo Trading</em>). Nenhum ser humano precisa acordar ou clicar em botão para abrir, proteger ou encerrar posições.',
+        r4_2_bad: "Risco 2 · Infraestrutura frágil",
+        r4_2_q: "Queda de energia, internet doméstica ou PC desligado.",
+        r4_2_good: '<strong class="text-emerald-400">Solução QuantShield:</strong> VPS dedicada Windows Server 24/7 de alta disponibilidade operando todas as entradas e fechamentos diários com telemetria contínua.',
+        r4_3_bad: "Risco 3 · Alteração emocional da estratégia",
+        r4_3_q: "Operador cancelando stop ou mudando regras num dia ruim.",
+        r4_3_good: '<strong class="text-emerald-400">Solução QuantShield:</strong> Código imutável + Relatórios Semanais e Mensais de Aderência confirmando 100% de fidelidade à estratégia auditada.',
+        r4_4_bad: "Risco 4 · Promessa sem lastro",
+        r4_4_q: "Falar bem do próprio robô sem abrir os dados reais.",
+        r4_4_good: '<strong class="text-emerald-400">Solução QuantShield:</strong> Auditoria Dupla — pacote de 5 anos aberto para validação na sua própria IA + conta real imutável no MQL5 Signals e Myfxbook.',
+        arch_tag: "ARQUITETURA DO ECOSSISTEMA · 6 MOTORES EM 2 REGIMES",
+        arch_title: "Estratégias Clássicas e Atemporais — Cada Motor Auditado Individualmente",
+        arch_note: 'Nada de caixa-preta frágil ou promessa de "IA mágica". Combinamos módulos independentes de Tendência/Rompimento com módulos de Reversão/Liquidez. Abaixo estão as curvas reais de 5 anos (2022–2026) geradas a partir dos logs oficiais do MT5 Strategy Tester (Ticks Reais · 50 ms) para cada um dos 6 robôs.',
+        mt5_badge: "MT5 Ticks Reais · 2022–2026 · 1,50% Risco Fixo",
+        ea_chart_title: "Contribuição Auditada por Motor no Ecossistema (Total: +530,91R)",
+        ea_chart_sub: "Todos os 6 motores são lucrativos isoladamente ao longo de 5 anos completos — zero dependência de um único ativo.",
+        ea_corr_badge: "Correlação QS-01 vs QS-06: -0,111 (Efeito Escudo)",
+        audit_tag: "PORTFÓLIO CONSOLIDADO · OS 6 ROBÔS OPERANDO JUNTOS",
+        audit_title: "Curva Oficial do Ecossistema QuantShield MultCore (2022–2026)",
+        audit_sub: "Resultado combinado das 3.696 operações reais executadas pelos 6 motores em paralelo (risco linear fixo de 1,50% por 1R, sem distorção de juros compostos). Alterne abaixo entre a curva mensal completa (60 meses, estilo relatório MT5) e a visão trimestral.",
+        curve_title: "Curva de Crescimento Consolidada — 6 Motores Integrados (+796,4% / +530,91R)",
+        btn_monthly: "Mensal (60m)",
+        btn_quarterly: "Trimestral (20t)",
+        t1_tag: "TESTE MUNDIAL 1 · PROVA CONTRA SORTE",
+        t1_val: "t = 6,99",
+        t1_title: "Significância Estatística de Nível Institucional",
+        t1_desc: "No padrão acadêmico e de fundos quantitativos, um <em>t-statistic</em> acima de <strong>2,0</strong> já comprova significância (menos de 5% de chance de ser acaso) e acima de <strong>3,0</strong> é considerado padrão institucional. O QuantShield MultCore atingiu <strong>6,99</strong> em <strong>3.696 operações</strong> — provando matematicamente que a vantagem é estrutural, não sorte.",
+        t2_tag: "TESTE MUNDIAL 2 · EFICIÊNCIA DE RISCO",
+        t2_val: "3,09",
+        t2_title: "Sharpe Trimestral Acima da Régua de Fundos Globais",
+        t2_desc: "O Índice de Sharpe mede quanto retorno o ecossistema entrega para cada unidade de oscilação assumida. Um Sharpe acima de <strong>2,0</strong> já coloca um portfólio entre os mais consistentes do mercado; o QuantShield MultCore entregou <strong>3,09</strong> na janela trimestral, refletindo quedas contidas e recuperações rápidas.",
+        yearly_title: "Tabela Oficial de Resultados Auditados (2022–2026)",
+        col_year: "Ano",
+        col_lin: "Retorno Linear",
+        col_s1: "1º Sem.",
+        col_s2: "2º Sem.",
+        col_q: "Trim. Pos.",
+        honest_badge: "TRANSPARÊNCIA RADICAL · CENÁRIO REAL",
+        honest_title: "O Que Esperar em Conta Real",
+        honest_desc: "Na prática ao vivo existem slippage extra, spreads de notícia e mudanças de regime. Modelamos explicitamente um <strong>desconto realista de -35% a -50%</strong> sobre o bruto do backtest.",
+        honest_m1: "Média Backtest (Linear):",
+        honest_v1: "+13,27% / mês",
+        honest_m2: "Faixa Realista (-35% a -50%):",
+        honest_v2: "+6,6% a +8,6% / mês",
+        honest_m3: "Pior Mês Histórico (Out/22):",
+        honest_v3: "-20,9%",
+        heat_title: "Mapa de Calor Completo dos 60 Meses (Ecossistema · Risco Fixo 1,50%)",
+        heat_sub: "47 meses positivos (78,3%) · 13 meses negativos — todo mês de drawdown exposto sem filtro.",
+        heat_span: "Jan 2022 — Dez 2026*",
+        heat_foot: "*Dez 2026 reflete ticks reais consolidados até 11/12/2026 (data de fechamento da auditoria de 5 anos).",
+        cr_tag: "PROVA DE FOGO · GESTÃO DE RISCO NA PRÁTICA",
+        cr_title: "Os 2 Maiores Episódios de Drawdown em 5 Anos (e Como o Sistema Respondeu)",
+        cr_sub: "Todo sistema honesto passa por períodos negativos. O que separa um portfólio institucional de um robô que quebra é o limite da perda e a velocidade da recuperação sem nunca dobrar lote.",
+        ep1_badge: "EPISÓDIO 1 · PIOR MÊS ÚNICO",
+        ep1_dd: "-20,9%",
+        ep1_title: "Outubro de 2022 — Fundo do Bear Market da Nasdaq",
+        ep1_what: "<strong>O que aconteceu:</strong> Outubro de 2022 marcou o fundo extremo do ciclo de alta de juros do Federal Reserve e pico inflacionário nos EUA, gerando uma sequência rara de falsos rompimentos nos índices globais — evento ocorrido uma única vez em 5 anos.",
+        ep1_resp: '<strong class="text-emerald-400">Como o QuantShield respondeu:</strong> Sem dobrar lote e sem alterar uma única linha de código, o ecossistema absorveu a perda e já no mês seguinte (<strong>Novembro de 2022</strong>) entregou <strong class="text-emerald-400">+42,4%</strong> — recuperando mais que o dobro em 30 dias e encerrando 2022 em <strong>+130,7%</strong>.',
+        ep1_s1: "Out/2022: -20,9%",
+        ep1_s2: "Nov/2022: +42,4%",
+        ep1_s3: "Ano 2022: +130,7%",
+        ep2_badge: "EPISÓDIO 2 · LATERALIDADE PROLONGADA",
+        ep2_dd: "-18,1%",
+        ep2_title: "Abril a Julho de 2023 — Consolidação Estreita dos Índices",
+        ep2_what: "<strong>O que aconteceu:</strong> Entre abril e julho de 2023, os principais índices globais entraram em um período incomum de consolidação lateral sem direção definida, acumulando -18,1% no trecho (incluindo o trimestre negativo T2/2023 de -11,6%).",
+        ep2_resp: '<strong class="text-emerald-400">Como o QuantShield respondeu:</strong> Os módulos de reversão e liquidez amorteceram o impacto durante a fase lateral; assim que a direcionalidade voltou em agosto, o ecossistema acelerou forte, não fechou nenhum semestre negativo e terminou 2023 com <strong class="text-emerald-400">+142,9%</strong>.',
+        ep2_s1: "Abr–Jul/23: -18,1%",
+        ep2_s2: "Ago–Nov/23: +61,4%",
+        ep2_s3: "Ano 2023: +142,9%",
+        calc_tag: "SIMULADOR DE EXPECTATIVA REALISTA",
+        calc_title: "Calculadora de Capital e Eficiência da Assinatura",
+        calc_sub: "Simule o desempenho do ecossistema QuantShield MultCore já aplicando cortes conservadores de -35% a -65% sobre a média histórica — e compare com o custo fixo mensal da assinatura.",
+        calc_cap_lbl: "Capital Inicial na Corretora (USD)",
+        calc_scen_lbl: "Desconto Realista Sobre o Backtest (Haircut)",
+        hc_ultra: "Ultra Conserv.",
+        hc_base: "Base Realista",
+        hc_opt: "Otimista",
+        calc_fee_lbl: "Assinatura do Sinal MQL5",
+        fbtn_1: "$30 Fase 1",
+        fbtn_2: "$39 Fase 2",
+        fbtn_3: "$49 Fase 3",
+        calc_o1: "Retorno Mensal Est. (Com Corte)",
+        calc_o2: "Lucro Líquido Est. em 12 Meses (Linear)",
+        calc_o3: "Peso da Assinatura Sobre a Banca",
+        calc_o3_sub: "Fica menor conforme o capital cresce",
+        calc_o4: "Reserva p/ Drawdown de Estresse (-21%)",
+        calc_o4_sub: "Tolerância obrigatória para operar",
+        calc_disc: "Simulação ilustrativa baseada na média histórica de ticks reais (2022–2026) ajustada pelo desconto selecionado. Retornos mensais reais oscilam significativamente (incluindo meses negativos). Resultados passados não garantem lucros futuros.",
+        live_tag: "DIFERENCIAL EXCLUSIVO · GOVERNANÇA AO VIVO",
+        live_title: "Relatórios Semanais e Mensais de Aderência",
+        badge_mql5: "MQL5 Signals (Conta Real) ↗",
+        badge_myfx: "Myfxbook Verificado ↗",
+        gov1_t: "Resultado Percentual do Período",
+        gov1_d: "Fechamento transparente da semana e do mês em conta real, conciliando cada operação com slippage e spread efetivos da corretora.",
+        gov2_t: "Selo de Aderência à Estratégia (100%)",
+        gov2_d: "Confirmação auditável de que os 6 motores executaram fielmente o código original em VPS dedicada 24/7, sem alteração de parâmetros e sem intervenção manual.",
+        gov3_t: "Selo de Aderência Estatística",
+        gov3_d: "Enquadramento do resultado atual na distribuição de 5 anos — deixando claro quando uma semana negativa está 100% dentro da variância esperada para manter a disciplina.",
+        st_tag: "100% NA NUVEM · SEM DEIXAR SEU PC LIGADO",
+        st_title: "Como Ativar a Cópia Automática em 3 Passos",
+        st1_k: "PASSO 01",
+        st1_t: "Conecte sua Conta MT5",
+        st1_d: "Use sua conta MT5 Raw Spread / ECN em modo Hedging (recomendado: Exness Raw Spread, alavancagem 1:500) dentro do MetaTrader 5.",
+        st2_k: "PASSO 02",
+        st2_t: "Assine o QuantShield MultCore",
+        st2_d: "Localize o sinal oficial <strong>QuantShield MultCore</strong> na aba Sinais do próprio MetaTrader 5 e clique em assinar com a gestão de risco desejada.",
+        st3_k: "PASSO 03",
+        st3_t: "Ative a MQL5 VPS em 1 Clique",
+        st3_d: "No próprio MT5, clique em <em>Migrar para a VPS</em> (ou use a VPS da sua corretora). Sua conta passa a copiar 24h na nuvem, mesmo com o PC desligado.",
+        ai_tag: "NÃO ACREDITE SÓ NA NOSSA PALAVRA · TRANSPARÊNCIA EM 2 CAMADAS",
+        ai_title: "Audite o QuantShield MultCore na Sua Própria Inteligência Artificial",
+        ai_sub: "<strong>Camada 1 (Auditoria Matemática Aberta):</strong> baixe nosso PDF oficial com o resumo do Strategy Tester do MetaTrader 5 e a série completa dos 60 meses (2022–2026), suba diretamente no ChatGPT, Gemini ou Claude e cole o prompt rigoroso abaixo.<br/><strong>Camada 2 (Prova Imutável em Tempo Real):</strong> acompanhe a conta real conectada direto ao servidor da corretora via MQL5 Signals e Myfxbook Verificado.",
+        ai_prompt_hdr: "PROMPT DE AUDITORIA INSTITUCIONAL (COPIE E COLE NA SUA IA)",
+        ai_btn_pdf: "Baixar Dossiê de Auditoria em PDF (2022–2026) ↓",
+        ai_hint: "PDF oficial pronto para upload direto no ChatGPT, Gemini ou Claude.",
+        req_tag: "PERFIL DE INVESTIDOR & SETUP RECOMENDADO",
+        req_title: "Para Quem É (e Para Quem Não É)",
+        req_for: "<strong>É para você se:</strong> você busca composição de capital no médio/longo prazo, aceita a variância natural de meses negativos dentro da estatística e recusa o risco oculto de acordar com a conta zerada.",
+        req_not: "<strong>NÃO é para você se:</strong> você busca lucro garantido todo mês, quer dobrar a conta em 30 dias, mexe manualmente nas ordens ou cancela no primeiro mês negativo dentro da estatística.",
+        spec_hdr: "Especificações Técnicas para Cópia 100% Fiel",
+        req1: "• <strong>Corretora e Conta:</strong> ECN / Raw Spread, Hedging (Exness Raw Spread MT5 recomendada).",
+        req2: "• <strong>Alavancagem:</strong> 1:500 recomendada (mantém baixa carga de margem em operações simultâneas).",
+        req3: "• <strong>Capital Mínimo Recomendado:</strong> a partir de US$ 1.000 (gestão proporcional exata de 1,50%).",
+        req4: "• <strong>VPS:</strong> MQL5 VPS integrada ou VPS Windows de baixa latência 24/5.",
+        price_tag: "FAIXA INTRODUTÓRIA DE LANÇAMENTO",
+        price_mo: "/ mês",
+        price_sub: "Valor de lançamento durante a formação da primeira base verificada de assinantes. Reajustes programados para <strong>$39/mês</strong> (após 25 assinantes) e <strong>$49/mês</strong> (após 12 meses de histórico ao vivo).",
+        tier1_lbl: "Fase 1 (Lançamento · 0–25 assinantes)",
+        tier1_val: "$30 / mês — ATIVA",
+        tier2_lbl: "Fase 2 (Escala · 25+ assinantes)",
+        tier2_val: "$39 / mês",
+        tier3_lbl: "Fase 3 (Consolidado · 12m+ ao vivo)",
+        tier3_val: "$49 / mês",
+        price_cta: "Assinar QuantShield MultCore no MQL5 →",
+        price_note: "Copy trading 100% não-custodial · Seu dinheiro fica sempre na SUA conta de corretora.",
+        faq_title: "Perguntas Frequentes",
+        faq1_q: "O QuantShield MultCore usa Martingale, Grid ou Preço Médio?",
+        faq1_a: "Nunca. Toda ordem entra no servidor da corretora com Stop Loss rígido dimensionado em 1,50% do saldo. Os módulos de rompimento (Nasdaq e DAX) piramidam apenas a favor de operações vencedoras (+1R / +2R) — jamais contra a tendência.",
+        faq2_q: "Os gráficos desta página vêm de backtests reais do MetaTrader 5?",
+        faq2_a: "Sim. Tanto as 6 curvas individuais quanto a curva consolidada do ecossistema são renderizadas diretamente dos logs de operações executadas no MT5 Strategy Tester no modo Every Tick Based on Real Ticks (histórico tick a tick da Exness, 2022–2026, com latência de 50 ms e custos reais).",
+        faq3_q: "Preciso enviar meu dinheiro para o QuantShield?",
+        faq3_a: "Não. A cópia funciona de forma nativa pelo MQL5 Signals da MetaQuotes. Seu dinheiro permanece 100% na sua própria conta na corretora, sob seu controle total para sacar ou desconectar quando desejar.",
+        faq4_q: "Como vocês lidam com meses negativos?",
+        faq4_a: "Meses negativos fazem parte da matemática de qualquer estratégia honesta (13 de 60 meses na auditoria de 5 anos). Nunca alteramos regras nem alargamos stops, e enviamos relatórios semanais e mensais de aderência para manter total clareza estatística.",
+        ft_sub: "Ecossistema Quantitativo Multiativo · Desenvolvido por Tiago Donega",
+        legal_disc: "<strong>AVISO DE RISCO E TRANSPARÊNCIA:</strong> Operações em mercados financeiros alavancados (CFDs, Índices, Forex, Criptoativos e Commodities) envolvem alto risco de perda de capital e podem não ser adequadas a todos os investidores. Simulações históricas de backtest (MT5 Strategy Tester em Ticks Reais) e resultados passados em conta real não constituem garantia de rentabilidade futura. O QuantShield MultCore fornece sinais automatizados exclusivamente para fins informativos e de copy trading, não configurando consultoria financeira personalizada ou gestão de recursos. Opere apenas com capital de risco."
+      }
+    };
+
+    function fmtNum(val, dec = 1) {
+      const s = val.toFixed(dec);
+      return currentLang === 'pt' ? s.replace('.', ',') : s;
+    }
+
+    function renderEnginesAndMiniCharts() {
+      engineChartInstances.forEach(c => c.destroy());
+      engineChartInstances = [];
+
+      const grid = document.getElementById('enginesGrid');
+      grid.innerHTML = DATA.engines.map((ea, idx) => `
+        <div class="glass rounded-2xl p-5 hover:border-emerald-500/45 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs px-2.5 py-1 rounded font-bold" style="background:${ea.color}22;color:${ea.color};border:1px solid ${ea.color}44">${ea.code} · ${ea.sym}</span>
+              <span class="font-mono text-[11px] text-slate-400">${ea.tf} · ${currentLang === 'pt' ? ea.reg_pt : ea.reg_en}</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">${ea.title}</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-3 leading-relaxed">${currentLang === 'pt' ? ea.desc_pt : ea.desc_en}</p>
+
+            <!-- Mini Chart styled after MT5 Strategy Tester -->
+            <div class="mt5-chart-bg rounded-xl p-2.5 border border-slate-800/90 mb-4">
+              <div class="flex justify-between items-center font-mono text-[10px] text-slate-500 mb-1 px-1">
+                <span>MT5 Real Ticks (2022–2026)</span>
+                <span style="color:${ea.color}" class="font-bold">+${fmtNum(ea.lin_pct, 1)}%</span>
+              </div>
+              <div class="h-28">
+                <canvas id="eaMiniChart_${idx}"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 pt-3 border-t border-slate-800/80 font-mono text-xs text-center">
+            <div><span class="text-slate-500 block text-[10px]">Net R</span><span class="text-emerald-400 font-bold">+${fmtNum(ea.sum_r, 1)}R</span></div>
+            <div><span class="text-slate-500 block text-[10px]">PF</span><span class="text-white font-semibold">${fmtNum(ea.pf, 2)}</span></div>
+            <div><span class="text-slate-500 block text-[10px]">Win%</span><span class="text-slate-200">${fmtNum(ea.wr, 1)}%</span></div>
+            <div><span class="text-slate-500 block text-[10px]">Trades</span><span class="text-slate-300">${ea.trades.toLocaleString('en-US')}</span></div>
+          </div>
+        </div>
+      `).join('');
+
+      DATA.engines.forEach((ea, idx) => {
+        const ctx = document.getElementById('eaMiniChart_' + idx);
+        const chart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: DATA.month_labels,
+            datasets: [{
+              data: ea.cum_pct,
+              borderColor: ea.color,
+              backgroundColor: ea.color + '1A',
+              fill: true,
+              borderWidth: 1.8,
+              pointRadius: 0,
+              pointHoverRadius: 3,
+              tension: 0.18
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A',
+                borderColor: '#334155',
+                borderWidth: 1,
+                callbacks: {
+                  label: ctx => ` +${fmtNum(ctx.parsed.y, 1)}%`
+                }
+              }
+            },
+            scales: {
+              x: { display: false },
+              y: {
+                grid: { color: 'rgba(148,163,184,0.08)' },
+                ticks: {
+                  color: '#64748B',
+                  font: { size: 9 },
+                  maxTicksLimit: 4,
+                  callback: v => v + '%'
+                }
+              }
+            }
+          }
+        });
+        engineChartInstances.push(chart);
+      });
+    }
+
+    function renderTables() {
+      const posWord = currentLang === 'pt' ? 'Positivo' : 'Positive';
+      const totalTradesStr = currentLang === 'pt' ? '3.696' : '3,696';
+      document.getElementById('yearlyBody').innerHTML = DATA.yearly_summary.map(r => `
+        <tr class="hover:bg-slate-800/35">
+          <td class="py-3 font-bold text-white">${r.year}${r.year === 2026 ? '*' : ''}</td>
+          <td class="py-3 text-right text-slate-300">${r.trades}</td>
+          <td class="py-3 text-right text-emerald-400 font-bold">+${fmtNum(r.lin_pct, 1)}%</td>
+          <td class="py-3 text-right text-emerald-300/90">+${fmtNum(r.s1, 1)}%</td>
+          <td class="py-3 text-right text-emerald-300/90">+${fmtNum(r.s2, 1)}%</td>
+          <td class="py-3 text-center text-slate-200">${r.pos_q} / 4</td>
+        </tr>
+      `).join('') + `
+        <tr class="bg-emerald-500/10 font-bold border-t border-emerald-500/30">
+          <td class="py-3 text-white">TOTAL</td>
+          <td class="py-3 text-right text-white">${totalTradesStr}</td>
+          <td class="py-3 text-right text-emerald-400">+${fmtNum(796.4, 1)}%</td>
+          <td class="py-3 text-right text-emerald-300">5/5 ${posWord}</td>
+          <td class="py-3 text-right text-emerald-300">5/5 ${posWord}</td>
+          <td class="py-3 text-center text-white">18 / 20 (90%)</td>
+        </tr>
+      `;
+
+      const monthHdrs = currentLang === 'pt'
+        ? ['Ano', 'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez', 'Total']
+        : ['Year', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Total'];
+      document.getElementById('heatmapHead').innerHTML = `
+        <tr class="text-slate-400">
+          <th class="py-2 text-left pl-2">${monthHdrs[0]}</th>
+          ${monthHdrs.slice(1, 13).map(m => `<th>${m}</th>`).join('')}
+          <th class="text-right pr-2 text-white">${monthHdrs[13]}</th>
+        </tr>
+      `;
+
+      const years = ['2022', '2023', '2024', '2025', '2026'];
+      document.getElementById('heatmapBody').innerHTML = years.map(y => {
+        const row = DATA.monthly_matrix[y];
+        const cells = row.months.map(v => {
+          let cls = 'bg-slate-900 text-slate-400';
+          if (v >= 15) cls = 'bg-emerald-500/35 text-emerald-200 font-semibold';
+          else if (v > 0) cls = 'bg-emerald-500/15 text-emerald-300';
+          else if (v <= -10) cls = 'bg-rose-500/35 text-rose-200 font-semibold';
+          else if (v < 0) cls = 'bg-rose-500/15 text-rose-300';
+          return `<td class="py-2 px-1.5 rounded ${cls}">${v > 0 ? '+' : ''}${fmtNum(v, 1)}%</td>`;
+        }).join('');
+        return `
+          <tr>
+            <td class="py-2 pl-2 text-left font-bold text-white">${y}</td>
+            ${cells}
+            <td class="py-2 pr-2 text-right font-bold text-emerald-400">+${fmtNum(row.total, 1)}%</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderMainChart() {
+      if (mainChartInstance) mainChartInstance.destroy();
+      const labels = mainChartView === 'monthly' ? DATA.month_labels : DATA.q_labels;
+      const values = mainChartView === 'monthly'
+        ? (mainChartUnit === 'pct' ? DATA.cum_all_pct : DATA.cum_all_r)
+        : (mainChartUnit === 'pct' ? DATA.q_cum_pct : DATA.q_cum_r);
+      const suffix = mainChartUnit === 'pct' ? '%' : 'R';
+      const prefixLabel = currentLang === 'pt' ? 'Acumulado' : 'Cumulative';
+
+      mainChartInstance = new Chart(document.getElementById('portfolioMainChart'), {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `QuantShield MultCore (${suffix})`,
+            data: values,
+            borderColor: '#10B981',
+            backgroundColor: 'rgba(16, 185, 129, 0.14)',
+            fill: true,
+            tension: 0.2,
+            borderWidth: 2.5,
+            pointRadius: mainChartView === 'monthly' ? 1.5 : 3.5,
+            pointHoverRadius: 5,
+            pointBackgroundColor: '#34D399'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              borderColor: '#10B981',
+              borderWidth: 1,
+              callbacks: {
+                label: ctx => ` ${prefixLabel}: +${fmtNum(ctx.parsed.y, 1)}${suffix}`
+              }
+            }
+          },
+          scales: {
+            y: {
+              grid: { color: 'rgba(148,163,184,0.1)' },
+              ticks: { callback: v => '+' + v + suffix }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { maxTicksLimit: 12 }
+            }
+          }
+        }
+      });
+    }
+
+    let barChartInstance = null;
+    function renderBarChart() {
+      if (barChartInstance) barChartInstance.destroy();
+      Chart.defaults.color = '#94A3B8';
+      Chart.defaults.font.family = "'JetBrains Mono', monospace";
+
+      barChartInstance = new Chart(document.getElementById('eaBarChart'), {
+        type: 'bar',
+        data: {
+          labels: DATA.engines.map(e => `${e.code} ${e.sym}`),
+          datasets: [{
+            label: currentLang === 'pt' ? 'Retorno Acumulado em R (2022–2026)' : 'Cumulative Return in R (2022–2026)',
+            data: DATA.engines.map(e => e.sum_r),
+            backgroundColor: DATA.engines.map(e => e.color + 'CC'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { callback: v => '+' + v + 'R' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function setMainChartView(v) {
+      mainChartView = v;
+      document.getElementById('btnViewMonthly').className = v === 'monthly'
+        ? 'px-3 py-1.5 rounded-lg border border-emerald-500 bg-emerald-500/20 text-emerald-300 font-semibold transition'
+        : 'px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 transition';
+      document.getElementById('btnViewQuarterly').className = v === 'quarterly'
+        ? 'px-3 py-1.5 rounded-lg border border-emerald-500 bg-emerald-500/20 text-emerald-300 font-semibold transition'
+        : 'px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 transition';
+      renderMainChart();
+    }
+
+    function setMainChartUnit(u) {
+      mainChartUnit = u;
+      document.getElementById('btnUnitPct').className = u === 'pct'
+        ? 'px-3 py-1.5 rounded-lg border border-emerald-500 bg-emerald-500/20 text-emerald-300 font-semibold transition'
+        : 'px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 transition';
+      document.getElementById('btnUnitR').className = u === 'r'
+        ? 'px-3 py-1.5 rounded-lg border border-emerald-500 bg-emerald-500/20 text-emerald-300 font-semibold transition'
+        : 'px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 transition';
+      renderMainChart();
+    }
+
+    function setHaircut(val) {
+      currentHaircut = val;
+      document.querySelectorAll('.haircut-btn').forEach(b => {
+        b.className = 'haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-slate-700 bg-slate-900 text-slate-300 transition';
+      });
+      const id = val === 0.65 ? 'btnH65' : val === 0.50 ? 'btnH50' : 'btnH35';
+      document.getElementById(id).className = 'haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold transition';
+      updateCalc();
+    }
+
+    function setFee(val) {
+      currentFee = val;
+      document.querySelectorAll('.fee-btn').forEach(b => {
+        b.className = 'fee-btn py-1.5 rounded border border-slate-700 bg-slate-900 text-slate-300';
+      });
+      document.getElementById('fee' + val).className = 'fee-btn py-1.5 rounded border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold';
+      document.getElementById('feeDisplay').textContent = `$${val} / ${currentLang === 'pt' ? 'mês' : 'mo'}`;
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const cap = parseFloat(document.getElementById('capSlider').value);
+      document.getElementById('capDisplay').textContent = '$' + cap.toLocaleString('en-US');
+      const adjMoPct = DATA.avg_mo_pct * (1 - currentHaircut);
+      const moUsd = cap * (adjMoPct / 100);
+      const yrNet = (moUsd * 12) - (currentFee * 12);
+      const feePct = (currentFee / cap) * 100;
+      const stressDd = cap * 0.21;
+
+      document.getElementById('outMonthlyPct').textContent = '+' + fmtNum(adjMoPct, 2) + '%';
+      document.getElementById('outMonthlyUsd').textContent = `~$${Math.round(moUsd).toLocaleString('en-US')} / ${currentLang === 'pt' ? 'mês' : 'month'}`;
+      document.getElementById('outYearlyUsd').textContent = (yrNet >= 0 ? '+$' : '-$') + Math.abs(Math.round(yrNet)).toLocaleString('en-US');
+      document.getElementById('outYearlyNetNote').textContent = currentLang === 'pt'
+        ? `Já descontando $${currentFee * 12}/ano de assinatura`
+        : `After $${currentFee * 12}/yr signal fee`;
+      document.getElementById('outFeePct').textContent = fmtNum(feePct, 2) + '%';
+      document.getElementById('outStressDd').textContent = '-$' + Math.round(stressDd).toLocaleString('en-US');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'pt' : 'en';
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+      document.title = I18N[currentLang].page_title;
+      document.getElementById('langToggle').textContent = currentLang === 'en' ? 'PT-BR' : 'EN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) {
+          el.innerHTML = I18N[currentLang][key];
+        }
+      });
+      document.getElementById('aiPromptText').textContent = PROMPTS[currentLang];
+      document.getElementById('copyBtn').textContent = currentLang === 'pt' ? 'Copiar Prompt' : 'Copy Prompt';
+      document.getElementById('feeDisplay').textContent = `$${currentFee} / ${currentLang === 'pt' ? 'mês' : 'mo'}`;
+      renderBarChart();
+      renderEnginesAndMiniCharts();
+      renderTables();
+      renderMainChart();
+      updateCalc();
+    }
+
+    function copyPrompt() {
+      const txt = document.getElementById('aiPromptText').textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = currentLang === 'pt' ? 'Copiado ✓' : 'Copied ✓';
+        setTimeout(() => btn.textContent = currentLang === 'pt' ? 'Copiar Prompt' : 'Copy Prompt', 2200);
+      });
+    }
+
+    renderBarChart();
+    renderEnginesAndMiniCharts();
+    renderTables();
+    renderMainChart();
+    updateCalc();
+  </script>
+</body>
+</html>
