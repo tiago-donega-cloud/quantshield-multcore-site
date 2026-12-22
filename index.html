@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuantShield MultCore — 100% Automated Multi-Asset Quantitative Ecosystem</title>
   <meta name="description" content="100% automated multi-asset quantitative trading ecosystem with 6 independent engines across 5 global markets. Fixed 1.50% server-side Stop Loss. Zero Martingale, Zero Grid, Zero Overnight Risk." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L40 10V23C40 33.4 33.1 41.7 24 44C14.9 41.7 8 33.4 8 23V10L24 4Z' fill='%230F172A' stroke='%2310B981' stroke-width='2.6'/%3E%3Ccircle cx='24' cy='22.4' r='4.2' fill='%23FBBF24'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -55,20 +56,34 @@
   <header class="fixed top-0 inset-x-0 z-50 border-b border-slate-800/80 bg-[#070B14]/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-3 group">
-        <!-- Minimalist Geometric Shield + 6 Core Nodes -->
+        <!-- Minimalist Animated Shield + 6 Core Nodes + Golden Core -->
         <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="QuantShield MultCore Logo">
-          <path d="M24 4L40 10V23C40 33.4 33.1 41.7 24 44C14.9 41.7 8 33.4 8 23V10L24 4Z" fill="#0F172A" stroke="#10B981" stroke-width="2.2"/>
-          <path d="M24 12L33 17.2V27.6L24 32.8L15 27.6V17.2L24 12Z" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.2"/>
-          <line x1="24" y1="12" x2="24" y2="32.8" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
-          <line x1="15" y1="17.2" x2="33" y2="27.6" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
-          <line x1="33" y1="17.2" x2="15" y2="27.6" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
-          <circle cx="24" cy="12" r="2.2" fill="#10B981"/>
-          <circle cx="33" cy="17.2" r="2.2" fill="#34D399"/>
-          <circle cx="33" cy="27.6" r="2.2" fill="#10B981"/>
-          <circle cx="24" cy="32.8" r="2.2" fill="#34D399"/>
-          <circle cx="15" cy="27.6" r="2.2" fill="#10B981"/>
-          <circle cx="15" cy="17.2" r="2.2" fill="#34D399"/>
-          <circle cx="24" cy="22.4" r="3" fill="#F8FAFC"/>
+          <defs>
+            <radialGradient id="navGoldCore" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FFFBEB"/>
+              <stop offset="45%" stop-color="#FEF08A"/>
+              <stop offset="100%" stop-color="#F59E0B"/>
+            </radialGradient>
+          </defs>
+          <path d="M24 4L40 10V23C40 33.4 33.1 41.7 24 44C14.9 41.7 8 33.4 8 23V10L24 4Z" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.1"/>
+          <path d="M24 4L40 10V23C40 33.4 33.1 41.7 24 44C14.9 41.7 8 33.4 8 23V10L24 4Z" stroke="#34D399" stroke-width="2.1" stroke-dasharray="18 96" stroke-linecap="round">
+            <animate attributeName="stroke-dashoffset" from="114" to="0" dur="3.6s" repeatCount="indefinite"/>
+          </path>
+          <path d="M24 12L33 17.2V27.6L24 32.8L15 27.6V17.2L24 12Z" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.2"/>
+          <line x1="24" y1="12" x2="24" y2="32.8" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
+          <line x1="15" y1="17.2" x2="33" y2="27.6" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
+          <line x1="33" y1="17.2" x2="15" y2="27.6" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
+          <circle cx="24" cy="12" r="2.1" fill="#10B981"/>
+          <circle cx="33" cy="17.2" r="2.1" fill="#34D399"/>
+          <circle cx="33" cy="27.6" r="2.1" fill="#10B981"/>
+          <circle cx="24" cy="32.8" r="2.1" fill="#34D399"/>
+          <circle cx="15" cy="27.6" r="2.1" fill="#10B981"/>
+          <circle cx="15" cy="17.2" r="2.1" fill="#34D399"/>
+          <circle cx="24" cy="22.4" r="5.2" fill="#F59E0B" fill-opacity="0.28">
+            <animate attributeName="r" values="4.6;6.2;4.6" dur="2.8s" repeatCount="indefinite"/>
+            <animate attributeName="fill-opacity" values="0.22;0.42;0.22" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="24" cy="22.4" r="3.1" fill="url(#navGoldCore)"/>
         </svg>
         <div class="leading-tight">
           <div class="font-bold tracking-wider text-white text-sm sm:text-base">QUANTSHIELD</div>
@@ -98,11 +113,223 @@
   </header>
 
   <!-- 1. HERO (ABOVE THE FOLD) -->
-  <section id="top" class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 overflow-hidden grid-bg">
-    <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+  <section id="top" class="relative pt-24 pb-20 lg:pt-28 lg:pb-24 overflow-hidden grid-bg">
+    <div class="absolute top-14 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <div class="max-w-4xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 font-mono text-xs mb-6">
+        <!-- Animated QuantShield MultCore Emblem (6 Engines · Golden Protected Core) -->
+        <div class="flex flex-col items-center justify-center mb-5">
+          <div class="relative inline-flex items-center justify-center">
+            <div class="absolute inset-0 bg-amber-400/10 blur-2xl rounded-full scale-75 pointer-events-none"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-28 h-32 sm:w-32 sm:h-36 drop-shadow-[0_0_28px_rgba(16,185,129,0.28)]" viewBox="0 0 220 240"  fill="none" role="img" aria-label="QuantShield MultCore Animated Emblem">
+            <defs>
+              <radialGradient id="qshOuterHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#10B981" stop-opacity="0.28" />
+                <stop offset="55%" stop-color="#10B981" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="qshShieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#111C33" />
+                <stop offset="100%" stop-color="#070C17" />
+              </linearGradient>
+              <linearGradient id="qshShieldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8FAFC" />
+                <stop offset="50%" stop-color="#CBD5E1" />
+                <stop offset="100%" stop-color="#94A3B8" />
+              </linearGradient>
+              <radialGradient id="qshGoldAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.90" />
+                <stop offset="32%" stop-color="#F59E0B" stop-opacity="0.52" />
+                <stop offset="68%" stop-color="#D97706" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#D97706" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="qshGoldCore" cx="38%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFFBEB" />
+                <stop offset="35%" stop-color="#FEF08A" />
+                <stop offset="72%" stop-color="#F59E0B" />
+                <stop offset="100%" stop-color="#B45309" />
+              </radialGradient>
+              <linearGradient id="qshGoldEm" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FDE68A" />
+                <stop offset="50%" stop-color="#34D399" />
+                <stop offset="100%" stop-color="#A7F3D0" />
+              </linearGradient>
+              <filter id="qshGlowSoft" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="qshGlowGold" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <clipPath id="qshShieldClip">
+                <path d="M 110,22 L 184,52 L 181,120 C 177,171 144,203 110,218 C 76,203 43,171 39,120 L 36,52 Z" />
+              </clipPath>
+            </defs>
+
+            <style>
+              .qsh-sweep-1 {
+                stroke-dasharray: 76 464;
+                stroke-dashoffset: 540;
+                animation: qshOrbitOuter 3.6s linear infinite;
+              }
+              .qsh-sweep-2 {
+                stroke-dasharray: 58 482;
+                stroke-dashoffset: 270;
+                animation: qshOrbitOuter 3.6s linear infinite;
+              }
+              .qsh-inner-gold {
+                stroke-dasharray: 66 404;
+                stroke-dashoffset: 0;
+                animation: qshOrbitInnerRev 4.4s linear infinite;
+              }
+              .qsh-hex-flow {
+                stroke-dasharray: 34 58;
+                stroke-dashoffset: 92;
+                animation: qshHexGlide 2.6s linear infinite;
+              }
+              .qsh-spoke {
+                stroke-dasharray: 14 58;
+                stroke-dashoffset: 72;
+                animation: qshSpokeGlide 2.7s ease-in-out infinite;
+              }
+              .qsh-gold-pulse {
+                transform-origin: 110px 118px;
+                animation: qshGoldBreath 2.8s ease-in-out infinite;
+              }
+              .qsh-gold-star {
+                transform-origin: 110px 118px;
+                animation: qshStarTwinkle 2.8s ease-in-out infinite;
+              }
+              .qsh-node {
+                animation: qshNodeGlow 2.7s ease-in-out infinite;
+              }
+              @keyframes qshOrbitOuter {
+                0%   { stroke-dashoffset: 540; }
+                100% { stroke-dashoffset: 0; }
+              }
+              @keyframes qshOrbitInnerRev {
+                0%   { stroke-dashoffset: 0; }
+                100% { stroke-dashoffset: 470; }
+              }
+              @keyframes qshHexGlide {
+                0%   { stroke-dashoffset: 92; }
+                100% { stroke-dashoffset: 0; }
+              }
+              @keyframes qshSpokeGlide {
+                0%   { stroke-dashoffset: 64; opacity: 0; }
+                20%  { opacity: 0.95; }
+                75%  { opacity: 0.9; }
+                100% { stroke-dashoffset: -14; opacity: 0; }
+              }
+              @keyframes qshGoldBreath {
+                0%, 100% { opacity: 0.72; transform: scale(0.94); }
+                50%      { opacity: 1;    transform: scale(1.10); }
+              }
+              @keyframes qshStarTwinkle {
+                0%, 100% { opacity: 0.65; transform: scale(0.88) rotate(0deg); }
+                50%      { opacity: 1;    transform: scale(1.12) rotate(12deg); }
+              }
+              @keyframes qshNodeGlow {
+                0%, 60%, 100% { opacity: 0.78; }
+                82%           { opacity: 1; fill: #D1FAE5; }
+              }
+              @media (prefers-reduced-motion: reduce) {
+                .qsh-sweep-1, .qsh-sweep-2, .qsh-inner-gold,
+                .qsh-hex-flow, .qsh-spoke, .qsh-gold-pulse,
+                .qsh-gold-star, .qsh-node { animation: none !important; }
+              }
+            </style>
+
+            <!-- Soft Ambient Halo -->
+            <ellipse cx="110" cy="120" rx="102" ry="110" fill="url(#qshOuterHalo)" />
+
+            <!-- Shield Dark Armor Interior -->
+            <path d="M 110,22 L 184,52 L 181,120 C 177,171 144,203 110,218 C 76,203 43,171 39,120 L 36,52 Z" fill="url(#qshShieldFill)" />
+
+            <!-- Radiant Golden Core Aura Inside Shield -->
+            <g clip-path="url(#qshShieldClip)">
+              <circle cx="110" cy="118" r="68" fill="url(#qshGoldAura)" class="qsh-gold-pulse" />
+            </g>
+
+            <!-- Inner Shield Accent Line + Golden Shimmer -->
+            <path d="M 110,34 L 173,60 L 170,119 C 167,162 138,190 110,203 C 82,190 53,162 50,119 L 47,60 Z" fill="none" stroke="#10B981" stroke-opacity="0.35" stroke-width="1.4" />
+            <path d="M 110,34 L 173,60 L 170,119 C 167,162 138,190 110,203 C 82,190 53,162 50,119 L 47,60 Z" fill="none" stroke="#FBBF24" stroke-opacity="0.88" stroke-width="1.9" stroke-linecap="round" filter="url(#qshGlowSoft)" class="qsh-inner-gold" />
+
+            <!-- 6-Core Hexagonal Circuit Base -->
+            <path d="M 110.0,72.0 L 149.84,95.0 L 149.84,141.0 L 110.0,164.0 L 70.16,141.0 L 70.16,95.0 Z" fill="none" stroke="#10B981" stroke-opacity="0.50" stroke-width="2.1" />
+              <line x1="110.0" y1="118.0" x2="110.0" y2="72.0" stroke="#10B981" stroke-opacity="0.45" stroke-width="2.1" />
+              <line x1="110.0" y1="118.0" x2="149.84" y2="95.0" stroke="#10B981" stroke-opacity="0.45" stroke-width="2.1" />
+              <line x1="110.0" y1="118.0" x2="149.84" y2="141.0" stroke="#10B981" stroke-opacity="0.45" stroke-width="2.1" />
+              <line x1="110.0" y1="118.0" x2="110.0" y2="164.0" stroke="#10B981" stroke-opacity="0.45" stroke-width="2.1" />
+              <line x1="110.0" y1="118.0" x2="70.16" y2="141.0" stroke="#10B981" stroke-opacity="0.45" stroke-width="2.1" />
+              <line x1="110.0" y1="118.0" x2="70.16" y2="95.0" stroke="#10B981" stroke-opacity="0.45" stroke-width="2.1" />
+
+            <!-- Animated Light Gliding Across Circuit Lines -->
+            <path d="M 110.0,72.0 L 149.84,95.0 L 149.84,141.0 L 110.0,164.0 L 70.16,141.0 L 70.16,95.0 Z" fill="none" stroke="#6EE7B7" stroke-width="2.7" stroke-linecap="round" filter="url(#qshGlowSoft)" class="qsh-hex-flow" />
+            <g filter="url(#qshGlowSoft)">
+              <line x1="110.0" y1="118.0" x2="110.0" y2="72.0" stroke="url(#qshGoldEm)" stroke-width="2.7" stroke-linecap="round" class="qsh-spoke" style="animation-delay: -0.0s;" />
+              <line x1="110.0" y1="118.0" x2="149.84" y2="95.0" stroke="url(#qshGoldEm)" stroke-width="2.7" stroke-linecap="round" class="qsh-spoke" style="animation-delay: -0.45s;" />
+              <line x1="110.0" y1="118.0" x2="149.84" y2="141.0" stroke="url(#qshGoldEm)" stroke-width="2.7" stroke-linecap="round" class="qsh-spoke" style="animation-delay: -0.9s;" />
+              <line x1="110.0" y1="118.0" x2="110.0" y2="164.0" stroke="url(#qshGoldEm)" stroke-width="2.7" stroke-linecap="round" class="qsh-spoke" style="animation-delay: -1.35s;" />
+              <line x1="110.0" y1="118.0" x2="70.16" y2="141.0" stroke="url(#qshGoldEm)" stroke-width="2.7" stroke-linecap="round" class="qsh-spoke" style="animation-delay: -1.8s;" />
+              <line x1="110.0" y1="118.0" x2="70.16" y2="95.0" stroke="url(#qshGoldEm)" stroke-width="2.7" stroke-linecap="round" class="qsh-spoke" style="animation-delay: -2.25s;" />
+            </g>
+
+            <!-- 6 Outer Emerald Nodes -->
+              <g>
+                <circle cx="110.0" cy="72.0" r="7.8" fill="#081C20" stroke="#10B981" stroke-width="2.2" />
+                <circle cx="110.0" cy="72.0" r="3.4" fill="#34D399" class="qsh-node" style="animation-delay: -0.0s;" />
+              </g>
+              <g>
+                <circle cx="149.84" cy="95.0" r="7.8" fill="#081C20" stroke="#10B981" stroke-width="2.2" />
+                <circle cx="149.84" cy="95.0" r="3.4" fill="#34D399" class="qsh-node" style="animation-delay: -0.45s;" />
+              </g>
+              <g>
+                <circle cx="149.84" cy="141.0" r="7.8" fill="#081C20" stroke="#10B981" stroke-width="2.2" />
+                <circle cx="149.84" cy="141.0" r="3.4" fill="#34D399" class="qsh-node" style="animation-delay: -0.9s;" />
+              </g>
+              <g>
+                <circle cx="110.0" cy="164.0" r="7.8" fill="#081C20" stroke="#10B981" stroke-width="2.2" />
+                <circle cx="110.0" cy="164.0" r="3.4" fill="#34D399" class="qsh-node" style="animation-delay: -1.35s;" />
+              </g>
+              <g>
+                <circle cx="70.16" cy="141.0" r="7.8" fill="#081C20" stroke="#10B981" stroke-width="2.2" />
+                <circle cx="70.16" cy="141.0" r="3.4" fill="#34D399" class="qsh-node" style="animation-delay: -1.8s;" />
+              </g>
+              <g>
+                <circle cx="70.16" cy="95.0" r="7.8" fill="#081C20" stroke="#10B981" stroke-width="2.2" />
+                <circle cx="70.16" cy="95.0" r="3.4" fill="#34D399" class="qsh-node" style="animation-delay: -2.25s;" />
+              </g>
+
+            <!-- Outer Metallic Shield Frame + Two Orbiting Light Sheens -->
+            <path d="M 110,22 L 184,52 L 181,120 C 177,171 144,203 110,218 C 76,203 43,171 39,120 L 36,52 Z" fill="none" stroke="url(#qshShieldMetal)" stroke-width="4.8" stroke-linejoin="round" />
+            <path d="M 110,22 L 184,52 L 181,120 C 177,171 144,203 110,218 C 76,203 43,171 39,120 L 36,52 Z" fill="none" stroke="#A7F3D0" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#qshGlowSoft)" class="qsh-sweep-1" />
+            <path d="M 110,22 L 184,52 L 181,120 C 177,171 144,203 110,218 C 76,203 43,171 39,120 L 36,52 Z" fill="none" stroke="#FDE68A" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#qshGlowSoft)" class="qsh-sweep-2" />
+
+            <!-- Radiant Golden Core + 4-Point Starlight Glint -->
+            <g filter="url(#qshGlowGold)">
+              <circle cx="110" cy="118" r="12" fill="#D97706" fill-opacity="0.45" class="qsh-gold-pulse" />
+              <circle cx="110" cy="118" r="9.6" fill="url(#qshGoldCore)" stroke="#FEF08A" stroke-width="1.2" />
+            </g>
+            <g class="qsh-gold-star" filter="url(#qshGlowSoft)">
+              <path d="M 110,97 L 112.3,115.7 L 131,118 L 112.3,120.3 L 110,139 L 107.7,120.3 L 89,118 L 107.7,115.7 Z" fill="#FEF9C3" fill-opacity="0.92" />
+            </g>
+            <circle cx="110" cy="118" r="3.6" fill="#FFFBEB" />
+          </svg>
+          </div>
+          <div class="font-mono text-[11px] tracking-[0.34em] text-slate-400 uppercase mt-1">
+            QUANTSHIELD <span class="text-emerald-400 font-semibold">MULTCORE</span>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 font-mono text-xs mb-5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span data-i18n="hero_badge">6 ENGINES · 5 MARKETS · HARD 1.50% SL · ZERO MARTINGALE · ZERO OVERNIGHT</span>
         </div>
