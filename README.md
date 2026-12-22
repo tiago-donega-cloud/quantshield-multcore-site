@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://quantshield-multcore.donega-link.workers.dev" target="_blank">
-    <img src="./quantshield-banner.gif" alt="QuantShield MultCore — Institutional Multi-Asset Quantitative Ecosystem" width="100%" />
+    <img src="./quantshield-banner.svg" alt="QuantShield MultCore — Institutional Multi-Asset Quantitative Portfolio" width="100%" />
   </a>
 </p>
 
