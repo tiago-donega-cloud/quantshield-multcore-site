@@ -121,7 +121,7 @@
         <div class="flex flex-col items-center justify-center mb-5">
           <div class="relative inline-flex items-center justify-center">
             <div class="absolute inset-0 bg-amber-400/10 blur-2xl rounded-full scale-75 pointer-events-none"></div>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-28 h-32 sm:w-32 sm:h-36 drop-shadow-[0_0_28px_rgba(16,185,129,0.28)]" viewBox="0 0 220 240"  fill="none" role="img" aria-label="QuantShield MultCore Animated Emblem">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-28 h-32 sm:w-32 sm:h-36 drop-shadow-[0_0_28px_rgba(16,185,129,0.28)]" viewBox="0 0 220 240" fill="none" role="img" aria-label="QuantShield MultCore Animated Emblem">
             <defs>
               <radialGradient id="qshOuterHalo" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#10B981" stop-opacity="0.28" />
@@ -410,7 +410,7 @@
           </div>
           <div class="flex items-start gap-3">
             <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
-            <span data-i18n="chk8"><strong>Institutional Governance:</strong> Weekly &amp; Monthly Adherence Reports verifying live performance, 100% code fidelity, and statistical bands.</span>
+            <span data-i18n="chk8"><strong>Subscriber Discord &amp; Governance:</strong> direct access to our private Discord community receiving Weekly &amp; Monthly Adherence Reports.</span>
           </div>
         </div>
       </div>
@@ -817,15 +817,18 @@
     </div>
   </section>
 
-  <!-- 7. LIVE ADHERENCE REPORTS + CLOUD VPS + 3-STEP ACTIVATION -->
+  <!-- 7. LIVE ADHERENCE REPORTS + DISCORD COMMUNITY + 3-STEP ACTIVATION -->
   <section id="governance" class="py-20 border-t border-slate-800/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="live_tag">EXCLUSIVE EDGE · LIVE GOVERNANCE</span>
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="live_tag">EXCLUSIVE EDGE · SUBSCRIBER GOVERNANCE</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="live_title">Weekly &amp; Monthly Adherence Reports</h2>
+          <p class="text-sm sm:text-base text-slate-300 mt-2.5 leading-relaxed" data-i18n="live_discord">
+            Active subscribers receive direct access to our <strong>Private Discord Subscriber Community</strong>, where Weekly &amp; Monthly Adherence Reports are delivered alongside live execution updates and statistical tracking.
+          </p>
         </div>
-        <div class="flex flex-wrap gap-3">
+        <div class="flex flex-wrap gap-3 shrink-0">
           <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="px-4 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-mono text-xs hover:bg-emerald-500/20 transition" data-i18n="badge_mql5">MQL5 Signals (Verified Live) ↗</a>
           <a href="#subscribe" data-myfx-link class="px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 font-mono text-xs hover:border-slate-500 transition" data-i18n="badge_myfx">Myfxbook Verified ↗</a>
         </div>
@@ -836,7 +839,7 @@
           <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-mono text-emerald-400 font-bold mb-4">01</div>
           <h3 class="text-base font-bold text-white mb-2" data-i18n="gov1_t">Transparent Period Return</h3>
           <p class="text-sm text-slate-400 leading-relaxed" data-i18n="gov1_d">
-            Clear weekly and monthly live-account closing figures reconciled against actual broker spread and slippage.
+            Clear weekly and monthly live-account closing figures reconciled against actual broker spread and slippage — delivered inside the subscriber Discord.
           </p>
         </div>
         <div class="glass rounded-2xl p-6">
@@ -920,12 +923,17 @@
 4. Compare this risk architecture against typical retail Gold Grid/Martingale signals on MQL5. Be brutally honest.</pre>
           </div>
 
-          <div class="flex flex-wrap items-center gap-4">
+          <div class="flex flex-wrap items-center gap-4 mb-5">
             <!-- Place QuantShield_MultCore_Audit_Pack.pdf in the same folder as index.html to enable 1-click download -->
             <a href="./QuantShield_MultCore_Audit_Pack.pdf" download="QuantShield_MultCore_Audit_Pack.pdf" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg inline-flex items-center gap-2" data-i18n="ai_btn_pdf">
               Download 5-Year Audit Pack PDF (2022–2026) ↓
             </a>
             <span class="text-xs text-slate-400 font-mono" data-i18n="ai_hint">Official PDF formatted for 1-click upload into ChatGPT, Gemini, or Claude.</span>
+          </div>
+
+          <!-- Trade-by-Trade CSV Verification Notice -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/25 text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="ai_csv_notice">
+            <strong class="text-emerald-400">Need Trade-by-Trade Proof for Deep AI Verification?</strong> Upon request, we can provide the complete MetaTrader 5 real-tick trade logs (<code class="font-mono text-emerald-300">.csv</code> covering all 3,696 audited trades) so your AI can verify every individual trade, date, and return independently — with zero exposure of proprietary source code.
           </div>
         </div>
       </div>
@@ -1035,7 +1043,7 @@
             <span class="text-emerald-400 font-mono">+</span>
           </summary>
           <p class="text-sm text-slate-400 mt-3 leading-relaxed" data-i18n="faq4_a">
-            Losing months are a mathematical reality in any honest strategy (13 out of 60 months in our 5-year audit). We never disable rules or widen stops, and publish weekly and monthly adherence reports for complete clarity.
+            Losing months are a mathematical reality in any honest strategy (13 out of 60 months in our 5-year audit). We never disable rules or widen stops, and deliver weekly and monthly adherence reports inside our private subscriber Discord community for complete clarity.
           </p>
         </details>
       </div>
@@ -1123,7 +1131,7 @@
         chk5: "<strong>Extreme-Event Shielding:</strong> hard server-side Stop Loss on every order, max-spread filters, and US/EU holiday calendars.",
         chk6: "<strong>5-Year Consistency (2022–2026):</strong> 5/5 positive years (worst year: +119.3%), 10/10 positive semesters, and 78.3% positive months.",
         chk7: "<strong>Mathematically Proven (Not Luck):</strong> 3,696 real-tick trades passing top institutional quant tests (t-stat 6.99 &amp; Quarterly Sharpe 3.09).",
-        chk8: "<strong>Institutional Governance:</strong> Weekly & Monthly Adherence Reports verifying live performance, 100% code fidelity, and statistical bands.",
+        chk8: "<strong>Subscriber Discord &amp; Governance:</strong> direct access to our private Discord community receiving Weekly &amp; Monthly Adherence Reports.",
         trap_tag: "BUILT TO LAST · ANTI-BLOWUP ENGINEERING",
         trap_title: "5 Green Reliability Bars vs. The Grid/Martingale Trap",
         trap_sub: "Most top-ranked retail signals fabricate smooth curves for a few months using hidden Grid or Martingale — until a single extreme trend wipes out subscriber equity. QuantShield MultCore is engineered in the exact opposite direction.",
@@ -1137,16 +1145,16 @@
         cmp_r2_v2: "Deep underwater equity spikes masked behind green balance",
         cmp_r3_k: "Position Scaling",
         cmp_r3_v1: "Pyramids ONLY into winning trends (+1R / +2R)",
-        cmp_r3_v2: "Averages down & doubles lots into losing positions",
+        cmp_r3_v2: "Averages down &amp; doubles lots into losing positions",
         cmp_r4_k: "True Diversification",
-        cmp_r4_v1: "6 uncorrelated engines across 5 markets & 2 regimes",
+        cmp_r4_v1: "6 uncorrelated engines across 5 markets &amp; 2 regimes",
         cmp_r4_v2: "Single-asset concentration (100% Gold or EURUSD)",
-        cmp_r5_k: "Overnight & Gap Exposure",
+        cmp_r5_k: "Overnight &amp; Gap Exposure",
         cmp_r5_v1: "100% Intraday flat before close ($0.00 swap)",
         cmp_r5_v2: "Holds losing baskets for days/weeks paying heavy swap",
-        cmp_r6_k: "Transparency & Audit",
-        cmp_r6_v1: "Exposes worst month (-20.9%), -35%/-50% haircut & AI PDF",
-        cmp_r6_v2: "Cherry-picked 3-month screenshots & hype claims",
+        cmp_r6_k: "Transparency &amp; Audit",
+        cmp_r6_v1: "Exposes worst month (-20.9%), -35%/-50% haircut &amp; AI PDF",
+        cmp_r6_v2: "Cherry-picked 3-month screenshots &amp; hype claims",
         r4_title: "The 4 Hidden Risks of Typical Copy Trading — and How We Eliminate Each",
         r4_1_bad: "Risk 1 · Depending on an unknown human trader",
         r4_1_q: "What if the operator slips up, travels, quits, or disappears?",
@@ -1156,10 +1164,10 @@
         r4_2_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Dedicated 24/7 high-availability Windows Server VPS executing every entry and daily close with automated telemetry.',
         r4_3_bad: "Risk 3 · Emotional strategy drift",
         r4_3_q: "Traders deleting stops or breaking rules on a bad day.",
-        r4_3_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Immutable code + Weekly & Monthly Adherence Reports proving 100% compliance with audited rules.',
+        r4_3_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Immutable code + Weekly &amp; Monthly Adherence Reports proving 100% compliance with audited rules.',
         r4_4_bad: "Risk 4 · Unverified marketing claims",
         r4_4_q: "Praising a robot without opening real historical data.",
-        r4_4_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on MQL5 & Myfxbook.',
+        r4_4_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on MQL5 &amp; Myfxbook.',
         arch_tag: "ECOSYSTEM ARCHITECTURE · 6 ENGINES ACROSS 2 REGIMES",
         arch_title: "Classic, Timeless Strategies — Every Engine Individually Audited",
         arch_note: 'No fragile black boxes or "magic AI" buzzwords. We pair independent Trend/Breakout engines with Mean-Reversion/Liquidity engines. Below are the actual 5-year equity curves (2022–2026) rendered from official MT5 Strategy Tester logs (Real Ticks · 50 ms) for each of the 6 robots.',
@@ -1236,12 +1244,13 @@
         calc_o4: "Max Risk per Trade (1.50% SL)",
         calc_o4_sub: "Hard server-side Stop Loss · Zero Martingale",
         calc_disc: '<strong class="text-amber-300">GROSS RETURN NOTICE:</strong> Projections reflect <strong>gross audited returns</strong> based on the 2022–2026 MT5 real-tick monthly average (+13.27%/mo) and do <strong>not</strong> deduct broker commissions, variable spread widening, additional live slippage, signal subscription fees, VPS costs, or taxes (income tax). Each investor should deduct their own operational and tax costs. Actual monthly outcomes fluctuate significantly (including losing months) and past results do not guarantee future performance.',
-        live_tag: "EXCLUSIVE EDGE · LIVE GOVERNANCE",
+        live_tag: "EXCLUSIVE EDGE · SUBSCRIBER GOVERNANCE",
         live_title: "Weekly & Monthly Adherence Reports",
+        live_discord: 'Active subscribers receive direct access to our <strong>Private Discord Subscriber Community</strong>, where Weekly &amp; Monthly Adherence Reports are delivered alongside live execution updates and statistical tracking.',
         badge_mql5: "MQL5 Signals (Verified Live) ↗",
         badge_myfx: "Myfxbook Verified ↗",
         gov1_t: "Transparent Period Return",
-        gov1_d: "Clear weekly and monthly live-account closing figures reconciled against actual broker spread and slippage.",
+        gov1_d: "Clear weekly and monthly live-account closing figures reconciled against actual broker spread and slippage — delivered inside the subscriber Discord.",
         gov2_t: "Strategy Adherence Seal (100%)",
         gov2_d: "Auditable confirmation that all 6 engines executed the exact original code 24/7 on dedicated VPS with zero manual interference.",
         gov3_t: "Statistical Adherence Seal",
@@ -1264,6 +1273,7 @@
         ai_prompt_hdr: "INSTITUTIONAL DUE-DILIGENCE PROMPT (COPY & PASTE INTO YOUR AI)",
         ai_btn_pdf: "Download 5-Year Audit Pack PDF (2022–2026) ↓",
         ai_hint: "Official PDF formatted for 1-click upload into ChatGPT, Gemini, or Claude.",
+        ai_csv_notice: '<strong class="text-emerald-400">Need Trade-by-Trade Proof for Deep AI Verification?</strong> Upon request, we can provide the complete MetaTrader 5 real-tick trade logs (<code class="font-mono text-emerald-300">.csv</code> covering all 3,696 audited trades) so your AI can verify every individual trade, date, and return independently — with zero exposure of proprietary source code.',
         req_tag: "INVESTOR PROFILE & RECOMMENDED SETUP",
         req_title: "Who This Ecosystem Is For (and Not For)",
         req_for: "<strong>For you if:</strong> you want to capture strong short-term returns while protecting and scaling those gains over the long term, value true multi-year consistency, demand a 100% automated ecosystem free from human error or emotional interference, want battle-tested architecture built to weather time, global instability, and stock market crashes, and understand the real power of compounding to multiply your capital.",
@@ -1292,7 +1302,7 @@
         faq3_q: "Do I send my capital to QuantShield?",
         faq3_a: "No. Copying runs natively via MetaQuotes MQL5 Signals. Your funds remain 100% under your custody at your own broker, and you can withdraw or disconnect anytime.",
         faq4_q: "How do you handle losing months?",
-        faq4_a: "Losing months are a mathematical reality in any honest strategy (13 out of 60 months in our 5-year audit). We never disable rules or widen stops, and publish weekly and monthly adherence reports for complete clarity.",
+        faq4_a: "Losing months are a mathematical reality in any honest strategy (13 out of 60 months in our 5-year audit). We never disable rules or widen stops, and deliver weekly and monthly adherence reports inside our private subscriber Discord community for complete clarity.",
         ft_sub: "Institutional Multi-Asset Quantitative Ecosystem · Developed by Tiago Donega",
         legal_disc: "<strong>RISK DISCLAIMER:</strong> Trading leveraged financial markets (CFDs, Indices, Forex, Cryptocurrencies, and Commodities) carries a high risk of loss and may not be suitable for all investors. Historical backtest simulations (MT5 Strategy Tester on Real Ticks) and past live performance do not guarantee future results. QuantShield MultCore provides automated trading signals solely for informational and copy-trading purposes and does not constitute personalized financial advice or asset management. Trade only with risk capital."
       },
@@ -1329,7 +1339,7 @@
         chk5: "<strong>Blindagem Contra Eventos Extremos:</strong> Stop Loss técnico obrigatório no servidor, trava de spread máximo e calendário de feriados EUA/UE.",
         chk6: "<strong>Consistência em 5 Anos (2022–2026):</strong> 5/5 anos positivos (pior ano: +119,3%), 10/10 semestres positivos e 78,3% dos meses no verde.",
         chk7: "<strong>Provado na Matemática (Não é Sorte):</strong> 3.696 trades em ticks reais aprovados nos testes de fundos globais (t-stat 6,99 e Sharpe Trimestral 3,09).",
-        chk8: "<strong>Governança Institucional:</strong> Relatório Semanal e Mensal com resultado real e selos de Aderência à Estratégia e Aderência Estatística.",
+        chk8: "<strong>Comunidade Discord &amp; Governança:</strong> acesso direto à comunidade privada de assinantes no Discord com Relatórios Semanais e Mensais de Aderência.",
         trap_tag: "FEITO PARA DURAR · ENGENHARIA ANTI-QUEBRA",
         trap_title: "5 Barras Verdes de Confiabilidade vs. A Armadilha do Grid/Martingale",
         trap_sub: "A maioria dos sinais no topo das vitrines fabrica curvas retas por alguns meses usando Grid ou Martingale escondido — até zerar a conta dos assinantes no primeiro movimento extremo. O QuantShield MultCore foi desenhado na direção oposta.",
@@ -1350,7 +1360,7 @@
         cmp_r5_k: "Exposição Noturna e Gaps",
         cmp_r5_v1: "100% Intraday — zera antes do fechamento ($0,00 swap)",
         cmp_r5_v2: "Segura cestas perdedoras por dias/semanas pagando swap alto",
-        cmp_r6_k: "Transparência & Auditoria",
+        cmp_r6_k: "Transparência &amp; Auditoria",
         cmp_r6_v1: "Expõe pior mês (-20,9%), corte realista -35%/-50% e PDF p/ IA",
         cmp_r6_v2: "Prints recortados de 3 meses e promessas sem lastro",
         r4_title: "Os 4 Riscos do Copy Trading Comum — e Como Eliminamos Cada Um",
@@ -1442,12 +1452,13 @@
         calc_o4: "Risco Máximo por Trade (SL 1,50%)",
         calc_o4_sub: "Stop Loss fixo no servidor · Zero Martingale",
         calc_disc: '<strong class="text-amber-300">AVISO DE LUCRO BRUTO:</strong> As projeções representam <strong>retorno bruto auditado</strong> baseado na média mensal de 5 anos em ticks reais no MT5 (+13,27%/mês) e <strong>não</strong> descontam comissões da corretora, variação de spread, slippage adicional ao vivo, taxa de assinatura, VPS ou impostos (IR). Cada investidor deve deduzir seus próprios custos operacionais e tributários. Os retornos mensais oscilam (incluindo meses negativos) e resultados passados não garantem lucros futuros.',
-        live_tag: "DIFERENCIAL EXCLUSIVO · GOVERNANÇA AO VIVO",
+        live_tag: "DIFERENCIAL EXCLUSIVO · GOVERNANÇA PARA ASSINANTES",
         live_title: "Relatórios Semanais e Mensais de Aderência",
+        live_discord: 'Assinantes ativos recebem acesso direto à nossa <strong>Comunidade Privada de Assinantes no Discord</strong>, onde os Relatórios Semanais e Mensais de Aderência são entregues junto com o acompanhamento estatístico ao vivo.',
         badge_mql5: "MQL5 Signals (Conta Real) ↗",
         badge_myfx: "Myfxbook Verificado ↗",
         gov1_t: "Resultado Percentual do Período",
-        gov1_d: "Fechamento transparente da semana e do mês em conta real, conciliando cada operação com slippage e spread efetivos da corretora.",
+        gov1_d: "Fechamento transparente da semana e do mês em conta real, conciliando cada operação com slippage e spread efetivos — entregue direto no Discord de assinantes.",
         gov2_t: "Selo de Aderência à Estratégia (100%)",
         gov2_d: "Confirmação auditável de que os 6 motores executaram fielmente o código original em VPS dedicada 24/7, sem alteração de parâmetros e sem intervenção manual.",
         gov3_t: "Selo de Aderência Estatística",
@@ -1470,6 +1481,7 @@
         ai_prompt_hdr: "PROMPT DE AUDITORIA INSTITUCIONAL (COPIE E COLE NA SUA IA)",
         ai_btn_pdf: "Baixar Dossiê de Auditoria em PDF (2022–2026) ↓",
         ai_hint: "PDF oficial pronto para upload direto no ChatGPT, Gemini ou Claude.",
+        ai_csv_notice: '<strong class="text-emerald-400">Precisa de Auditoria Trade a Trade na sua IA?</strong> Sob solicitação, enviamos os logs completos em <code class="font-mono text-emerald-300">.csv</code> das 3.696 operações em ticks reais do MetaTrader 5 para que sua IA comprove individualmente cada trade, data e resultado — sem expor o código-fonte proprietário.',
         req_tag: "PERFIL DE INVESTIDOR & SETUP RECOMENDADO",
         req_title: "Para Quem É (e Para Quem Não É)",
         req_for: "<strong>É para você se:</strong> você busca capturar ganhos consistentes no curto prazo enquanto protege e escala esse capital no longo prazo, entende o valor de um sistema que se mantém sólido ao longo dos anos, exige um ecossistema 100% automatizado sem risco de erro ou interferência humana, quer uma estrutura à prova do tempo, instabilidades globais e quebras da bolsa, e domina o poder real dos juros compostos multiplicando o seu capital.",
@@ -1498,7 +1510,7 @@
         faq3_q: "Preciso enviar meu dinheiro para o QuantShield?",
         faq3_a: "Não. A cópia funciona de forma nativa pelo MQL5 Signals da MetaQuotes. Seu dinheiro permanece 100% na sua própria conta na corretora, sob seu controle total para sacar ou desconectar quando desejar.",
         faq4_q: "Como vocês lidam com meses negativos?",
-        faq4_a: "Meses negativos fazem parte da matemática de qualquer estratégia honesta (13 de 60 meses na auditoria de 5 anos). Nunca alteramos regras nem alargamos stops, e enviamos relatórios semanais e mensais de aderência para manter total clareza estatística.",
+        faq4_a: "Meses negativos fazem parte da matemática de qualquer estratégia honesta (13 de 60 meses na auditoria de 5 anos). Nunca alteramos regras nem alargamos stops, e entregamos relatórios semanais e mensais de aderência na comunidade privada de assinantes no Discord para manter total clareza estatística.",
         ft_sub: "Ecossistema Quantitativo Multiativo · Desenvolvido por Tiago Donega",
         legal_disc: "<strong>AVISO DE RISCO E TRANSPARÊNCIA:</strong> Operações em mercados financeiros alavancados (CFDs, Índices, Forex, Criptoativos e Commodities) envolvem alto risco de perda de capital e podem não ser adequadas a todos os investidores. Simulações históricas de backtest (MT5 Strategy Tester em Ticks Reais) e resultados passados em conta real não constituem garantia de rentabilidade futura. O QuantShield MultCore fornece sinais automatizados exclusivamente para fins informativos e de copy trading, não configurando consultoria financeira personalizada ou gestão de recursos. Opere apenas com capital de risco."
       }
