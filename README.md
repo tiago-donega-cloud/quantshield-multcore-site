@@ -26,11 +26,6 @@ Validated in the official MetaTrader 5 Strategy Tester (*Every Tick Based on Rea
 - `index.html` — Static bilingual (`EN` default / `PT-BR` toggle) landing page with interactive Chart.js backtest curves, 60-month heatmap, realistic haircut calculator, and AI due-diligence prompt.
 - `QuantShield_MultCore_Audit_Pack.pdf` — Downloadable institutional fact sheet formatted for independent investor verification in ChatGPT, Gemini, or Claude.
 
-## Deployment (Cloudflare Pages)
-This is a zero-build static site:
-- **Framework preset:** `None`
-- **Build command:** *(empty)*
-- **Build output directory:** `/`
 
 ## Risk Disclaimer
 Trading leveraged financial markets (CFDs, Indices, Forex, Cryptocurrencies, and Commodities) carries a high level of risk and may not be suitable for all investors. Historical backtest simulations and past live performance do not guarantee future results. Trade only with risk capital.
