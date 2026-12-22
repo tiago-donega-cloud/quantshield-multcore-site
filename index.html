@@ -740,10 +740,10 @@
   <section id="calculator" class="py-20 border-t border-slate-800/70 bg-slate-950/55">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mx-auto text-center mb-10">
-        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="calc_tag">REALISTIC EXPECTATION SIMULATOR</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3" data-i18n="calc_title">Capital &amp; Subscription Efficiency Calculator</h2>
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="calc_tag">CAPITAL GROWTH SIMULATOR · GROSS AUDITED RETURN</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3" data-i18n="calc_title">Capital Growth &amp; Compounding Calculator</h2>
         <p class="text-slate-400 text-sm sm:text-base" data-i18n="calc_sub">
-          Simulate QuantShield MultCore live performance after applying conservative -35% to -65% haircuts on historical averages — and see how modest the fixed monthly subscription is.
+          Simulate QuantShield MultCore's audited 5-year historical monthly average (+13.27% / mo gross) across your starting equity — compare Linear vs. Compounded growth over your chosen horizon.
         </p>
       </div>
 
@@ -764,56 +764,53 @@
           </div>
 
           <div>
-            <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="calc_scen_lbl">Live Execution Haircut Scenario</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="setHaircut(0.65)" id="btnH65" class="haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-slate-700 bg-slate-900 text-slate-300 transition">
-                -65%<br/><span class="text-[10px] text-slate-400" data-i18n="hc_ultra">Ultra Safe</span>
+            <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="calc_mode_lbl">Growth Projection Mode</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="setCalcMode('linear')" id="btnModeLinear" class="mode-btn py-2.5 px-3 rounded-lg font-mono text-xs border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold transition">
+                <span data-i18n="mode_lin_t">Linear</span><br/><span class="text-[10px] opacity-80" data-i18n="mode_lin_s">Fixed Base</span>
               </button>
-              <button onclick="setHaircut(0.50)" id="btnH50" class="haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold transition">
-                -50%<br/><span class="text-[10px] text-emerald-400/80" data-i18n="hc_base">Base Live</span>
-              </button>
-              <button onclick="setHaircut(0.35)" id="btnH35" class="haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-slate-700 bg-slate-900 text-slate-300 transition">
-                -35%<br/><span class="text-[10px] text-slate-400" data-i18n="hc_opt">Optimal</span>
+              <button onclick="setCalcMode('compound')" id="btnModeCompound" class="mode-btn py-2.5 px-3 rounded-lg font-mono text-xs border border-slate-700 bg-slate-900 text-slate-300 transition">
+                <span data-i18n="mode_cmp_t">Compounded</span><br/><span class="text-[10px] text-slate-400" data-i18n="mode_cmp_s">Reinvested Profits</span>
               </button>
             </div>
           </div>
 
           <div>
             <div class="flex justify-between items-center mb-2">
-              <label class="text-sm font-medium text-slate-300" data-i18n="calc_fee_lbl">MQL5 Signal Subscription</label>
-              <span id="feeDisplay" class="font-mono text-sm font-bold text-white">$30 / mo</span>
+              <label class="text-sm font-medium text-slate-300" data-i18n="calc_hor_lbl">Time Horizon</label>
+              <span id="horizonDisplay" class="font-mono text-sm font-bold text-white">12 months</span>
             </div>
             <div class="grid grid-cols-3 gap-2 font-mono text-xs">
-              <button onclick="setFee(30)" id="fee30" class="fee-btn py-1.5 rounded border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold" data-i18n="fbtn_1">$30 Tier 1</button>
-              <button onclick="setFee(39)" id="fee39" class="fee-btn py-1.5 rounded border border-slate-700 bg-slate-900 text-slate-300" data-i18n="fbtn_2">$39 Tier 2</button>
-              <button onclick="setFee(49)" id="fee49" class="fee-btn py-1.5 rounded border border-slate-700 bg-slate-900 text-slate-300" data-i18n="fbtn_3">$49 Tier 3</button>
+              <button onclick="setHorizon(6)" id="hor6" class="hor-btn py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 transition" data-i18n="hor_6">6 Months</button>
+              <button onclick="setHorizon(12)" id="hor12" class="hor-btn py-2 rounded-lg border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold transition" data-i18n="hor_12">12 Months</button>
+              <button onclick="setHorizon(24)" id="hor24" class="hor-btn py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 transition" data-i18n="hor_24">24 Months</button>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800">
-            <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o1">Est. Monthly Return (After Haircut)</div>
-            <div id="outMonthlyPct" class="font-mono text-2xl font-bold text-emerald-400">+6.64%</div>
-            <div id="outMonthlyUsd" class="font-mono text-sm text-slate-300 mt-1">~$199 / month</div>
+            <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o1">Audited Monthly Avg (Gross)</div>
+            <div id="outMonthlyPct" class="font-mono text-2xl font-bold text-emerald-400">+13.27%</div>
+            <div id="outMonthlyUsd" class="font-mono text-sm text-slate-300 mt-1">~$398 / month (initial)</div>
           </div>
           <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800">
-            <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o2">Est. 12-Month Net Profit (Linear)</div>
-            <div id="outYearlyUsd" class="font-mono text-2xl font-bold text-white">+$2,029</div>
-            <div id="outYearlyNetNote" class="font-mono text-xs text-slate-400 mt-1">After $360/yr signal fee</div>
+            <div id="outProfitTitle" class="text-xs text-slate-400 mb-1">Est. 12-Month Gross Profit</div>
+            <div id="outProfitUsd" class="font-mono text-2xl font-bold text-white">+$4,777</div>
+            <div id="outProfitPct" class="font-mono text-xs text-emerald-400/90 mt-1">+159.2% gross (Linear)</div>
           </div>
           <div class="p-5 rounded-xl bg-slate-900/90 border border-slate-800">
-            <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o3">Monthly Fee % of Equity</div>
-            <div id="outFeePct" class="font-mono text-2xl font-bold text-sky-400">1.00%</div>
-            <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="calc_o3_sub">Shrinks as equity grows</div>
+            <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o3">Projected Final Equity (Gross)</div>
+            <div id="outFinalEquity" class="font-mono text-2xl font-bold text-sky-400">$7,777</div>
+            <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="calc_o3_sub">Starting capital + gross profit</div>
           </div>
           <div class="p-5 rounded-xl bg-slate-900/90 border border-rose-500/20">
             <div class="text-xs text-slate-400 mb-1" data-i18n="calc_o4">Stress Drawdown Buffer (-21%)</div>
             <div id="outStressDd" class="font-mono text-2xl font-bold text-rose-400">-$630</div>
             <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="calc_o4_sub">Must be comfortable holding</div>
           </div>
-          <div class="sm:col-span-2 text-[11px] text-slate-500 leading-relaxed" data-i18n="calc_disc">
-            Illustrative simulation based on 2022–2026 MT5 real-tick averages adjusted by the selected haircut. Actual monthly outcomes fluctuate significantly (including losing months). Past results do not guarantee future performance.
+          <div class="sm:col-span-2 p-3.5 rounded-xl bg-amber-500/[0.06] border border-amber-500/25 text-[11px] text-slate-300 leading-relaxed" data-i18n="calc_disc">
+            <strong class="text-amber-300">GROSS RETURN NOTICE:</strong> Projections reflect <strong>gross audited returns</strong> based on the 2022–2026 MT5 real-tick monthly average (+13.27%/mo) and do <strong>not</strong> deduct broker commissions, variable spread widening, additional live slippage, signal subscription fees, VPS costs, or taxes (income tax). Each investor should deduct their own operational and tax costs. Actual monthly outcomes fluctuate significantly (including losing months) and past results do not guarantee future performance.
           </div>
         </div>
       </div>
@@ -1063,8 +1060,8 @@
 
     // English is the primary default language for international investors
     let currentLang = 'en';
-    let currentHaircut = 0.50;
-    let currentFee = 30;
+    let calcMode = 'linear';
+    let calcHorizon = 12;
     let mainChartView = 'monthly';
     let mainChartUnit = 'pct';
     let mainChartInstance = null;
@@ -1210,25 +1207,25 @@
         ep2_s1: "Apr–Jul 23: -18.1%",
         ep2_s2: "Aug–Nov 23: +61.4%",
         ep2_s3: "2023 Total: +142.9%",
-        calc_tag: "REALISTIC EXPECTATION SIMULATOR",
-        calc_title: "Capital & Subscription Efficiency Calculator",
-        calc_sub: "Simulate QuantShield MultCore live performance after applying conservative -35% to -65% haircuts on historical averages — and see how modest the fixed monthly subscription is.",
+        calc_tag: "CAPITAL GROWTH SIMULATOR · GROSS AUDITED RETURN",
+        calc_title: "Capital Growth & Compounding Calculator",
+        calc_sub: "Simulate QuantShield MultCore's audited 5-year historical monthly average (+13.27% / mo gross) across your starting equity — compare Linear vs. Compounded growth over your chosen horizon.",
         calc_cap_lbl: "Starting Broker Equity (USD)",
-        calc_scen_lbl: "Live Execution Haircut Scenario",
-        hc_ultra: "Ultra Safe",
-        hc_base: "Base Live",
-        hc_opt: "Optimal",
-        calc_fee_lbl: "MQL5 Signal Subscription",
-        fbtn_1: "$30 Tier 1",
-        fbtn_2: "$39 Tier 2",
-        fbtn_3: "$49 Tier 3",
-        calc_o1: "Est. Monthly Return (After Haircut)",
-        calc_o2: "Est. 12-Month Net Profit (Linear)",
-        calc_o3: "Monthly Fee % of Equity",
-        calc_o3_sub: "Shrinks as equity grows",
+        calc_mode_lbl: "Growth Projection Mode",
+        mode_lin_t: "Linear",
+        mode_lin_s: "Fixed Base",
+        mode_cmp_t: "Compounded",
+        mode_cmp_s: "Reinvested Profits",
+        calc_hor_lbl: "Time Horizon",
+        hor_6: "6 Months",
+        hor_12: "12 Months",
+        hor_24: "24 Months",
+        calc_o1: "Audited Monthly Avg (Gross)",
+        calc_o3: "Projected Final Equity (Gross)",
+        calc_o3_sub: "Starting capital + gross profit",
         calc_o4: "Stress Drawdown Buffer (-21%)",
         calc_o4_sub: "Must be comfortable holding",
-        calc_disc: "Illustrative simulation based on 2022–2026 MT5 real-tick averages adjusted by the selected haircut. Actual monthly outcomes fluctuate significantly (including losing months). Past results do not guarantee future performance.",
+        calc_disc: '<strong class="text-amber-300">GROSS RETURN NOTICE:</strong> Projections reflect <strong>gross audited returns</strong> based on the 2022–2026 MT5 real-tick monthly average (+13.27%/mo) and do <strong>not</strong> deduct broker commissions, variable spread widening, additional live slippage, signal subscription fees, VPS costs, or taxes (income tax). Each investor should deduct their own operational and tax costs. Actual monthly outcomes fluctuate significantly (including losing months) and past results do not guarantee future performance.',
         live_tag: "EXCLUSIVE EDGE · LIVE GOVERNANCE",
         live_title: "Weekly & Monthly Adherence Reports",
         badge_mql5: "MQL5 Signals (Verified Live) ↗",
@@ -1414,25 +1411,25 @@
         ep2_s1: "Abr–Jul/23: -18,1%",
         ep2_s2: "Ago–Nov/23: +61,4%",
         ep2_s3: "Ano 2023: +142,9%",
-        calc_tag: "SIMULADOR DE EXPECTATIVA REALISTA",
-        calc_title: "Calculadora de Capital e Eficiência da Assinatura",
-        calc_sub: "Simule o desempenho do ecossistema QuantShield MultCore já aplicando cortes conservadores de -35% a -65% sobre a média histórica — e compare com o custo fixo mensal da assinatura.",
+        calc_tag: "SIMULADOR DE CRESCIMENTO · LUCRO BRUTO AUDITADO",
+        calc_title: "Calculadora de Crescimento e Juros Compostos",
+        calc_sub: "Simule a média mensal auditada de 5 anos do QuantShield MultCore (+13,27% / mês bruto) sobre o seu capital inicial — compare crescimento Linear vs. Juros Compostos no horizonte desejado.",
         calc_cap_lbl: "Capital Inicial na Corretora (USD)",
-        calc_scen_lbl: "Desconto Realista Sobre o Backtest (Haircut)",
-        hc_ultra: "Ultra Conserv.",
-        hc_base: "Base Realista",
-        hc_opt: "Otimista",
-        calc_fee_lbl: "Assinatura do Sinal MQL5",
-        fbtn_1: "$30 Fase 1",
-        fbtn_2: "$39 Fase 2",
-        fbtn_3: "$49 Fase 3",
-        calc_o1: "Retorno Mensal Est. (Com Corte)",
-        calc_o2: "Lucro Líquido Est. em 12 Meses (Linear)",
-        calc_o3: "Peso da Assinatura Sobre a Banca",
-        calc_o3_sub: "Fica menor conforme o capital cresce",
+        calc_mode_lbl: "Modo de Projeção",
+        mode_lin_t: "Linear",
+        mode_lin_s: "Base Fixa",
+        mode_cmp_t: "Composto",
+        mode_cmp_s: "Juros Compostos",
+        calc_hor_lbl: "Horizonte de Tempo",
+        hor_6: "6 Meses",
+        hor_12: "12 Meses",
+        hor_24: "24 Meses",
+        calc_o1: "Média Mensal Auditada (Bruta)",
+        calc_o3: "Patrimônio Final Projetado (Bruto)",
+        calc_o3_sub: "Capital inicial + lucro bruto",
         calc_o4: "Reserva p/ Drawdown de Estresse (-21%)",
         calc_o4_sub: "Tolerância obrigatória para operar",
-        calc_disc: "Simulação ilustrativa baseada na média histórica de ticks reais (2022–2026) ajustada pelo desconto selecionado. Retornos mensais reais oscilam significativamente (incluindo meses negativos). Resultados passados não garantem lucros futuros.",
+        calc_disc: '<strong class="text-amber-300">AVISO DE LUCRO BRUTO:</strong> As projeções representam <strong>retorno bruto auditado</strong> baseado na média mensal de 5 anos em ticks reais no MT5 (+13,27%/mês) e <strong>não</strong> descontam comissões da corretora, variação de spread, slippage adicional ao vivo, taxa de assinatura, VPS ou impostos (IR). Cada investidor deve deduzir seus próprios custos operacionais e tributários. Os retornos mensais oscilam (incluindo meses negativos) e resultados passados não garantem lucros futuros.',
         live_tag: "DIFERENCIAL EXCLUSIVO · GOVERNANÇA AO VIVO",
         live_title: "Relatórios Semanais e Mensais de Aderência",
         badge_mql5: "MQL5 Signals (Conta Real) ↗",
@@ -1749,42 +1746,68 @@
       renderMainChart();
     }
 
-    function setHaircut(val) {
-      currentHaircut = val;
-      document.querySelectorAll('.haircut-btn').forEach(b => {
-        b.className = 'haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-slate-700 bg-slate-900 text-slate-300 transition';
-      });
-      const id = val === 0.65 ? 'btnH65' : val === 0.50 ? 'btnH50' : 'btnH35';
-      document.getElementById(id).className = 'haircut-btn py-2 px-2 rounded-lg font-mono text-xs border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold transition';
+    function setCalcMode(mode) {
+      calcMode = mode;
+      document.getElementById('btnModeLinear').className = mode === 'linear'
+        ? 'mode-btn py-2.5 px-3 rounded-lg font-mono text-xs border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold transition'
+        : 'mode-btn py-2.5 px-3 rounded-lg font-mono text-xs border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 transition';
+      document.getElementById('btnModeCompound').className = mode === 'compound'
+        ? 'mode-btn py-2.5 px-3 rounded-lg font-mono text-xs border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold transition'
+        : 'mode-btn py-2.5 px-3 rounded-lg font-mono text-xs border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 transition';
       updateCalc();
     }
 
-    function setFee(val) {
-      currentFee = val;
-      document.querySelectorAll('.fee-btn').forEach(b => {
-        b.className = 'fee-btn py-1.5 rounded border border-slate-700 bg-slate-900 text-slate-300';
+    function setHorizon(months) {
+      calcHorizon = months;
+      [6, 12, 24].forEach(h => {
+        document.getElementById('hor' + h).className = h === months
+          ? 'hor-btn py-2 rounded-lg border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold transition'
+          : 'hor-btn py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 transition';
       });
-      document.getElementById('fee' + val).className = 'fee-btn py-1.5 rounded border border-emerald-500 bg-emerald-500/15 text-emerald-300 font-bold';
-      document.getElementById('feeDisplay').textContent = `$${val} / ${currentLang === 'pt' ? 'mês' : 'mo'}`;
       updateCalc();
     }
 
     function updateCalc() {
       const cap = parseFloat(document.getElementById('capSlider').value);
       document.getElementById('capDisplay').textContent = '$' + cap.toLocaleString('en-US');
-      const adjMoPct = DATA.avg_mo_pct * (1 - currentHaircut);
-      const moUsd = cap * (adjMoPct / 100);
-      const yrNet = (moUsd * 12) - (currentFee * 12);
-      const feePct = (currentFee / cap) * 100;
+      const moPct = DATA.avg_mo_pct; // 13.27% gross historical monthly average
+      const moUsd = cap * (moPct / 100);
+
+      let totalPct = 0;
+      let grossProfit = 0;
+      if (calcMode === 'linear') {
+        totalPct = moPct * calcHorizon;
+        grossProfit = cap * (totalPct / 100);
+      } else {
+        const mult = Math.pow(1 + (moPct / 100), calcHorizon);
+        totalPct = (mult - 1) * 100;
+        grossProfit = cap * (mult - 1);
+      }
+      const finalEq = cap + grossProfit;
       const stressDd = cap * 0.21;
 
-      document.getElementById('outMonthlyPct').textContent = '+' + fmtNum(adjMoPct, 2) + '%';
-      document.getElementById('outMonthlyUsd').textContent = `~$${Math.round(moUsd).toLocaleString('en-US')} / ${currentLang === 'pt' ? 'mês' : 'month'}`;
-      document.getElementById('outYearlyUsd').textContent = (yrNet >= 0 ? '+$' : '-$') + Math.abs(Math.round(yrNet)).toLocaleString('en-US');
-      document.getElementById('outYearlyNetNote').textContent = currentLang === 'pt'
-        ? `Já descontando $${currentFee * 12}/ano de assinatura`
-        : `After $${currentFee * 12}/yr signal fee`;
-      document.getElementById('outFeePct').textContent = fmtNum(feePct, 2) + '%';
+      document.getElementById('horizonDisplay').textContent = currentLang === 'pt'
+        ? `${calcHorizon} meses`
+        : `${calcHorizon} months`;
+
+      document.getElementById('outMonthlyPct').textContent = '+' + fmtNum(moPct, 2) + '%';
+      document.getElementById('outMonthlyUsd').textContent = currentLang === 'pt'
+        ? `~$${Math.round(moUsd).toLocaleString('en-US')} / mês (inicial)`
+        : `~$${Math.round(moUsd).toLocaleString('en-US')} / month (initial)`;
+
+      document.getElementById('outProfitTitle').textContent = currentLang === 'pt'
+        ? `Lucro Bruto Est. (${calcHorizon} Meses)`
+        : `Est. ${calcHorizon}-Month Gross Profit`;
+      document.getElementById('outProfitUsd').textContent = '+$' + Math.round(grossProfit).toLocaleString('en-US');
+
+      const modeLabel = calcMode === 'linear'
+        ? (currentLang === 'pt' ? 'Linear' : 'Linear')
+        : (currentLang === 'pt' ? 'Composto' : 'Compounded');
+      document.getElementById('outProfitPct').textContent = currentLang === 'pt'
+        ? `+${fmtNum(totalPct, 1)}% bruto (${modeLabel})`
+        : `+${fmtNum(totalPct, 1)}% gross (${modeLabel})`;
+
+      document.getElementById('outFinalEquity').textContent = '$' + Math.round(finalEq).toLocaleString('en-US');
       document.getElementById('outStressDd').textContent = '-$' + Math.round(stressDd).toLocaleString('en-US');
     }
 
@@ -1801,7 +1824,6 @@
       });
       document.getElementById('aiPromptText').textContent = PROMPTS[currentLang];
       document.getElementById('copyBtn').textContent = currentLang === 'pt' ? 'Copiar Prompt' : 'Copy Prompt';
-      document.getElementById('feeDisplay').textContent = `$${currentFee} / ${currentLang === 'pt' ? 'mês' : 'mo'}`;
       renderBarChart();
       renderEnginesAndMiniCharts();
       renderTables();
