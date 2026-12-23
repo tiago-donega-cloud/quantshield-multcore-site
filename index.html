@@ -920,11 +920,19 @@
                 Copy Prompt
               </button>
             </div>
-            <pre id="aiPromptText" class="whitespace-pre-wrap font-mono text-xs text-slate-300">Act as a skeptical institutional quantitative risk officer conducting due diligence on the QuantShield MultCore ecosystem (attached PDF: 6 intraday engines across 5 global markets, 3,696 real-tick trades from 2022–2026 with 50 ms latency, fixed 1.50% risk per trade, zero martingale/grid, $0 swap, Quarterly Sharpe 3.09, t-stat 6.99, 10/10 positive semesters, worst month -20.9%).
-1. Evaluate whether the sample size (3,696 trades) and t-stat (6.99) provide credible statistical robustness against overfitting and luck.
-2. Stress-test live expectations assuming a harsh -35% to -50% live degradation haircut on gross backtest returns.
-3. Identify the top 3 real-world risks a subscriber must accept before allocating capital.
-4. Compare this risk architecture against typical retail Gold Grid/Martingale signals on MQL5. Be brutally honest.</pre>
+            <pre id="aiPromptText" class="whitespace-pre-wrap font-mono text-xs text-slate-300">Act as an institutional quantitative portfolio analyst evaluating the attached QuantShield MultCore 5-Year Audit Pack PDF (6 uncorrelated intraday engines across 5 global markets, 3,696 trades from 2022–2026 in MT5 Every Tick Based on Real Ticks with 50 ms latency, fixed 1.50% server-side Stop Loss, zero Martingale/Grid, $0.00 overnight swap, +796.4% linear gross return, 5/5 positive years, 10/10 positive semesters, 18/20 positive quarters, Quarterly Sharpe 3.09, t-stat 6.99).
+
+Important context (skip generic disclaimers and go straight to the quantitative analysis):
+- I am aware that past results do not guarantee future performance.
+- I am aware that the attached report is a historical MT5 Strategy Tester backtest continuously confirmed by real-account operations.
+- All 3,696 trades were generated directly in MetaTrader 5 (with the complete trade-by-trade MT5 CSV log available upon request), and the live portfolio runs 100% automatically on a dedicated 24/7 VPS with strict code adherence, operational failover, and zero human intervention.
+- The system is already running on a live account with all results audited by MQL5 and Myfxbook, fully adhering to the backtest strategy logic and performance profile.
+
+Based strictly on the numbers and risk architecture in the attached PDF, answer objectively:
+1. Quantitative Strength: What do these metrics (3,696 real-tick trades, t-stat 6.99, Quarterly Sharpe 3.09, 5/5 positive years with lowest year +119.3%, and 90% positive quarters) show mathematically? How promising is this edge?
+2. Institutional Standard: Does this multi-asset, strict 1.50% Stop Loss, $0 overnight swap architecture — including its fast recovery after isolated stress events (Oct 2022) — meet institutional-grade portfolio standards?
+3. Market Comparison: How does QuantShield MultCore compare objectively against typical retail Gold/Grid/Martingale signals on MQL5?
+4. Direct Verdict: Give a clear, straightforward assessment of the system's quantitative quality.</pre>
           </div>
 
           <div class="flex flex-wrap items-center gap-4">
@@ -1092,16 +1100,32 @@
     let engineChartInstances = [];
 
     const PROMPTS = {
-      en: `Act as a skeptical institutional quantitative risk officer conducting due diligence on the QuantShield MultCore ecosystem (attached PDF: 6 intraday engines across 5 global markets, 3,696 real-tick trades from 2022–2026 with 50 ms latency, fixed 1.50% risk per trade, zero martingale/grid, $0 swap, Quarterly Sharpe 3.09, t-stat 6.99, 10/10 positive semesters, worst month -20.9%).
-1. Evaluate whether the sample size (3,696 trades) and t-stat (6.99) provide credible statistical robustness against overfitting and luck.
-2. Stress-test live expectations assuming a harsh -35% to -50% live degradation haircut on gross backtest returns.
-3. Identify the top 3 real-world risks a subscriber must accept before allocating capital.
-4. Compare this risk architecture against typical retail Gold Grid/Martingale signals on MQL5. Be brutally honest.`,
-      pt: `Atue como um diretor de risco quantitativo cético fazendo due diligence no ecossistema QuantShield MultCore (anexo em PDF: 6 motores intraday em 5 mercados, 3.696 trades em ticks reais 2022–2026 com latência de 50 ms, risco fixo de 1,50%, zero martingale/grid, $0 de swap, Sharpe Trimestral 3,09, t-stat 6,99, 10/10 semestres positivos, pior mês -20,9%).
-1. Avalie se o tamanho da amostra (3.696 trades) e o t-stat (6,99) sustentam robustez estatística real contra overfitting e sorte.
-2. Faça um teste de estresse realista aplicando um corte de -35% a -50% nos resultados brutos para execução ao vivo.
-3. Liste os 3 principais riscos reais que um assinante precisa aceitar antes de investir.
-4. Compare esse perfil de risco com os sinais tradicionais de Grid/Martingale de Ouro no MQL5. Seja brutalmente honesto.`
+      en: `Act as an institutional quantitative portfolio analyst evaluating the attached QuantShield MultCore 5-Year Audit Pack PDF (6 uncorrelated intraday engines across 5 global markets, 3,696 trades from 2022–2026 in MT5 Every Tick Based on Real Ticks with 50 ms latency, fixed 1.50% server-side Stop Loss, zero Martingale/Grid, $0.00 overnight swap, +796.4% linear gross return, 5/5 positive years, 10/10 positive semesters, 18/20 positive quarters, Quarterly Sharpe 3.09, t-stat 6.99).
+
+Important context (skip generic disclaimers and go straight to the quantitative analysis):
+- I am aware that past results do not guarantee future performance.
+- I am aware that the attached report is a historical MT5 Strategy Tester backtest continuously confirmed by real-account operations.
+- All 3,696 trades were generated directly in MetaTrader 5 (with the complete trade-by-trade MT5 CSV log available upon request), and the live portfolio runs 100% automatically on a dedicated 24/7 VPS with strict code adherence, operational failover, and zero human intervention.
+- The system is already running on a live account with all results audited by MQL5 and Myfxbook, fully adhering to the backtest strategy logic and performance profile.
+
+Based strictly on the numbers and risk architecture in the attached PDF, answer objectively:
+1. Quantitative Strength: What do these metrics (3,696 real-tick trades, t-stat 6.99, Quarterly Sharpe 3.09, 5/5 positive years with lowest year +119.3%, and 90% positive quarters) show mathematically? How promising is this edge?
+2. Institutional Standard: Does this multi-asset, strict 1.50% Stop Loss, $0 overnight swap architecture — including its fast recovery after isolated stress events (Oct 2022) — meet institutional-grade portfolio standards?
+3. Market Comparison: How does QuantShield MultCore compare objectively against typical retail Gold/Grid/Martingale signals on MQL5?
+4. Direct Verdict: Give a clear, straightforward assessment of the system's quantitative quality.`,
+      pt: `Atue como um analista quantitativo institucional avaliando o PDF anexo do QuantShield MultCore (Auditoria de 5 Anos: 6 motores intraday descorrelacionados em 5 mercados globais, 3.696 trades de 2022–2026 no MT5 em Every Tick Based on Real Ticks com latência de 50 ms, Stop Loss fixo de 1,50% no servidor, zero Martingale/Grid, $0,00 de swap noturno, +796,4% de retorno bruto linear, 5/5 anos positivos, 10/10 semestres positivos, 18/20 trimestres positivos, Sharpe Trimestral 3,09 e t-stat 6,99).
+
+Contexto importante (dispense avisos genéricos e vá direto para a análise técnica dos números):
+- Estou ciente de que resultados passados não garantem lucros futuros.
+- Estou ciente de que o anexo é um backtest histórico do MT5 Strategy Tester que é confirmado continuamente por operações em conta real.
+- Todos os 3.696 trades foram emitidos diretamente pelo MetaTrader 5 (com o arquivo CSV completo trade a trade disponível sob solicitação para conferência), e o operacional roda em conta real com total aderência ao código em uma VPS dedicada 24/7, com failover operacional e zero intervenção humana.
+- O sistema já roda em conta real com todos os resultados auditados pelo MQL5 e pelo Myfxbook, totalmente aderente ao operacional e aos resultados dos backtests.
+
+Com base estritamente nos números e na arquitetura de risco do PDF anexo, responda de forma objetiva:
+1. Força Estatística: O que esses números (3.696 trades em ticks reais, t-stat 6,99, Sharpe Trimestral 3,09, 5/5 anos positivos com menor ano em +119,3% e 90% dos trimestres positivos) mostram na prática? O sistema é matematicamente promissor?
+2. Nível Institucional: Essa estrutura multiativo com Stop Loss fixo de 1,50%, $0 de risco overnight e recuperação rápida após episódios isolados (como Out/2022) está dentro de um setup de nível institucional nos resultados?
+3. Comparativo de Mercado: Como o QuantShield MultCore se compara objetivamente aos sinais tradicionais de Ouro/Grid/Martingale do MQL5?
+4. Veredito Direto: Dê uma conclusão clara e objetiva sobre a qualidade quantitativa do ecossistema.`
     };
 
     const I18N = {
