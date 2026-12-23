@@ -348,7 +348,7 @@
             View Official MQL5 Signal →
           </a>
           <a href="#ai-audit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-slate-700 bg-slate-900/85 hover:border-emerald-500/60 text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2" data-i18n="hero_cta_secondary">
-            Download PDF &amp; Audit With Your AI ↓
+            Download Audit Pack (PDF + CSV) ↓
           </a>
         </div>
       </div>
@@ -594,7 +594,7 @@
               </tr>
               <tr>
                 <td class="py-4 px-5 font-medium text-slate-200" data-i18n="cmp_r6_k">Transparency &amp; Audit</td>
-                <td class="py-4 px-5 text-emerald-300 font-medium" data-i18n="cmp_r6_v1">Exposes worst month (-20.9%), -35%/-50% haircut &amp; AI PDF</td>
+                <td class="py-4 px-5 text-emerald-300 font-medium" data-i18n="cmp_r6_v1">Full 60-month audit, AI PDF &amp; open 3,696-trade CSV</td>
                 <td class="py-4 px-5 text-rose-300/90" data-i18n="cmp_r6_v2">Cherry-picked 3-month screenshots &amp; hype claims</td>
               </tr>
             </tbody>
@@ -909,7 +909,7 @@
           <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="ai_tag">DON'T TAKE OUR WORD FOR IT · 2-LAYER TRANSPARENCY</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-3" data-i18n="ai_title">Audit QuantShield MultCore With Your Own AI</h2>
           <p class="text-slate-300 text-sm sm:text-base max-w-3xl mb-6 leading-relaxed" data-i18n="ai_sub">
-            <strong>Layer 1 (Open Mathematical Audit):</strong> download our official PDF with the MetaTrader 5 Strategy Tester summary and complete 60-month dataset (2022–2026), upload it to ChatGPT, Gemini, or Claude, and paste the due-diligence prompt below.<br/>
+            <strong>Layer 1 (Open Mathematical Audit):</strong> download both our official <strong>5-Year Audit Pack PDF</strong> and the <strong>complete 3,696-trade CSV log</strong> (2022–2026), upload them together to ChatGPT, Gemini, Claude, or Copilot, and paste the prompt below.<br/>
             <strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via MQL5 Signals and Myfxbook.
           </p>
 
@@ -920,31 +920,34 @@
                 Copy Prompt
               </button>
             </div>
-            <pre id="aiPromptText" class="whitespace-pre-wrap font-mono text-xs text-slate-300">Act as an institutional quantitative portfolio analyst evaluating the attached QuantShield MultCore 5-Year Audit Pack PDF (6 uncorrelated intraday engines across 5 global markets, 3,696 trades from 2022–2026 in MT5 Every Tick Based on Real Ticks with 50 ms latency, fixed 1.50% server-side Stop Loss, zero Martingale/Grid, $0.00 overnight swap, +796.4% linear gross return, 5/5 positive years, 10/10 positive semesters, 18/20 positive quarters, Quarterly Sharpe 3.09, t-stat 6.99).
+            <pre id="aiPromptText" class="whitespace-pre-wrap font-mono text-xs text-slate-300">Act as an institutional quantitative portfolio analyst evaluating the attached QuantShield MultCore 5-Year Audit Pack (PDF) and the complete sanitized 3,696-trade log (CSV) from 2022–2026 (6 uncorrelated intraday engines across 5 global markets in MT5 Every Tick Based on Real Ticks with 50 ms latency, fixed 1.50% server-side Stop Loss, zero Martingale/Grid, $0.00 overnight swap, +796.4% linear gross return, 5/5 positive years, 10/10 positive semesters, 18/20 positive quarters, Quarterly Sharpe 3.09, t-stat 6.99).
 
 Important context (skip generic disclaimers and go straight to the quantitative analysis):
 - I am aware that past results do not guarantee future performance.
-- I am aware that the attached report is a historical MT5 Strategy Tester backtest continuously confirmed by real-account operations.
-- All 3,696 trades were generated directly in MetaTrader 5 (with the complete trade-by-trade MT5 CSV log available upon request), and the live portfolio runs 100% automatically on a dedicated 24/7 VPS with strict code adherence, operational failover, and zero human intervention.
-- The system is already running on a live account with all results audited by MQL5 and Myfxbook, fully adhering to the backtest strategy logic and performance profile.
+- I am aware that the attached files represent a historical MT5 Strategy Tester real-tick audit continuously confirmed by real-account operations.
+- All 3,696 trades were generated directly in MetaTrader 5 and are attached trade-by-trade in the CSV file so you can independently verify every calculation (t-stat, Newey-West robust t-stat, Quarterly/Monthly Sharpe, full 6×6 correlation matrix, closed-trade drawdown, and Monte Carlo).
+- The system runs 100% automatically on a dedicated 24/7 VPS with operational failover, zero human intervention, and full live auditing via MQL5 Signals and Myfxbook, strictly adhering to the audited code and results.
 
-Based strictly on the numbers and risk architecture in the attached PDF, answer objectively:
-1. Quantitative Strength: What do these metrics (3,696 real-tick trades, t-stat 6.99, Quarterly Sharpe 3.09, 5/5 positive years with lowest year +119.3%, and 90% positive quarters) show mathematically? How promising is this edge?
-2. Institutional Standard: Does this multi-asset, strict 1.50% Stop Loss, $0 overnight swap architecture — including its fast recovery after isolated stress events (Oct 2022) — meet institutional-grade portfolio standards?
+Based strictly on the numbers recalculated from the attached CSV and the risk architecture in the PDF, answer objectively:
+1. Independent Statistical Verification: Recalculate the core metrics from the 3,696-trade CSV (t-stat, autocorrelation-robust t-stat, Quarterly/Monthly Sharpe, 6×6 engine correlation matrix, and 5/5 positive years with lowest year +119.3%). How strong and promising is this edge mathematically?
+2. Institutional Standard: Does this multi-asset, low-correlation, strict 1.50% Stop Loss, $0 overnight swap architecture — including its recovery after isolated stress events (Oct 2022) — meet institutional-grade portfolio standards?
 3. Market Comparison: How does QuantShield MultCore compare objectively against typical retail Gold/Grid/Martingale signals on MQL5?
 4. Direct Verdict: Give a clear, straightforward assessment of the system's quantitative quality.</pre>
           </div>
 
-          <div class="flex flex-wrap items-center gap-4">
-            <!-- Place QuantShield_MultCore_Audit_Pack.pdf in the same folder as index.html to enable 1-click download -->
+          <div class="flex flex-wrap items-center gap-3.5">
+            <!-- Place QuantShield_MultCore_Audit_Pack.pdf and QuantShield_MultCore_3696_Trades_Sanitized.csv in the same folder as index.html -->
             <a href="./QuantShield_MultCore_Audit_Pack.pdf" download="QuantShield_MultCore_Audit_Pack.pdf" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg inline-flex items-center gap-2" data-i18n="ai_btn_pdf">
-              Download 5-Year Audit Pack PDF (2022–2026) ↓
+              Download 5-Year Audit Pack (PDF) ↓
             </a>
-            <span class="text-xs text-slate-400 font-mono" data-i18n="ai_hint">Official PDF formatted for 1-click upload into ChatGPT, Gemini, or Claude.</span>
+            <a href="./QuantShield_MultCore_3696_Trades_Sanitized.csv" download="QuantShield_MultCore_3696_Trades_Sanitized.csv" class="px-6 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/45 font-bold text-xs sm:text-sm transition inline-flex items-center gap-2" data-i18n="ai_btn_csv">
+              Download 3,696-Trade Log (CSV) ↓
+            </a>
           </div>
+          <p class="text-xs text-slate-400 font-mono mt-3" data-i18n="ai_hint">Upload both files together into ChatGPT, Gemini, Claude, or Copilot for instant, independent recalculation.</p>
 
-          <div class="mt-6 p-4 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/25 text-xs text-slate-300 leading-relaxed" data-i18n="ai_csv_notice">
-            <strong class="text-emerald-300 font-mono uppercase tracking-wider">Trade-by-Trade CSV Audit Available Upon Request:</strong> Need deeper verification for your AI or quantitative desk? Upon request, we can provide the <strong>sanitized 3,696-trade CSV log</strong> (2022–2026 MT5 real-tick dataset, trade by trade) so your AI can independently recompute the exact t-stat (6.99), Quarterly Sharpe (3.09), drawdown profile, and Monte Carlo stress tests — while keeping proprietary entry triggers and source code 100% protected.
+          <div class="mt-5 p-4 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/25 text-xs text-slate-300 leading-relaxed" data-i18n="ai_csv_notice">
+            <strong class="text-emerald-300 font-mono uppercase tracking-wider">100% Open Trade-by-Trade Audit (PDF + CSV):</strong> Both files are immediately available above. The <strong>sanitized 3,696-trade CSV log</strong> (Date, Engine, Symbol, Result_R, Return_Pct) lets any AI or quantitative desk independently verify the exact t-stat (6.99), Newey-West robust t-stat (5.42–5.87), Quarterly/Monthly Sharpe (3.09 / 2.82), full 6×6 correlation matrix, trade-by-trade drawdown, and 10,000-run Monte Carlo simulations — while keeping proprietary entry triggers, timestamps, and source code 100% protected.
           </div>
         </div>
       </div>
@@ -1100,30 +1103,30 @@ Based strictly on the numbers and risk architecture in the attached PDF, answer 
     let engineChartInstances = [];
 
     const PROMPTS = {
-      en: `Act as an institutional quantitative portfolio analyst evaluating the attached QuantShield MultCore 5-Year Audit Pack PDF (6 uncorrelated intraday engines across 5 global markets, 3,696 trades from 2022–2026 in MT5 Every Tick Based on Real Ticks with 50 ms latency, fixed 1.50% server-side Stop Loss, zero Martingale/Grid, $0.00 overnight swap, +796.4% linear gross return, 5/5 positive years, 10/10 positive semesters, 18/20 positive quarters, Quarterly Sharpe 3.09, t-stat 6.99).
+      en: `Act as an institutional quantitative portfolio analyst evaluating the attached QuantShield MultCore 5-Year Audit Pack (PDF) and the complete sanitized 3,696-trade log (CSV) from 2022–2026 (6 uncorrelated intraday engines across 5 global markets in MT5 Every Tick Based on Real Ticks with 50 ms latency, fixed 1.50% server-side Stop Loss, zero Martingale/Grid, $0.00 overnight swap, +796.4% linear gross return, 5/5 positive years, 10/10 positive semesters, 18/20 positive quarters, Quarterly Sharpe 3.09, t-stat 6.99).
 
 Important context (skip generic disclaimers and go straight to the quantitative analysis):
 - I am aware that past results do not guarantee future performance.
-- I am aware that the attached report is a historical MT5 Strategy Tester backtest continuously confirmed by real-account operations.
-- All 3,696 trades were generated directly in MetaTrader 5 (with the complete trade-by-trade MT5 CSV log available upon request), and the live portfolio runs 100% automatically on a dedicated 24/7 VPS with strict code adherence, operational failover, and zero human intervention.
-- The system is already running on a live account with all results audited by MQL5 and Myfxbook, fully adhering to the backtest strategy logic and performance profile.
+- I am aware that the attached files represent a historical MT5 Strategy Tester real-tick audit continuously confirmed by real-account operations.
+- All 3,696 trades were generated directly in MetaTrader 5 and are attached trade-by-trade in the CSV file so you can independently verify every calculation (t-stat, Newey-West robust t-stat, Quarterly/Monthly Sharpe, full 6×6 correlation matrix, closed-trade drawdown, and Monte Carlo).
+- The system runs 100% automatically on a dedicated 24/7 VPS with operational failover, zero human intervention, and full live auditing via MQL5 Signals and Myfxbook, strictly adhering to the audited code and results.
 
-Based strictly on the numbers and risk architecture in the attached PDF, answer objectively:
-1. Quantitative Strength: What do these metrics (3,696 real-tick trades, t-stat 6.99, Quarterly Sharpe 3.09, 5/5 positive years with lowest year +119.3%, and 90% positive quarters) show mathematically? How promising is this edge?
-2. Institutional Standard: Does this multi-asset, strict 1.50% Stop Loss, $0 overnight swap architecture — including its fast recovery after isolated stress events (Oct 2022) — meet institutional-grade portfolio standards?
+Based strictly on the numbers recalculated from the attached CSV and the risk architecture in the PDF, answer objectively:
+1. Independent Statistical Verification: Recalculate the core metrics from the 3,696-trade CSV (t-stat, autocorrelation-robust t-stat, Quarterly/Monthly Sharpe, 6×6 engine correlation matrix, and 5/5 positive years with lowest year +119.3%). How strong and promising is this edge mathematically?
+2. Institutional Standard: Does this multi-asset, low-correlation, strict 1.50% Stop Loss, $0 overnight swap architecture — including its recovery after isolated stress events (Oct 2022) — meet institutional-grade portfolio standards?
 3. Market Comparison: How does QuantShield MultCore compare objectively against typical retail Gold/Grid/Martingale signals on MQL5?
 4. Direct Verdict: Give a clear, straightforward assessment of the system's quantitative quality.`,
-      pt: `Atue como um analista quantitativo institucional avaliando o PDF anexo do QuantShield MultCore (Auditoria de 5 Anos: 6 motores intraday descorrelacionados em 5 mercados globais, 3.696 trades de 2022–2026 no MT5 em Every Tick Based on Real Ticks com latência de 50 ms, Stop Loss fixo de 1,50% no servidor, zero Martingale/Grid, $0,00 de swap noturno, +796,4% de retorno bruto linear, 5/5 anos positivos, 10/10 semestres positivos, 18/20 trimestres positivos, Sharpe Trimestral 3,09 e t-stat 6,99).
+      pt: `Atue como um analista quantitativo institucional avaliando o Dossiê de Auditoria de 5 Anos (PDF) e o log completo sanitizado dos 3.696 trades (CSV) anexos do QuantShield MultCore (6 motores intraday descorrelacionados em 5 mercados globais de 2022–2026 no MT5 em Every Tick Based on Real Ticks com latência de 50 ms, Stop Loss fixo de 1,50% no servidor, zero Martingale/Grid, $0,00 de swap noturno, +796,4% de retorno bruto linear, 5/5 anos positivos, 10/10 semestres positivos, 18/20 trimestres positivos, Sharpe Trimestral 3,09 e t-stat 6,99).
 
 Contexto importante (dispense avisos genéricos e vá direto para a análise técnica dos números):
 - Estou ciente de que resultados passados não garantem lucros futuros.
-- Estou ciente de que o anexo é um backtest histórico do MT5 Strategy Tester que é confirmado continuamente por operações em conta real.
-- Todos os 3.696 trades foram emitidos diretamente pelo MetaTrader 5 (com o arquivo CSV completo trade a trade disponível sob solicitação para conferência), e o operacional roda em conta real com total aderência ao código em uma VPS dedicada 24/7, com failover operacional e zero intervenção humana.
-- O sistema já roda em conta real com todos os resultados auditados pelo MQL5 e pelo Myfxbook, totalmente aderente ao operacional e aos resultados dos backtests.
+- Estou ciente de que os arquivos anexos são uma auditoria histórica em ticks reais do MT5 Strategy Tester, confirmada continuamente por operações em conta real.
+- Todos os 3.696 trades foram emitidos diretamente pelo MetaTrader 5 e estão anexados operação por operação no arquivo CSV para que você recalcule e confirme de forma independente cada métrica (t-stat, Newey-West robusto, Sharpe Trimestral/Mensal, matriz completa de correlação 6×6, drawdown por trade e Monte Carlo).
+- O sistema roda 100% automaticamente em uma VPS dedicada 24/7 com failover operacional, zero intervenção humana e resultados em conta real auditados pelo MQL5 Signals e Myfxbook, totalmente aderente ao código e aos resultados auditados.
 
-Com base estritamente nos números e na arquitetura de risco do PDF anexo, responda de forma objetiva:
-1. Força Estatística: O que esses números (3.696 trades em ticks reais, t-stat 6,99, Sharpe Trimestral 3,09, 5/5 anos positivos com menor ano em +119,3% e 90% dos trimestres positivos) mostram na prática? O sistema é matematicamente promissor?
-2. Nível Institucional: Essa estrutura multiativo com Stop Loss fixo de 1,50%, $0 de risco overnight e recuperação rápida após episódios isolados (como Out/2022) está dentro de um setup de nível institucional nos resultados?
+Com base estritamente nos números recalculados do CSV anexo e na arquitetura de risco do PDF, responda de forma objetiva:
+1. Validação Estatística Independente: Recalcule as métricas principais a partir do CSV dos 3.696 trades (t-stat, t-stat robusto à autocorrelação, Sharpe Trimestral/Mensal, matriz de correlação 6×6 entre motores e 5/5 anos positivos com menor ano em +119,3%). O quão forte e matematicamente promissora é essa vantagem?
+2. Nível Institucional: Essa estrutura multiativo, de baixa correlação, com Stop Loss fixo de 1,50%, $0 de risco overnight e recuperação rápida após episódios isolados (como Out/2022) está dentro de um setup de nível institucional nos resultados?
 3. Comparativo de Mercado: Como o QuantShield MultCore se compara objetivamente aos sinais tradicionais de Ouro/Grid/Martingale do MQL5?
 4. Veredito Direto: Dê uma conclusão clara e objetiva sobre a qualidade quantitativa do ecossistema.`
     };
@@ -1142,7 +1145,7 @@ Com base estritamente nos números e na arquitetura de risco do PDF anexo, respo
         hero_title: '100% Automated Quantitative Ecosystem.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Zero Martingale. Zero Grid. Zero Overnight Risk.</span>',
         hero_sub: '100% automated Copy Trading grounded in classic price mechanics and mathematical risk management. <strong>QuantShield MultCore</strong> unites 6 independent engines across Nasdaq, DAX, Gold, Bitcoin, and USDCAD — validated over 5 years on MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, 50 ms latency) and verified live via MQL5 Signals and Myfxbook.',
         hero_cta_primary: "View Official MQL5 Signal →",
-        hero_cta_secondary: "Download PDF & Audit With Your AI ↓",
+        hero_cta_secondary: "Download Audit Pack (PDF + CSV) ↓",
         kpi1_val: "5 / 5",
         kpi1_title: "Positive Years",
         kpi1_sub: "10/10 Semesters · 78.3% Pos. Months",
@@ -1184,7 +1187,7 @@ Com base estritamente nos números e na arquitetura de risco do PDF anexo, respo
         cmp_r5_v1: "100% Intraday flat before close ($0.00 swap)",
         cmp_r5_v2: "Holds losing baskets for days/weeks paying heavy swap",
         cmp_r6_k: "Transparency & Audit",
-        cmp_r6_v1: "Exposes worst month (-20.9%), -35%/-50% haircut & AI PDF",
+        cmp_r6_v1: "Full 60-month audit, AI PDF & open 3,696-trade CSV",
         cmp_r6_v2: "Cherry-picked 3-month screenshots & hype claims",
         r4_title: "The 4 Hidden Risks of Typical Copy Trading — and How We Eliminate Each",
         r4_1_bad: "Risk 1 · Depending on an unknown human trader",
@@ -1302,11 +1305,12 @@ Com base estritamente nos números e na arquitetura de risco do PDF anexo, respo
         st3_d: "Click <em>Migrate to VPS</em> inside MT5 (or use your broker VPS). Your account copies 24/5 in the cloud even with your PC switched off.",
         ai_tag: "DON'T TAKE OUR WORD FOR IT · 2-LAYER TRANSPARENCY",
         ai_title: "Audit QuantShield MultCore With Your Own AI",
-        ai_sub: "<strong>Layer 1 (Open Mathematical Audit):</strong> download our official PDF with the MetaTrader 5 Strategy Tester summary and complete 60-month dataset (2022–2026), upload it to ChatGPT, Gemini, or Claude, and paste the due-diligence prompt below.<br/><strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via MQL5 Signals and Myfxbook.",
+        ai_sub: "<strong>Layer 1 (Open Mathematical Audit):</strong> download both our official <strong>5-Year Audit Pack PDF</strong> and the <strong>complete 3,696-trade CSV log</strong> (2022–2026), upload them together to ChatGPT, Gemini, Claude, or Copilot, and paste the prompt below.<br/><strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via MQL5 Signals and Myfxbook.",
         ai_prompt_hdr: "INSTITUTIONAL DUE-DILIGENCE PROMPT (COPY & PASTE INTO YOUR AI)",
-        ai_btn_pdf: "Download 5-Year Audit Pack PDF (2022–2026) ↓",
-        ai_hint: "Official PDF formatted for 1-click upload into ChatGPT, Gemini, or Claude.",
-        ai_csv_notice: '<strong class="text-emerald-300 font-mono uppercase tracking-wider">Trade-by-Trade CSV Audit Available Upon Request:</strong> Need deeper verification for your AI or quantitative desk? Upon request, we can provide the <strong>sanitized 3,696-trade CSV log</strong> (2022–2026 MT5 real-tick dataset, trade by trade) so your AI can independently recompute the exact t-stat (6.99), Quarterly Sharpe (3.09), drawdown profile, and Monte Carlo stress tests — while keeping proprietary entry triggers and source code 100% protected.',
+        ai_btn_pdf: "Download 5-Year Audit Pack (PDF) ↓",
+        ai_btn_csv: "Download 3,696-Trade Log (CSV) ↓",
+        ai_hint: "Upload both files together into ChatGPT, Gemini, Claude, or Copilot for instant, independent recalculation.",
+        ai_csv_notice: '<strong class="text-emerald-300 font-mono uppercase tracking-wider">100% Open Trade-by-Trade Audit (PDF + CSV):</strong> Both files are immediately available above. The <strong>sanitized 3,696-trade CSV log</strong> (Date, Engine, Symbol, Result_R, Return_Pct) lets any AI or quantitative desk independently verify the exact t-stat (6.99), Newey-West robust t-stat (5.42–5.87), Quarterly/Monthly Sharpe (3.09 / 2.82), full 6×6 correlation matrix, trade-by-trade drawdown, and 10,000-run Monte Carlo simulations — while keeping proprietary entry triggers, timestamps, and source code 100% protected.',
         req_tag: "INVESTOR PROFILE & RECOMMENDED SETUP",
         req_title: "Who This Ecosystem Is For (and Not For)",
         req_for: "<strong>For you if:</strong> you want to capture strong short-term returns while protecting and scaling those gains over the long term, value true multi-year consistency, demand a 100% automated ecosystem free from human error or emotional interference, want battle-tested architecture built to weather time, global instability, and stock market crashes, and understand the real power of compounding to multiply your capital.",
@@ -1353,7 +1357,7 @@ Com base estritamente nos números e na arquitetura de risco do PDF anexo, respo
         hero_title: 'Ecossistema Quantitativo 100% Automatizado.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Zero Martingale. Zero Grid. Zero Exposição Noturna.</span>',
         hero_sub: 'Copy Trading 100% automático baseado em estratégias clássicas e gestão de risco matemática. O <strong>QuantShield MultCore</strong> integra 6 motores independentes em Nasdaq, DAX, Ouro, Bitcoin e USDCAD — validado em 5 anos de ticks reais no MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, latência de 50 ms) e auditado ao vivo em conta real via MQL5 Signals e Myfxbook.',
         hero_cta_primary: "Ver Sinal Oficial no MQL5 →",
-        hero_cta_secondary: "Baixar PDF & Auditar na Sua IA ↓",
+        hero_cta_secondary: "Baixar Auditoria (PDF + CSV) ↓",
         kpi1_val: "5 / 5",
         kpi1_title: "Anos Positivos",
         kpi1_sub: "10/10 Semestres · 78,3% Meses Pos.",
@@ -1395,7 +1399,7 @@ Com base estritamente nos números e na arquitetura de risco do PDF anexo, respo
         cmp_r5_v1: "100% Intraday — zera antes do fechamento ($0,00 swap)",
         cmp_r5_v2: "Segura cestas perdedoras por dias/semanas pagando swap alto",
         cmp_r6_k: "Transparência & Auditoria",
-        cmp_r6_v1: "Expõe pior mês (-20,9%), corte realista -35%/-50% e PDF p/ IA",
+        cmp_r6_v1: "Auditoria de 60 meses, PDF p/ IA e CSV aberto (3.696 trades)",
         cmp_r6_v2: "Prints recortados de 3 meses e promessas sem lastro",
         r4_title: "Os 4 Riscos do Copy Trading Comum — e Como Eliminamos Cada Um",
         r4_1_bad: "Risco 1 · Depender de uma pessoa desconhecida",
@@ -1513,11 +1517,12 @@ Com base estritamente nos números e na arquitetura de risco do PDF anexo, respo
         st3_d: "No próprio MT5, clique em <em>Migrar para a VPS</em> (ou use a VPS da sua corretora). Sua conta passa a copiar 24/5 na nuvem, mesmo com o PC desligado.",
         ai_tag: "NÃO ACREDITE SÓ NA NOSSA PALAVRA · TRANSPARÊNCIA EM 2 CAMADAS",
         ai_title: "Audite o QuantShield MultCore na Sua Própria Inteligência Artificial",
-        ai_sub: "<strong>Camada 1 (Auditoria Matemática Aberta):</strong> baixe nosso PDF oficial com o resumo do Strategy Tester do MetaTrader 5 e a série completa dos 60 meses (2022–2026), suba diretamente no ChatGPT, Gemini ou Claude e cole o prompt rigoroso abaixo.<br/><strong>Camada 2 (Prova Imutável em Tempo Real):</strong> acompanhe a conta real conectada direto ao servidor da corretora via MQL5 Signals e Myfxbook Verificado.",
+        ai_sub: "<strong>Camada 1 (Auditoria Matemática Aberta):</strong> baixe tanto o nosso <strong>Dossiê de Auditoria em PDF</strong> quanto o <strong>arquivo CSV completo com os 3.696 trades</strong> (2022–2026), suba os dois juntos no ChatGPT, Gemini, Claude ou Copilot e cole o prompt abaixo.<br/><strong>Camada 2 (Prova Imutável em Tempo Real):</strong> acompanhe a conta real conectada direto ao servidor da corretora via MQL5 Signals e Myfxbook Verificado.",
         ai_prompt_hdr: "PROMPT DE AUDITORIA INSTITUCIONAL (COPIE E COLE NA SUA IA)",
-        ai_btn_pdf: "Baixar Dossiê de Auditoria em PDF (2022–2026) ↓",
-        ai_hint: "PDF oficial pronto para upload direto no ChatGPT, Gemini ou Claude.",
-        ai_csv_notice: '<strong class="text-emerald-300 font-mono uppercase tracking-wider">CSV Trade a Trade Disponível Sob Solicitação:</strong> Precisa de validação ainda mais profunda na sua IA? Sob solicitação, podemos enviar o <strong>arquivo CSV auditado com os 3.696 trades reais</strong> (série 2022–2026 em ticks reais do MT5, operação por operação) para que a sua IA comprove matematicamente o t-stat (6,99), o Sharpe (3,09), o drawdown e simulações de Monte Carlo — mantendo códigos e gatilhos operacionais 100% protegidos.',
+        ai_btn_pdf: "Baixar Dossiê de Auditoria (PDF) ↓",
+        ai_btn_csv: "Baixar Log dos 3.696 Trades (CSV) ↓",
+        ai_hint: "Suba os dois arquivos juntos no ChatGPT, Gemini, Claude ou Copilot para recálculo matemático independente.",
+        ai_csv_notice: '<strong class="text-emerald-300 font-mono uppercase tracking-wider">Auditoria Aberta Trade a Trade (PDF + CSV):</strong> Os dois arquivos já estão liberados para download imediato acima. O <strong>CSV sanitizado com os 3.696 trades reais</strong> (Data, Motor, Ativo, Result_R e Return_Pct) permite que qualquer IA ou mesa quantitativa recalcule de forma independente o t-stat (6,99), Newey-West robusto (5,42–5,87), Sharpe Trimestral/Mensal (3,09 / 2,82), matriz completa de correlação 6×6, drawdown operação a operação e 10.000 simulações de Monte Carlo — mantendo códigos, horários e gatilhos operacionais 100% protegidos.',
         req_tag: "PERFIL DE INVESTIDOR & SETUP RECOMENDADO",
         req_title: "Para Quem É (e Para Quem Não É)",
         req_for: "<strong>É para você se:</strong> você busca capturar ganhos consistentes no curto prazo enquanto protege e escala esse capital no longo prazo, entende o valor de um sistema que se mantém sólido ao longo dos anos, exige um ecossistema 100% automatizado sem risco de erro ou interferência humana, quer uma estrutura à prova do tempo, instabilidades globais e quebras da bolsa, e domina o poder real dos juros compostos multiplicando o seu capital.",
