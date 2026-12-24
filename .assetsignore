@@ -1,4 +1,7 @@
 .git/
+.github/
 .wrangler/
 wrangler.jsonc
+wrangler.toml
 README.md
+.DS_Store
