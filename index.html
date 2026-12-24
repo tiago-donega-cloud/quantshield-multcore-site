@@ -1,11 +1,38 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-channel="vantage">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- QuantShield MultCore v3.11 / v3.31 | Vantage Markets RAW ECN | 3,788 Real-Tick Trades Audited (2022-2026) -->
+  <!-- QuantShield MultCore v3.12 / v3.32 | Vantage Markets RAW ECN | 3,788 Real-Tick Trades Audited (2022-2026) -->
+  <!-- Zero-Flash Audience Routing: Default = Vantage Copy ($0/mo) | ?src=mql5 = MQL5 Signals ($30/mo, zero IB/broker links) -->
+  <script>
+    (function() {
+      var p = new URLSearchParams(window.location.search);
+      var src = (p.get('src') || p.get('channel') || '').toLowerCase();
+      var isMql5 = (src === 'mql5' || src === 'mql' || window.location.hash.toLowerCase() === '#mql5');
+      document.documentElement.dataset.channel = isMql5 ? 'mql5' : 'vantage';
+    })();
+  </script>
   <title>QuantShield MultCore — 100% Automated Multi-Asset Quantitative Ecosystem</title>
-  <meta name="description" content="100% automated multi-asset quantitative trading ecosystem with 6 independent engines across 5 global markets. Fixed 1.50% server-side Stop Loss. Zero Martingale, Zero Grid, Zero Overnight Risk." />
+  <meta name="description" content="100% automated multi-asset quantitative trading ecosystem with 6 independent engines across 5 global markets. Fixed 1.50% server-side Stop Loss. Zero Martingale, Zero Grid, Zero Overnight Risk. Copy free ($0/mo) on Vantage Copy Trading starting from $50+." />
+  <link rel="canonical" href="https://quantshield-multcore.donega-link.workers.dev/" />
+
+  <!-- Open Graph / Social Share Preview (LinkedIn, WhatsApp, Reddit, ForexFactory) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QuantShield MultCore" />
+  <meta property="og:url" content="https://quantshield-multcore.donega-link.workers.dev/" />
+  <meta property="og:title" content="QuantShield MultCore — +764.6% Audited (5/5 Years) | 100% Automated Quant Ecosystem" />
+  <meta property="og:description" content="6 uncorrelated intraday engines across NAS100, GER40, Gold, BTC & USDCAD. Hard 1.50% SL, zero Martingale/Grid, $0 overnight swap. Copy free ($0/mo) on Vantage Copy Trading from $50+. Download the PDF + 3,788-trade CSV to audit in your own AI." />
+  <meta property="og:image" content="https://quantshield-multcore.donega-link.workers.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="QuantShield MultCore — 5-Year Quantitative Audit (+764.6%, 5/5 Positive Years, t-stat 6.65)" />
+
+  <!-- Twitter / X Large Summary Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QuantShield MultCore — +764.6% Audited (5/5 Years) | Zero Martingale Quant Ecosystem" />
+  <meta name="twitter:description" content="6 uncorrelated MT5 engines · 3,788 real-tick trades · t-stat 6.65 · Sharpe 2.60 · $0 overnight swap. Download the full CSV & audit in your own AI. Copy free ($0/mo) from $50+." />
+  <meta name="twitter:image" content="https://quantshield-multcore.donega-link.workers.dev/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L40 10V23C40 33.4 33.1 41.7 24 44C14.9 41.7 8 33.4 8 23V10L24 4Z' fill='%230F172A' stroke='%2310B981' stroke-width='2.6'/%3E%3Ccircle cx='24' cy='22.4' r='4.2' fill='%23FBBF24'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,6 +76,8 @@
     .mt5-chart-bg {
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(7, 11, 20, 0.98) 100%);
     }
+    html[data-channel="vantage"] .only-mql5 { display: none !important; }
+    html[data-channel="mql5"] .only-vantage { display: none !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
@@ -106,7 +135,10 @@
         <button id="langToggle" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-md border border-slate-700 bg-slate-900/90 font-mono text-xs font-semibold text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition" title="Switch language / Mudar idioma">
           PT-BR
         </button>
-        <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20" data-i18n="nav_cta">
+        <a href="#subscribe" class="only-vantage px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-amber-500/20" data-i18n="nav_cta_vc">
+          Copy Free ($0/mo)
+        </a>
+        <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="only-mql5 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20" data-i18n="nav_cta_mql">
           Subscribe on MQL5
         </a>
       </div>
@@ -340,12 +372,18 @@
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Zero Martingale. Zero Grid. Zero Overnight Risk.</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed mb-9" data-i18n="hero_sub">
-          100% automated Copy Trading grounded in classic price mechanics and mathematical risk management. <strong>QuantShield MultCore</strong> unites 6 independent engines across Nasdaq, DAX, Gold, Bitcoin, and USDCAD — validated over 5 years on MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, 50 ms latency) and structured for verified live copy trading via Vantage Copy Trading, MQL5 Signals, and Myfxbook.
+        <p class="only-vantage text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed mb-9" data-i18n="hero_sub_vc">
+          100% automated Copy Trading grounded in classic price mechanics and mathematical risk management. <strong>QuantShield MultCore</strong> unites 6 independent engines across Nasdaq, DAX, Gold, Bitcoin, and USDCAD — validated over 5 years on MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, 50 ms latency) and available for native <strong>$0/month Copy Trading</strong> on Vantage Markets with verified Myfxbook tracking.
+        </p>
+        <p class="only-mql5 text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed mb-9" data-i18n="hero_sub_mql">
+          100% automated Copy Trading grounded in classic price mechanics and mathematical risk management. <strong>QuantShield MultCore</strong> unites 6 independent engines across Nasdaq, DAX, Gold, Bitcoin, and USDCAD — validated over 5 years on MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, 50 ms latency) and structured for verified live copy trading via MQL5 Signals and Myfxbook.
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-          <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base transition glow-emerald flex items-center justify-center gap-2" data-i18n="hero_cta_primary">
+          <a href="#subscribe" class="only-vantage w-full sm:w-auto px-7 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm sm:text-base transition shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2" data-i18n="hero_cta_vc">
+            Copy Free on Vantage ($0/mo) →
+          </a>
+          <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="only-mql5 w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base transition glow-emerald flex items-center justify-center gap-2" data-i18n="hero_cta_mql">
             View Official MQL5 Signal →
           </a>
           <a href="#ai-audit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-slate-700 bg-slate-900/85 hover:border-emerald-500/60 text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2" data-i18n="hero_cta_secondary">
@@ -409,9 +447,13 @@
             <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
             <span data-i18n="chk7"><strong>Institutional-Grade Math (3 Global Quant Tests):</strong> 3,788 real-tick trades passing elite fund benchmarks — t-stat 6.65, Quarterly Sharpe 2.60, and 10,000-Year Monte Carlo (99.66% positive years).</span>
           </div>
-          <div class="flex items-start gap-3">
+          <div class="only-vantage flex items-start gap-3">
             <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
-            <span data-i18n="chk8"><strong>Official MQL5 Community &amp; Governance:</strong> direct access to our official MQL5 Community Channel &amp; Signal News with Weekly &amp; Monthly Reports verifying adherence to the code and statistical results.</span>
+            <span data-i18n="chk8_vc"><strong>Weekly &amp; Monthly Adherence Governance:</strong> transparent weekly and monthly live-account reports verifying 100% adherence to the frozen code and 5-year statistical distribution.</span>
+          </div>
+          <div class="only-mql5 flex items-start gap-3">
+            <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
+            <span data-i18n="chk8_mql"><strong>Official MQL5 Community &amp; Governance:</strong> direct access to our official MQL5 Community Channel &amp; Signal News with Weekly &amp; Monthly Reports verifying adherence to the code and statistical results.</span>
           </div>
         </div>
       </div>
@@ -671,8 +713,11 @@
           <div class="glass rounded-2xl p-6">
             <div class="text-xs font-mono text-rose-400 uppercase mb-1" data-i18n="r4_4_bad">Risk 4 · Unverified marketing claims</div>
             <div class="text-base font-bold text-white mb-2" data-i18n="r4_4_q">Praising a robot without opening real historical data.</div>
-            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="r4_4_good">
-              <strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on MQL5 &amp; Myfxbook.
+            <p class="only-vantage text-sm text-slate-300 leading-relaxed" data-i18n="r4_4_good_vc">
+              <strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on Vantage Copy Trading &amp; Myfxbook.
+            </p>
+            <p class="only-mql5 text-sm text-slate-300 leading-relaxed" data-i18n="r4_4_good_mql">
+              <strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on MQL5 Signals &amp; Myfxbook.
             </p>
           </div>
         </div>
@@ -881,20 +926,24 @@
     </div>
   </section>
 
-  <!-- 7. LIVE ADHERENCE REPORTS + CLOUD VPS + 3-STEP ACTIVATION -->
+  <!-- 7. LIVE ADHERENCE REPORTS + CLOUD EXECUTION + 3-STEP ACTIVATION -->
   <section id="governance" class="py-20 border-t border-slate-800/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
         <div class="max-w-2xl">
-          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="live_tag">OFFICIAL MQL5 COMMUNITY · LIVE GOVERNANCE &amp; CHANNEL</span>
+          <span class="only-vantage font-mono text-xs uppercase tracking-widest text-amber-400" data-i18n="live_tag_vc">VERIFIED LIVE TRACKING · INSTITUTIONAL GOVERNANCE</span>
+          <span class="only-mql5 font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="live_tag_mql">OFFICIAL MQL5 COMMUNITY · LIVE GOVERNANCE &amp; CHANNEL</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="live_title">Weekly &amp; Monthly Adherence Reports</h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2.5 leading-relaxed" data-i18n="live_sub">
+          <p class="only-vantage text-slate-400 text-sm sm:text-base mt-2.5 leading-relaxed" data-i18n="live_sub_vc">
+            Every Friday and month-end, we publish transparent <strong class="text-slate-200">Weekly &amp; Monthly Adherence Reports</strong> reconciling live Vantage Markets RAW ECN execution against the frozen code and 5-year statistical distribution.
+          </p>
+          <p class="only-mql5 text-slate-400 text-sm sm:text-base mt-2.5 leading-relaxed" data-i18n="live_sub_mql">
             Subscribers receive direct access inside the <strong class="text-slate-200">Official MQL5 Community (MQL5 Channel &amp; Signal News)</strong>, where Weekly &amp; Monthly Adherence Reports are delivered directly alongside real-time operational updates — no external apps required.
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="#subscribe" data-vantage-copy class="px-4 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 font-mono text-xs hover:bg-amber-500/20 transition" data-i18n="badge_vantage">Vantage Copy ($0/mo) ↗</a>
-          <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="px-4 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-mono text-xs hover:bg-emerald-500/20 transition" data-i18n="badge_mql5">MQL5 Signals (Verified Live) ↗</a>
+          <a href="#subscribe" data-vantage-copy class="only-vantage px-4 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 font-mono text-xs hover:bg-amber-500/20 transition" data-i18n="badge_vantage">Vantage Copy ($0/mo) ↗</a>
+          <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="only-mql5 px-4 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-mono text-xs hover:bg-emerald-500/20 transition" data-i18n="badge_mql5">MQL5 Signals (Verified Live) ↗</a>
           <a href="#subscribe" data-myfx-link class="px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 font-mono text-xs hover:border-slate-500 transition" data-i18n="badge_myfx">Myfxbook Verified ↗</a>
         </div>
       </div>
@@ -923,37 +972,78 @@
         </div>
       </div>
 
-      <!-- 3-Step Cloud Activation -->
-      <div class="glass rounded-3xl p-7 sm:p-10 border-slate-700/70">
+      <!-- 3-Step Cloud Activation (VANTAGE MODE) -->
+      <div class="only-vantage glass rounded-3xl p-7 sm:p-10 border-amber-500/35">
         <div class="text-center max-w-2xl mx-auto mb-8">
-          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="st_tag">100% CLOUD EXECUTION · NO PC NEEDED</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-amber-400" data-i18n="st_tag_vc">100% NATIVE CLOUD COPY · ZERO VPS NEEDED · $0/MO</span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2" data-i18n="st_title">How to Activate Automated Copy Trading in 3 Steps</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-amber-500/[0.07] border border-amber-500/45 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs text-amber-400 font-bold mb-2" data-i18n="st1_k">STEP 01</div>
+              <h4 class="font-bold text-white mb-2" data-i18n="st1_vc_t">Open Your Vantage Account</h4>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4" data-i18n="st1_vc_d">
+                Create or fund your <strong>Vantage Markets</strong> account via our official partner link (starting from <strong>$50+</strong>) with zero monthly subscription fee.
+              </p>
+            </div>
+            <a href="https://www.vantagemarkets.com/" target="_blank" rel="noopener noreferrer" data-vantage-ib class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-center text-xs sm:text-sm transition shadow-lg shadow-amber-500/20 inline-flex items-center justify-center gap-1.5" data-i18n="st1_vc_btn">
+              Open Vantage Account ↗
+            </a>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs text-amber-400 font-bold mb-2" data-i18n="st2_k">STEP 02</div>
+              <h4 class="font-bold text-white mb-2" data-i18n="st2_vc_t">Select QuantShield MultCore</h4>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4" data-i18n="st2_vc_d">
+                Open <strong>Copy Trading</strong> inside the Vantage App, select <strong>QuantShield MultCore</strong>, and allocate your desired proportional copy capital.
+              </p>
+            </div>
+            <a href="#subscribe" data-vantage-copy class="w-full py-2 px-4 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 font-mono font-semibold text-center text-xs transition inline-flex items-center justify-center gap-1.5" data-i18n="st2_vc_btn">
+              Open Strategy in Vantage Copy ↗
+            </a>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="font-mono text-xs text-amber-400 font-bold mb-2" data-i18n="st3_k">STEP 03</div>
+            <h4 class="font-bold text-white mb-2" data-i18n="st3_vc_t">Auto-Copy 24/5 With Zero VPS</h4>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="st3_vc_d">
+              Your account mirrors all 6 engines natively on Vantage's servers with your phone and PC off — <strong>$0/mo fixed fee</strong>, paying High-Water Mark profit sharing only on new profits.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Cloud Activation (MQL5 MODE — ZERO VANTAGE IB LINKS) -->
+      <div class="only-mql5 glass rounded-3xl p-7 sm:p-10 border-slate-700/70">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="st_tag_mql">100% CLOUD EXECUTION · NO PC NEEDED</span>
           <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2" data-i18n="st_title">How to Activate Automated Copy Trading in 3 Steps</h3>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="p-5 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/45 flex flex-col justify-between">
             <div>
               <div class="font-mono text-xs text-emerald-400 font-bold mb-2" data-i18n="st1_k">STEP 01</div>
-              <h4 class="font-bold text-white mb-2" data-i18n="st1_t">Subscribe Directly on MQL5</h4>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4" data-i18n="st1_d">
+              <h4 class="font-bold text-white mb-2" data-i18n="st1_mql_t">Subscribe Directly on MQL5</h4>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4" data-i18n="st1_mql_d">
                 Click below to open the official <strong>QuantShield MultCore</strong> page directly on MQL5 Signals and activate your subscription — no need to search through lists.
               </p>
             </div>
-            <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-center text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20 inline-flex items-center justify-center gap-1.5" data-i18n="st1_btn">
+            <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-center text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20 inline-flex items-center justify-center gap-1.5" data-i18n="st1_mql_btn">
               Subscribe on MQL5 Now →
             </a>
           </div>
           <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
             <div class="font-mono text-xs text-emerald-400 font-bold mb-2" data-i18n="st2_k">STEP 02</div>
-            <h4 class="font-bold text-white mb-2" data-i18n="st2_t">Connect Your MT5 Account</h4>
-            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="st2_d">
-              Connect an MT5 Raw Spread / ECN Hedging account (Vantage Markets RAW ECN, 1:500 leverage recommended) inside MetaTrader 5 and set your proportional risk.
+            <h4 class="font-bold text-white mb-2" data-i18n="st2_mql_t">Connect Your MT5 Account</h4>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="st2_mql_d">
+              Connect an MT5 Raw Spread / ECN Hedging account (1:500 leverage recommended) inside MetaTrader 5 and configure your proportional copy risk.
             </p>
           </div>
           <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800">
             <div class="font-mono text-xs text-emerald-400 font-bold mb-2" data-i18n="st3_k">STEP 03</div>
-            <h4 class="font-bold text-white mb-2" data-i18n="st3_t">Enable MQL5 VPS in 1 Click</h4>
-            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="st3_d">
-              Click <em>Migrate to VPS</em> inside MT5 (or use your broker VPS). Your account copies 24/5 in the cloud even with your PC switched off.
+            <h4 class="font-bold text-white mb-2" data-i18n="st3_mql_t">Enable MQL5 VPS in 1 Click</h4>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="st3_mql_d">
+              Click <em>Migrate to VPS</em> inside MT5. Your account copies 24/5 in the cloud automatically even with your PC switched off.
             </p>
           </div>
         </div>
@@ -969,7 +1059,11 @@
         <div class="relative">
           <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="ai_tag">DON'T TAKE OUR WORD FOR IT · 2-LAYER TRANSPARENCY</span>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-3" data-i18n="ai_title">Audit QuantShield MultCore With Your Own AI</h2>
-          <p class="text-slate-300 text-sm sm:text-base max-w-3xl mb-6 leading-relaxed" data-i18n="ai_sub">
+          <p class="only-vantage text-slate-300 text-sm sm:text-base max-w-3xl mb-6 leading-relaxed" data-i18n="ai_sub_vc">
+            <strong>Layer 1 (Open Mathematical Audit):</strong> download both our official <strong>5-Year Audit Pack PDF</strong> and the <strong>complete 3,788-trade CSV log</strong> (2022–2026), upload them together to ChatGPT, Gemini, Claude, or Copilot, and paste the prompt below.<br/>
+            <strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via Vantage Copy Trading and Myfxbook.
+          </p>
+          <p class="only-mql5 text-slate-300 text-sm sm:text-base max-w-3xl mb-6 leading-relaxed" data-i18n="ai_sub_mql">
             <strong>Layer 1 (Open Mathematical Audit):</strong> download both our official <strong>5-Year Audit Pack PDF</strong> and the <strong>complete 3,788-trade CSV log</strong> (2022–2026), upload them together to ChatGPT, Gemini, Claude, or Copilot, and paste the prompt below.<br/>
             <strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via MQL5 Signals and Myfxbook.
           </p>
@@ -1015,11 +1109,11 @@ Based strictly on the numbers recalculated from the attached CSV and the risk ar
     </div>
   </section>
 
-  <!-- 9. WHO IT IS FOR / NOT FOR + RECOMMENDED SETUP + PRICING TIERS -->
+  <!-- 9. WHO IT IS FOR / NOT FOR + RECOMMENDED SETUP + AUDIENCE-SPECIFIC COPY OFFER -->
   <section id="subscribe" class="py-20 border-t border-slate-800/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-        <!-- Investor Filter + Technical Specs -->
+        <!-- Left: Investor Filter + Channel-Specific Technical Specs -->
         <div class="glass rounded-2xl p-7 flex flex-col justify-between">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="req_tag">INVESTOR PROFILE &amp; RECOMMENDED SETUP</span>
@@ -1035,34 +1129,85 @@ Based strictly on the numbers recalculated from the attached CSV and the risk ar
               </li>
             </ul>
 
-            <div class="border-t border-slate-800 pt-5 space-y-2.5 text-sm text-slate-300">
-              <div class="font-mono text-xs uppercase text-slate-400 mb-2" data-i18n="spec_hdr">Recommended Technical Setup for Exact Parity</div>
-              <div data-i18n="req1">• <strong>Broker &amp; Account:</strong> ECN / Raw Spread, Hedging (<a href="https://www.vantagemarkets.com/" target="_blank" rel="noopener noreferrer" data-vantage-ib class="text-emerald-400 underline hover:text-emerald-300">Vantage Markets RAW ECN MT5</a> recommended).</div>
+            <!-- Specs for VANTAGE funnel -->
+            <div class="only-vantage border-t border-slate-800 pt-5 space-y-2.5 text-sm text-slate-300">
+              <div class="font-mono text-xs uppercase text-amber-400 mb-2 font-semibold" data-i18n="spec_hdr">Recommended Technical Setup for Exact Parity</div>
+              <div data-i18n="req1_vc">• <strong>Broker &amp; Execution:</strong> <a href="https://www.vantagemarkets.com/" target="_blank" rel="noopener noreferrer" data-vantage-ib class="text-amber-300 underline hover:text-amber-200">Vantage Markets RAW ECN (MT5 Hedging)</a> — exact same-server parity.</div>
               <div data-i18n="req2">• <strong>Leverage:</strong> 1:500 recommended (keeps deposit load low across concurrent intraday positions).</div>
-              <div data-i18n="req3">• <strong>Recommended Minimum Capital:</strong> $1,200+ for MQL5 Signals ($50+ via Vantage Native Copy Trading with zero monthly fee).</div>
-              <div data-i18n="req4">• <strong>VPS:</strong> MQL5 Built-in VPS or low-latency Windows VPS running 24/5.</div>
+              <div data-i18n="req3_vc">• <strong>Starting Capital:</strong> From <strong>$50+</strong> via Vantage Native Copy Trading with <strong>$0/month</strong> fixed fee.</div>
+              <div data-i18n="req4_vc">• <strong>VPS:</strong> Zero VPS needed — runs 100% natively in the cloud inside the Vantage App.</div>
+            </div>
+
+            <!-- Specs for MQL5 funnel (ZERO broker/IB links — 100% MetaQuotes compliant) -->
+            <div class="only-mql5 border-t border-slate-800 pt-5 space-y-2.5 text-sm text-slate-300">
+              <div class="font-mono text-xs uppercase text-emerald-400 mb-2 font-semibold" data-i18n="spec_hdr">Recommended Technical Setup for Exact Parity</div>
+              <div data-i18n="req1_mql">• <strong>Broker &amp; Account:</strong> Any MT5 Raw Spread / ECN Hedging account with tight spreads on indices &amp; gold.</div>
+              <div data-i18n="req2">• <strong>Leverage:</strong> 1:500 recommended (keeps deposit load low across concurrent intraday positions).</div>
+              <div data-i18n="req3_mql">• <strong>Recommended Minimum Capital:</strong> $1,200+ for proportional lot parity across all 6 engines.</div>
+              <div data-i18n="req4_mql">• <strong>VPS:</strong> MQL5 Built-in VPS (1-click migration) or low-latency Windows VPS running 24/5.</div>
             </div>
           </div>
         </div>
 
-        <!-- Commercial MQL5 Card -->
-        <div class="glass rounded-2xl p-7 border-emerald-500/45 flex flex-col justify-between glow-emerald">
+        <!-- Right (VANTAGE MODE): ONLY Vantage Copy Trading Card ($0/mo) -->
+        <div class="only-vantage glass rounded-2xl p-7 border-amber-500/45 flex flex-col justify-between shadow-[0_0_42px_-12px_rgba(245,158,11,0.38)]">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="price_tag">INTRODUCTORY LAUNCH TIER</span>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">MQL5 SIGNALS</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs uppercase tracking-widest text-amber-400" data-i18n="vc_tag">ZERO MONTHLY FEE · START FROM $50</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[11px] font-bold shrink-0">VANTAGE COPY</span>
             </div>
-            <div class="flex items-baseline gap-2 mb-2">
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="font-mono text-5xl font-extrabold text-white">$0</span>
+              <span class="text-slate-400 font-mono text-sm" data-i18n="price_mo">/ month</span>
+            </div>
+            <div class="font-mono text-xs text-amber-300 font-semibold mb-4" data-i18n="vc_perf">25%–30% Profit Sharing (High-Water Mark · Pay Only on New Profits)</div>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed" data-i18n="vc_sub">
+              Copy all 6 QuantShield MultCore engines natively inside the <strong>Vantage App</strong> with zero monthly subscription, zero VPS cost, and exact same-server RAW ECN execution starting from <strong>$50+</strong>.
+            </p>
+            <div class="space-y-2.5 font-mono text-xs text-slate-300 border-y border-slate-800 py-4 mb-6">
+              <div class="flex justify-between gap-3"><span data-i18n="vc_f1_k">Monthly Subscription &amp; VPS</span><span class="text-amber-300 font-bold text-right" data-i18n="vc_f1_v">$0 / mo (Built-in Cloud)</span></div>
+              <div class="flex justify-between gap-3"><span data-i18n="vc_f2_k">Minimum Capital</span><span class="text-white font-bold text-right" data-i18n="vc_f2_v">From $50+</span></div>
+              <div class="flex justify-between gap-3"><span data-i18n="vc_f3_k">Execution &amp; Parity</span><span class="text-emerald-400 font-bold text-right" data-i18n="vc_f3_v">100% Native Vantage Server</span></div>
+              <div class="flex justify-between gap-3"><span data-i18n="vc_f4_k">Performance Fee Model</span><span class="text-slate-200 text-right" data-i18n="vc_f4_v">High-Water Mark Only</span></div>
+            </div>
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/[0.08] border border-amber-500/25 text-xs text-slate-200 mb-6">
+              <span class="text-amber-400 font-mono font-bold mt-0.5">✓</span>
+              <span data-i18n="vc_community">100% non-custodial copy trading — your funds stay in <strong>YOUR own Vantage account</strong>, with transparent Weekly &amp; Monthly Adherence Reports.</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <a href="#subscribe" data-vantage-copy class="w-full py-3.5 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-center text-sm sm:text-base transition block shadow-lg shadow-amber-500/20" data-i18n="vc_cta">
+              Copy Free on Vantage Copy Trading →
+            </a>
+            <a href="https://www.vantagemarkets.com/" target="_blank" rel="noopener noreferrer" data-vantage-ib class="w-full py-2.5 px-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:border-amber-400/60 text-slate-200 hover:text-amber-300 font-mono text-xs text-center transition block" data-i18n="vc_ib_cta">
+              Need a Vantage RAW ECN Account? Open via Official Partner Link ↗
+            </a>
+            <p class="text-center text-[11px] text-slate-500 font-mono pt-1" data-i18n="vc_alt_mql">
+              Already trade on another MT5 broker? <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="text-slate-400 underline hover:text-emerald-300 transition">Mirror via MQL5 Signals ↗</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right (MQL5 MODE): ONLY MQL5 Signals Card ($30/mo — ZERO Vantage/IB mention) -->
+        <div class="only-mql5 glass rounded-2xl p-7 border-emerald-500/45 flex flex-col justify-between glow-emerald">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="price_tag">INTRODUCTORY LAUNCH TIER</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold shrink-0">MQL5 SIGNALS</span>
+            </div>
+            <div class="flex items-baseline gap-2 mb-1">
               <span class="font-mono text-5xl font-extrabold text-white">$30</span>
               <span class="text-slate-400 font-mono text-sm" data-i18n="price_mo">/ month</span>
             </div>
+            <div class="font-mono text-xs text-emerald-300 font-semibold mb-4" data-i18n="mql_perf">0% Profit Sharing · Flat Monthly Subscription on Any MT5 Broker</div>
             <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed" data-i18n="price_sub">
               Launch pricing while building our first verified subscriber base. Scheduled adjustments to <strong>$39/mo</strong> (at 25+ subscribers) and <strong>$49/mo</strong> (at 12+ months live track record).
             </p>
             <div class="space-y-2.5 font-mono text-xs text-slate-300 border-y border-slate-800 py-4 mb-6">
-              <div class="flex justify-between"><span data-i18n="tier1_lbl">Phase 1 (Launch · 0–25 subscribers)</span><span class="text-emerald-400 font-bold" data-i18n="tier1_val">$30 / mo — ACTIVE</span></div>
-              <div class="flex justify-between text-slate-500"><span data-i18n="tier2_lbl">Phase 2 (Scale · 25+ subscribers)</span><span data-i18n="tier2_val">$39 / mo</span></div>
-              <div class="flex justify-between text-slate-500"><span data-i18n="tier3_lbl">Phase 3 (Mature · 12m+ live)</span><span data-i18n="tier3_val">$49 / mo</span></div>
+              <div class="flex justify-between gap-3"><span data-i18n="tier1_lbl">Phase 1 (Launch · 0–25 subscribers)</span><span class="text-emerald-400 font-bold text-right" data-i18n="tier1_val">$30 / mo — ACTIVE</span></div>
+              <div class="flex justify-between gap-3 text-slate-500"><span data-i18n="tier2_lbl">Phase 2 (Scale · 25+ subscribers)</span><span class="text-right" data-i18n="tier2_val">$39 / mo</span></div>
+              <div class="flex justify-between gap-3 text-slate-500"><span data-i18n="tier3_lbl">Phase 3 (Mature · 12m+ live)</span><span class="text-right" data-i18n="tier3_val">$49 / mo</span></div>
             </div>
             <div class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/25 text-xs text-slate-200 mb-6">
               <span class="text-emerald-400 font-mono font-bold mt-0.5">✓</span>
@@ -1071,7 +1216,6 @@ Based strictly on the numbers recalculated from the attached CSV and the risk ar
           </div>
 
           <div class="space-y-3">
-            <!-- Replace href below with your exact MQL5 Signal URL once published -->
             <a id="mql5LinkBtn" href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-center text-sm sm:text-base transition block" data-i18n="price_cta">
               Subscribe to QuantShield MultCore on MQL5 →
             </a>
@@ -1112,7 +1256,10 @@ Based strictly on the numbers recalculated from the attached CSV and the risk ar
             <span data-i18n="faq3_q">Do I send my capital to QuantShield?</span>
             <span class="text-emerald-400 font-mono">+</span>
           </summary>
-          <p class="text-sm text-slate-400 mt-3 leading-relaxed" data-i18n="faq3_a">
+          <p class="only-vantage text-sm text-slate-400 mt-3 leading-relaxed" data-i18n="faq3_a_vc">
+            No. Copying runs natively via Vantage Copy Trading. Your funds remain 100% under your custody in your own broker account, and you can withdraw or disconnect anytime.
+          </p>
+          <p class="only-mql5 text-sm text-slate-400 mt-3 leading-relaxed" data-i18n="faq3_a_mql">
             No. Copying runs natively via MetaQuotes MQL5 Signals. Your funds remain 100% under your custody at your own broker, and you can withdraw or disconnect anytime.
           </p>
         </details>
@@ -1203,11 +1350,14 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         nav_calc: "Calculator",
         nav_live: "Live & 3 Steps",
         nav_ai: "AI Audit",
-        nav_cta: "Subscribe on MQL5",
+        nav_cta_vc: "Copy Free ($0/mo)",
+        nav_cta_mql: "Subscribe on MQL5",
         hero_badge: "6 ENGINES · 5 MARKETS · HARD 1.50% SL · ZERO MARTINGALE · ZERO OVERNIGHT",
         hero_title: '100% Automated Quantitative Ecosystem.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Zero Martingale. Zero Grid. Zero Overnight Risk.</span>',
-        hero_sub: '100% automated Copy Trading grounded in classic price mechanics and mathematical risk management. <strong>QuantShield MultCore</strong> unites 6 independent engines across Nasdaq, DAX, Gold, Bitcoin, and USDCAD — validated over 5 years on MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, 50 ms latency) and structured for verified live copy trading via Vantage Copy Trading, MQL5 Signals, and Myfxbook.',
-        hero_cta_primary: "View Official MQL5 Signal →",
+        hero_sub_vc: '100% automated Copy Trading grounded in classic price mechanics and mathematical risk management. <strong>QuantShield MultCore</strong> unites 6 independent engines across Nasdaq, DAX, Gold, Bitcoin, and USDCAD — validated over 5 years on MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, 50 ms latency) and available for native <strong>$0/month Copy Trading</strong> on Vantage Markets with verified Myfxbook tracking.',
+        hero_sub_mql: '100% automated Copy Trading grounded in classic price mechanics and mathematical risk management. <strong>QuantShield MultCore</strong> unites 6 independent engines across Nasdaq, DAX, Gold, Bitcoin, and USDCAD — validated over 5 years on MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, 50 ms latency) and structured for verified live copy trading via MQL5 Signals and Myfxbook.',
+        hero_cta_vc: "Copy Free on Vantage ($0/mo) →",
+        hero_cta_mql: "View Official MQL5 Signal →",
         hero_cta_secondary: "Download Audit Pack (PDF + CSV) ↓",
         kpi1_val: "5 / 5",
         kpi1_title: "Positive Years",
@@ -1228,7 +1378,8 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         chk5: "<strong>Extreme-Event Shielding:</strong> hard server-side Stop Loss on every order, max-spread filters, and US/EU holiday calendars.",
         chk6: "<strong>5-Year Consistency (2022–2026):</strong> 5/5 positive years (lowest year: +108.2%), 10/10 positive semesters, and 75.0% positive months.",
         chk7: "<strong>Institutional-Grade Math (3 Global Quant Tests):</strong> 3,788 real-tick trades passing elite fund benchmarks — t-stat 6.65, Quarterly Sharpe 2.60, and 10,000-Year Monte Carlo (99.66% positive years).",
-        chk8: "<strong>Official MQL5 Community & Governance:</strong> direct access to our official MQL5 Community Channel & Signal News with Weekly & Monthly Reports verifying adherence to the code and statistical results.",
+        chk8_vc: "<strong>Weekly & Monthly Adherence Governance:</strong> transparent weekly and monthly live-account reports verifying 100% adherence to the frozen code and 5-year statistical distribution.",
+        chk8_mql: "<strong>Official MQL5 Community & Governance:</strong> direct access to our official MQL5 Community Channel & Signal News with Weekly & Monthly Reports verifying adherence to the code and statistical results.",
         trap_tag: "BUILT TO LAST · ANTI-BLOWUP ENGINEERING",
         trap_title: "5 Green Reliability Bars vs. The Grid/Martingale Trap",
         trap_sub: "Most top-ranked retail signals fabricate smooth curves for a few months using hidden Grid or Martingale — until a single extreme trend wipes out subscriber equity. QuantShield MultCore is engineered in the exact opposite direction.",
@@ -1264,7 +1415,8 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         r4_3_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Immutable code + Weekly & Monthly Adherence Reports proving 100% compliance with audited rules.',
         r4_4_bad: "Risk 4 · Unverified marketing claims",
         r4_4_q: "Praising a robot without opening real historical data.",
-        r4_4_good: '<strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on MQL5 & Myfxbook.',
+        r4_4_good_vc: '<strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on Vantage Copy Trading & Myfxbook.',
+        r4_4_good_mql: '<strong class="text-emerald-400">QuantShield Solution:</strong> Dual Audit — full 5-year dataset open for your own AI audit + immutable live track record on MQL5 Signals & Myfxbook.',
         arch_tag: "ECOSYSTEM ARCHITECTURE · 6 ENGINES ACROSS 2 REGIMES",
         arch_title: "Classic, Timeless Strategies — Every Engine Individually Audited",
         arch_note: 'No fragile black boxes or "magic AI" buzzwords. We pair independent Trend/Breakout engines with Mean-Reversion/Liquidity engines. Below are the actual 5-year equity curves (2022–2026) rendered from official MT5 Strategy Tester logs (Real Ticks · 50 ms) for each of the 6 robots.',
@@ -1359,9 +1511,11 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         calc_o4: "Max Risk per Trade (1.50% SL)",
         calc_o4_sub: "Hard server-side Stop Loss · Zero Martingale",
         calc_disc: '<strong class="text-amber-300">GROSS RETURN NOTICE:</strong> Projections reflect <strong>gross audited returns</strong> based on the 2022–2026 MT5 real-tick monthly average (+12.74%/mo) and do <strong>not</strong> deduct broker commissions, variable spread widening, additional live slippage, signal subscription fees, VPS costs, or taxes (income tax). Each investor should deduct their own operational and tax costs. Actual monthly outcomes fluctuate significantly (including losing months) and past results do not guarantee future performance.',
-        live_tag: "OFFICIAL MQL5 COMMUNITY · LIVE GOVERNANCE & CHANNEL",
+        live_tag_vc: "VERIFIED LIVE TRACKING · INSTITUTIONAL GOVERNANCE",
+        live_tag_mql: "OFFICIAL MQL5 COMMUNITY · LIVE GOVERNANCE & CHANNEL",
         live_title: "Weekly & Monthly Adherence Reports",
-        live_sub: 'Subscribers receive direct access inside the <strong class="text-slate-200">Official MQL5 Community (MQL5 Channel & Signal News)</strong>, where Weekly & Monthly Adherence Reports are delivered directly alongside real-time operational updates — no external apps required.',
+        live_sub_vc: 'Every Friday and month-end, we publish transparent <strong class="text-slate-200">Weekly & Monthly Adherence Reports</strong> reconciling live Vantage Markets RAW ECN execution against the frozen code and 5-year statistical distribution.',
+        live_sub_mql: 'Subscribers receive direct access inside the <strong class="text-slate-200">Official MQL5 Community (MQL5 Channel & Signal News)</strong>, where Weekly & Monthly Adherence Reports are delivered directly alongside real-time operational updates — no external apps required.',
         badge_vantage: "Vantage Copy ($0/mo) ↗",
         badge_mql5: "MQL5 Signals (Verified Live) ↗",
         badge_myfx: "Myfxbook Verified ↗",
@@ -1371,21 +1525,31 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         gov2_d: "Auditable confirmation that all 6 engines executed the exact original code 24/7 on dedicated VPS with zero manual interference.",
         gov3_t: "Statistical Adherence Seal",
         gov3_d: "Maps live results onto the 5-year historical distribution so you always know when a slow week is normal statistical variance.",
-        st_tag: "100% CLOUD EXECUTION · NO PC NEEDED",
+        st_tag_vc: "100% NATIVE CLOUD COPY · ZERO VPS NEEDED · $0/MO",
+        st_tag_mql: "100% CLOUD EXECUTION · NO PC NEEDED",
         st_title: "How to Activate Automated Copy Trading in 3 Steps",
         st1_k: "STEP 01",
-        st1_t: "Subscribe Directly on MQL5",
-        st1_d: "Click below to open the official <strong>QuantShield MultCore</strong> page directly on MQL5 Signals and activate your subscription — no need to search through lists.",
-        st1_btn: "Subscribe on MQL5 Now →",
+        st1_vc_t: "Open Your Vantage Account",
+        st1_vc_d: "Create or fund your <strong>Vantage Markets</strong> account via our official partner link (starting from <strong>$50+</strong>) with zero monthly subscription fee.",
+        st1_vc_btn: "Open Vantage Account ↗",
+        st2_vc_t: "Select QuantShield MultCore",
+        st2_vc_d: "Open <strong>Copy Trading</strong> inside the Vantage App, select <strong>QuantShield MultCore</strong>, and allocate your desired proportional copy capital.",
+        st2_vc_btn: "Open Strategy in Vantage Copy ↗",
+        st3_vc_t: "Auto-Copy 24/5 With Zero VPS",
+        st3_vc_d: "Your account mirrors all 6 engines natively on Vantage's servers with your phone and PC off — <strong>$0/mo fixed fee</strong>, paying High-Water Mark profit sharing only on new profits.",
+        st1_mql_t: "Subscribe Directly on MQL5",
+        st1_mql_d: "Click below to open the official <strong>QuantShield MultCore</strong> page directly on MQL5 Signals and activate your subscription — no need to search through lists.",
+        st1_mql_btn: "Subscribe on MQL5 Now →",
         st2_k: "STEP 02",
-        st2_t: "Connect Your MT5 Account",
-        st2_d: "Connect an MT5 Raw Spread / ECN Hedging account (Vantage Markets RAW ECN, 1:500 leverage recommended) inside MetaTrader 5 and set your proportional risk.",
+        st2_mql_t: "Connect Your MT5 Account",
+        st2_mql_d: "Connect an MT5 Raw Spread / ECN Hedging account (1:500 leverage recommended) inside MetaTrader 5 and configure your proportional copy risk.",
         st3_k: "STEP 03",
-        st3_t: "Enable MQL5 VPS in 1 Click",
-        st3_d: "Click <em>Migrate to VPS</em> inside MT5 (or use your broker VPS). Your account copies 24/5 in the cloud even with your PC switched off.",
+        st3_mql_t: "Enable MQL5 VPS in 1 Click",
+        st3_mql_d: "Click <em>Migrate to VPS</em> inside MT5. Your account copies 24/5 in the cloud automatically even with your PC switched off.",
         ai_tag: "DON'T TAKE OUR WORD FOR IT · 2-LAYER TRANSPARENCY",
         ai_title: "Audit QuantShield MultCore With Your Own AI",
-        ai_sub: "<strong>Layer 1 (Open Mathematical Audit):</strong> download both our official <strong>5-Year Audit Pack PDF</strong> and the <strong>complete 3,788-trade CSV log</strong> (2022–2026), upload them together to ChatGPT, Gemini, Claude, or Copilot, and paste the prompt below.<br/><strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via MQL5 Signals and Myfxbook.",
+        ai_sub_vc: "<strong>Layer 1 (Open Mathematical Audit):</strong> download both our official <strong>5-Year Audit Pack PDF</strong> and the <strong>complete 3,788-trade CSV log</strong> (2022–2026), upload them together to ChatGPT, Gemini, Claude, or Copilot, and paste the prompt below.<br/><strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via Vantage Copy Trading and Myfxbook.",
+        ai_sub_mql: "<strong>Layer 1 (Open Mathematical Audit):</strong> download both our official <strong>5-Year Audit Pack PDF</strong> and the <strong>complete 3,788-trade CSV log</strong> (2022–2026), upload them together to ChatGPT, Gemini, Claude, or Copilot, and paste the prompt below.<br/><strong>Layer 2 (Immutable Live Proof):</strong> track our live broker account verified via MQL5 Signals and Myfxbook.",
         ai_prompt_hdr: "INSTITUTIONAL DUE-DILIGENCE PROMPT (COPY & PASTE INTO YOUR AI)",
         ai_btn_pdf: "Download 5-Year Audit Pack (PDF) ↓",
         ai_btn_csv: "Download 3,788-Trade Log (CSV) ↓",
@@ -1396,11 +1560,30 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         req_for: "<strong>For you if:</strong> you want to capture strong short-term returns while protecting and scaling those gains over the long term, value true multi-year consistency, demand a 100% automated ecosystem free from human error or emotional interference, want battle-tested architecture built to weather time, global instability, and stock market crashes, and understand the real power of compounding to multiply your capital.",
         req_not: "<strong>NOT for you if:</strong> you chase fake “guaranteed monthly profits,” want to get rich in 30 days only to watch your account blow up months later, interfere manually with live orders, or panic and quit on the very first statistically normal losing month — ignoring the proven, real-world positive results of the system.",
         spec_hdr: "Recommended Technical Setup for Exact Parity",
-        req1: '• <strong>Broker & Account:</strong> ECN / Raw Spread, Hedging (<a href="https://www.vantagemarkets.com/" target="_blank" rel="noopener noreferrer" data-vantage-ib class="text-emerald-400 underline hover:text-emerald-300">Vantage Markets RAW ECN MT5</a> recommended).',
+        req1_vc: '• <strong>Broker & Execution:</strong> <a href="https://www.vantagemarkets.com/" target="_blank" rel="noopener noreferrer" data-vantage-ib class="text-amber-300 underline hover:text-amber-200">Vantage Markets RAW ECN (MT5 Hedging)</a> — exact same-server parity.',
+        req1_mql: "• <strong>Broker & Account:</strong> Any MT5 Raw Spread / ECN Hedging account with tight spreads on indices & gold.",
         req2: "• <strong>Leverage:</strong> 1:500 recommended (keeps deposit load low across concurrent intraday positions).",
-        req3: "• <strong>Recommended Minimum Capital:</strong> $1,200+ for MQL5 Signals ($50+ via Vantage Native Copy Trading with zero monthly fee).",
-        req4: "• <strong>VPS:</strong> MQL5 Built-in VPS or low-latency Windows VPS running 24/5.",
+        req3_vc: "• <strong>Starting Capital:</strong> From <strong>$50+</strong> via Vantage Native Copy Trading with <strong>$0/month</strong> fixed fee.",
+        req3_mql: "• <strong>Recommended Minimum Capital:</strong> $1,200+ for proportional lot parity across all 6 engines.",
+        req4_vc: "• <strong>VPS:</strong> Zero VPS needed — runs 100% natively in the cloud inside the Vantage App.",
+        req4_mql: "• <strong>VPS:</strong> MQL5 Built-in VPS (1-click migration) or low-latency Windows VPS running 24/5.",
+        vc_tag: "ZERO MONTHLY FEE · START FROM $50",
+        vc_perf: "25%–30% Profit Sharing (High-Water Mark · Pay Only on New Profits)",
+        vc_sub: "Copy all 6 QuantShield MultCore engines natively inside the <strong>Vantage App</strong> with zero monthly subscription, zero VPS cost, and exact same-server RAW ECN execution starting from <strong>$50+</strong>.",
+        vc_f1_k: "Monthly Subscription & VPS",
+        vc_f1_v: "$0 / mo (Built-in Cloud)",
+        vc_f2_k: "Minimum Capital",
+        vc_f2_v: "From $50+",
+        vc_f3_k: "Execution & Parity",
+        vc_f3_v: "100% Native Vantage Server",
+        vc_f4_k: "Performance Fee Model",
+        vc_f4_v: "High-Water Mark Only",
+        vc_community: "100% non-custodial copy trading — your funds stay in <strong>YOUR own Vantage account</strong>, with transparent Weekly & Monthly Adherence Reports.",
+        vc_cta: "Copy Free on Vantage Copy Trading →",
+        vc_ib_cta: "Need a Vantage RAW ECN Account? Open via Official Partner Link ↗",
+        vc_alt_mql: 'Already trade on another MT5 broker? <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="text-slate-400 underline hover:text-emerald-300 transition">Mirror via MQL5 Signals ↗</a>',
         price_tag: "INTRODUCTORY LAUNCH TIER",
+        mql_perf: "0% Profit Sharing · Flat Monthly Subscription on Any MT5 Broker",
         price_mo: "/ month",
         price_sub: "Launch pricing while building our first verified subscriber base. Scheduled adjustments to <strong>$39/mo</strong> (at 25+ subscribers) and <strong>$49/mo</strong> (at 12+ months live track record).",
         tier1_lbl: "Phase 1 (Launch · 0–25 subscribers)",
@@ -1418,7 +1601,8 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         faq2_q: "Do the charts on this page come from real MetaTrader 5 backtests?",
         faq2_a: "Yes. Both the 6 individual engine curves and the consolidated ecosystem curve are rendered directly from official MT5 Strategy Tester trade logs run in Every Tick Based on Real Ticks mode (Vantage Markets RAW ECN real tick history, 2022–2026, 50 ms latency, real spreads & $6/lot commissions).",
         faq3_q: "Do I send my capital to QuantShield?",
-        faq3_a: "No. Copying runs natively via MetaQuotes MQL5 Signals. Your funds remain 100% under your custody at your own broker, and you can withdraw or disconnect anytime.",
+        faq3_a_vc: "No. Copying runs natively via Vantage Copy Trading. Your funds remain 100% under your custody in your own broker account, and you can withdraw or disconnect anytime.",
+        faq3_a_mql: "No. Copying runs natively via MetaQuotes MQL5 Signals. Your funds remain 100% under your custody at your own broker, and you can withdraw or disconnect anytime.",
         faq4_q: "How do you handle losing months?",
         faq4_a: "Losing months are a mathematical reality in any honest strategy (15 out of 60 months in our 5-year audit). We never disable rules or widen stops, and publish weekly and monthly adherence reports for complete clarity.",
         ft_sub: "Institutional Multi-Asset Quantitative Ecosystem · Developed by Tiago Donega",
@@ -1432,11 +1616,14 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         nav_calc: "Calculadora",
         nav_live: "Ao Vivo & 3 Passos",
         nav_ai: "Audite na IA",
-        nav_cta: "Assinar no MQL5",
+        nav_cta_vc: "Copiar Grátis ($0/mês)",
+        nav_cta_mql: "Assinar no MQL5",
         hero_badge: "6 MOTORES · 5 MERCADOS · STOP FIXO 1,50% · ZERO MARTINGALE · ZERO PERNOITE",
         hero_title: 'Ecossistema Quantitativo 100% Automatizado.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Zero Martingale. Zero Grid. Zero Exposição Noturna.</span>',
-        hero_sub: 'Copy Trading 100% automático baseado em estratégias clássicas e gestão de risco matemática. O <strong>QuantShield MultCore</strong> integra 6 motores independentes em Nasdaq, DAX, Ouro, Bitcoin e USDCAD — validado em 5 anos de ticks reais no MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, latência de 50 ms) e estruturado para copy trading verificado em conta real via Vantage Copy Trading, MQL5 Signals e Myfxbook.',
-        hero_cta_primary: "Ver Sinal Oficial no MQL5 →",
+        hero_sub_vc: 'Copy Trading 100% automático baseado em estratégias clássicas e gestão de risco matemática. O <strong>QuantShield MultCore</strong> integra 6 motores independentes em Nasdaq, DAX, Ouro, Bitcoin e USDCAD — validado em 5 anos de ticks reais no MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, latência de 50 ms) e disponível para <strong>Copy Trading nativo a $0/mês</strong> na Vantage Markets com auditoria Myfxbook.',
+        hero_sub_mql: 'Copy Trading 100% automático baseado em estratégias clássicas e gestão de risco matemática. O <strong>QuantShield MultCore</strong> integra 6 motores independentes em Nasdaq, DAX, Ouro, Bitcoin e USDCAD — validado em 5 anos de ticks reais no MetaTrader 5 (<em>Every Tick Based on Real Ticks</em>, latência de 50 ms) e estruturado para copy trading verificado em conta real via MQL5 Signals e Myfxbook.',
+        hero_cta_vc: "Copiar Grátis na Vantage ($0/mês) →",
+        hero_cta_mql: "Ver Sinal Oficial no MQL5 →",
         hero_cta_secondary: "Baixar Auditoria (PDF + CSV) ↓",
         kpi1_val: "5 / 5",
         kpi1_title: "Anos Positivos",
@@ -1457,7 +1644,8 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         chk5: "<strong>Blindagem Contra Eventos Extremos:</strong> Stop Loss técnico obrigatório no servidor, trava de spread máximo e calendário de feriados EUA/UE.",
         chk6: "<strong>Consistência em 5 Anos (2022–2026):</strong> 5/5 anos positivos (menor ano: +108,2%), 10/10 semestres positivos e 75,0% dos meses no verde.",
         chk7: "<strong>Matemática de Nível Institucional (3 Testes Mundiais):</strong> 3.788 trades reais aprovados na régua dos maiores fundos globais — t-stat 6,65, Sharpe Trimestral 2,60 e Monte Carlo 10.000 anos (99,66% de anos positivos).",
-        chk8: "<strong>Comunidade Oficial no MQL5 & Governança:</strong> acesso direto ao Canal Oficial da Comunidade MQL5 e à aba News do sinal com Relatórios Semanais e Mensais de aderência ao código e aos resultados estatísticos.",
+        chk8_vc: "<strong>Governança Semanal e Mensal:</strong> relatórios transparentes publicados toda semana e fim de mês comprovando 100% de aderência ao código congelado e à estatística de 5 anos.",
+        chk8_mql: "<strong>Comunidade Oficial no MQL5 & Governança:</strong> acesso direto ao Canal Oficial da Comunidade MQL5 e à aba News do sinal com Relatórios Semanais e Mensais de aderência ao código e aos resultados estatísticos.",
         trap_tag: "FEITO PARA DURAR · ENGENHARIA ANTI-QUEBRA",
         trap_title: "5 Barras Verdes de Confiabilidade vs. A Armadilha do Grid/Martingale",
         trap_sub: "A maioria dos sinais no topo das vitrines fabrica curvas retas por alguns meses usando Grid ou Martingale escondido — até zerar a conta dos assinantes no primeiro movimento extremo. O QuantShield MultCore foi desenhado na direção oposta.",
@@ -1493,7 +1681,8 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         r4_3_good: '<strong class="text-emerald-400">Solução QuantShield:</strong> Código imutável + Relatórios Semanais e Mensais de Aderência confirmando 100% de fidelidade à estratégia auditada.',
         r4_4_bad: "Risco 4 · Promessa sem lastro",
         r4_4_q: "Falar bem do próprio robô sem abrir os dados reais.",
-        r4_4_good: '<strong class="text-emerald-400">Solução QuantShield:</strong> Auditoria Dupla — pacote de 5 anos aberto para validação na sua própria IA + conta real imutável no MQL5 Signals e Myfxbook.',
+        r4_4_good_vc: '<strong class="text-emerald-400">Solução QuantShield:</strong> Auditoria Dupla — pacote de 5 anos aberto para validação na sua própria IA + conta real imutável no Vantage Copy Trading e Myfxbook.',
+        r4_4_good_mql: '<strong class="text-emerald-400">Solução QuantShield:</strong> Auditoria Dupla — pacote de 5 anos aberto para validação na sua própria IA + conta real imutável no MQL5 Signals e Myfxbook.',
         arch_tag: "ARQUITETURA DO ECOSSISTEMA · 6 MOTORES EM 2 REGIMES",
         arch_title: "Estratégias Clássicas e Atemporais — Cada Motor Auditado Individualmente",
         arch_note: 'Nada de caixa-preta frágil ou promessa de "IA mágica". Combinamos módulos independentes de Tendência/Rompimento com módulos de Reversão/Liquidez. Abaixo estão as curvas reais de 5 anos (2022–2026) geradas a partir dos logs oficiais do MT5 Strategy Tester (Ticks Reais · 50 ms) para cada um dos 6 robôs.',
@@ -1588,9 +1777,11 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         calc_o4: "Risco Máximo por Trade (SL 1,50%)",
         calc_o4_sub: "Stop Loss fixo no servidor · Zero Martingale",
         calc_disc: '<strong class="text-amber-300">AVISO DE LUCRO BRUTO:</strong> As projeções representam <strong>retorno bruto auditado</strong> baseado na média mensal de 5 anos em ticks reais no MT5 (+12,74%/mês) e <strong>não</strong> descontam comissões da corretora, variação de spread, slippage adicional ao vivo, taxa de assinatura, VPS ou impostos (IR). Cada investidor deve deduzir seus próprios custos operacionais e tributários. Os retornos mensais oscilam (incluindo meses negativos) e resultados passados não garantem lucros futuros.',
-        live_tag: "COMUNIDADE OFICIAL MQL5 · GOVERNANÇA & CANAL",
+        live_tag_vc: "ACOMPANHAMENTO EM CONTA REAL · GOVERNANÇA",
+        live_tag_mql: "COMUNIDADE OFICIAL MQL5 · GOVERNANÇA & CANAL",
         live_title: "Relatórios Semanais e Mensais de Aderência",
-        live_sub: 'Assinantes recebem acesso direto dentro da <strong class="text-slate-200">Comunidade Oficial no MQL5 (Canal MQL5 & Aba News do Sinal)</strong>, onde os Relatórios Semanais e Mensais de Aderência são entregues diretamente no próprio MQL5/MT5 — sem precisar de aplicativos externos.',
+        live_sub_vc: 'Toda sexta-feira e fechamento de mês publicamos <strong class="text-slate-200">Relatórios Semanais e Mensais de Aderência</strong> conciliando a execução real na Vantage Markets RAW ECN com o código congelado e a distribuição histórica de 5 anos.',
+        live_sub_mql: 'Assinantes recebem acesso direto dentro da <strong class="text-slate-200">Comunidade Oficial no MQL5 (Canal MQL5 & Aba News do Sinal)</strong>, onde os Relatórios Semanais e Mensais de Aderência são entregues diretamente no próprio MQL5/MT5 — sem precisar de aplicativos externos.',
         badge_vantage: "Vantage Copy ($0/mês) ↗",
         badge_mql5: "MQL5 Signals (Conta Real) ↗",
         badge_myfx: "Myfxbook Verificado ↗",
@@ -1600,21 +1791,31 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         gov2_d: "Confirmação auditável de que os 6 motores executaram fielmente o código original em VPS dedicada 24/7, sem alteração de parâmetros e sem intervenção manual.",
         gov3_t: "Selo de Aderência Estatística",
         gov3_d: "Enquadramento do resultado atual na distribuição de 5 anos — deixando claro quando uma semana negativa está 100% dentro da variância esperada para manter a disciplina.",
-        st_tag: "100% NA NUVEM · SEM DEIXAR SEU PC LIGADO",
+        st_tag_vc: "100% NA NUVEM NATIVA · ZERO VPS · $0/MÊS",
+        st_tag_mql: "100% NA NUVEM · SEM DEIXAR SEU PC LIGADO",
         st_title: "Como Ativar a Cópia Automática em 3 Passos",
         st1_k: "PASSO 01",
-        st1_t: "Assine Direto no MQL5",
-        st1_d: "Clique abaixo para abrir a página oficial do <strong>QuantShield MultCore</strong> direto no MQL5 Signals e garantir sua assinatura — sem precisar procurar em listas.",
-        st1_btn: "Assinar no MQL5 Agora →",
+        st1_vc_t: "Abra Sua Conta na Vantage",
+        st1_vc_d: "Crie ou deposite na sua conta <strong>Vantage Markets</strong> pelo nosso link oficial de parceiro (a partir de <strong>$50+</strong>), com zero mensalidade.",
+        st1_vc_btn: "Abrir Conta Vantage ↗",
+        st2_vc_t: "Escolha QuantShield MultCore",
+        st2_vc_d: "Abra a aba <strong>Copy Trading</strong> no App da Vantage, selecione <strong>QuantShield MultCore</strong> e defina o valor que deseja alocar.",
+        st2_vc_btn: "Abrir Estratégia no Vantage Copy ↗",
+        st3_vc_t: "Cópia 24/5 Sem Precisar de VPS",
+        st3_vc_d: "Sua conta espelha os 6 motores direto no servidor da Vantage com celular e PC desligados — <strong>$0/mês fixo</strong>, pagando taxa de performance (Linha d'Água) apenas sobre lucro novo.",
+        st1_mql_t: "Assine Direto no MQL5",
+        st1_mql_d: "Clique abaixo para abrir a página oficial do <strong>QuantShield MultCore</strong> direto no MQL5 Signals e garantir sua assinatura — sem precisar procurar em listas.",
+        st1_mql_btn: "Assinar no MQL5 Agora →",
         st2_k: "PASSO 02",
-        st2_t: "Conecte sua Conta MT5",
-        st2_d: "Conecte sua conta MT5 Raw Spread / ECN em modo Hedging (recomendado: Vantage Markets RAW ECN, alavancagem 1:500) no MetaTrader 5 e defina seu risco proporcional.",
+        st2_mql_t: "Conecte sua Conta MT5",
+        st2_mql_d: "Conecte sua conta MT5 Raw Spread / ECN em modo Hedging (alavancagem 1:500 recomendada) no MetaTrader 5 e defina seu risco proporcional.",
         st3_k: "PASSO 03",
-        st3_t: "Ative a MQL5 VPS em 1 Clique",
-        st3_d: "No próprio MT5, clique em <em>Migrar para a VPS</em> (ou use a VPS da sua corretora). Sua conta passa a copiar 24/5 na nuvem, mesmo com o PC desligado.",
+        st3_mql_t: "Ative a MQL5 VPS em 1 Clique",
+        st3_mql_d: "No próprio MT5, clique em <em>Migrar para a VPS</em>. Sua conta passa a copiar 24/5 na nuvem automaticamente, mesmo com o PC desligado.",
         ai_tag: "NÃO ACREDITE SÓ NA NOSSA PALAVRA · TRANSPARÊNCIA EM 2 CAMADAS",
         ai_title: "Audite o QuantShield MultCore na Sua Própria Inteligência Artificial",
-        ai_sub: "<strong>Camada 1 (Auditoria Matemática Aberta):</strong> baixe tanto o nosso <strong>Dossiê de Auditoria em PDF</strong> quanto o <strong>arquivo CSV completo com os 3.788 trades</strong> (2022–2026), suba os dois juntos no ChatGPT, Gemini, Claude ou Copilot e cole o prompt abaixo.<br/><strong>Camada 2 (Prova Imutável em Tempo Real):</strong> acompanhe a conta real conectada direto ao servidor da corretora via MQL5 Signals e Myfxbook Verificado.",
+        ai_sub_vc: "<strong>Camada 1 (Auditoria Matemática Aberta):</strong> baixe tanto o nosso <strong>Dossiê de Auditoria em PDF</strong> quanto o <strong>arquivo CSV completo com os 3.788 trades</strong> (2022–2026), suba os dois juntos no ChatGPT, Gemini, Claude ou Copilot e cole o prompt abaixo.<br/><strong>Camada 2 (Prova Imutável em Tempo Real):</strong> acompanhe a conta real conectada direto ao servidor da corretora via Vantage Copy Trading e Myfxbook Verificado.",
+        ai_sub_mql: "<strong>Camada 1 (Auditoria Matemática Aberta):</strong> baixe tanto o nosso <strong>Dossiê de Auditoria em PDF</strong> quanto o <strong>arquivo CSV completo com os 3.788 trades</strong> (2022–2026), suba os dois juntos no ChatGPT, Gemini, Claude ou Copilot e cole o prompt abaixo.<br/><strong>Camada 2 (Prova Imutável em Tempo Real):</strong> acompanhe a conta real conectada direto ao servidor da corretora via MQL5 Signals e Myfxbook Verificado.",
         ai_prompt_hdr: "PROMPT DE AUDITORIA INSTITUCIONAL (COPIE E COLE NA SUA IA)",
         ai_btn_pdf: "Baixar Dossiê de Auditoria (PDF) ↓",
         ai_btn_csv: "Baixar Log dos 3.788 Trades (CSV) ↓",
@@ -1625,11 +1826,30 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         req_for: "<strong>É para você se:</strong> você busca capturar ganhos consistentes no curto prazo enquanto protege e escala esse capital no longo prazo, entende o valor de um sistema que se mantém sólido ao longo dos anos, exige um ecossistema 100% automatizado sem risco de erro ou interferência humana, quer uma estrutura à prova do tempo, instabilidades globais e quebras da bolsa, e domina o poder real dos juros compostos multiplicando o seu capital.",
         req_not: "<strong>NÃO é para você se:</strong> você procura falsas promessas de lucro garantido todo mês, quer ficar rico em 30 dias para ver a conta quebrar nos meses seguintes, mexe manualmente nas ordens ou entra em pânico e cancela no primeiro mês negativo dentro da estatística — ignorando os resultados positivos reais e comprovados do sistema.",
         spec_hdr: "Especificações Técnicas para Cópia 100% Fiel",
-        req1: '• <strong>Corretora e Conta:</strong> ECN / Raw Spread, Hedging (<a href="https://www.vantagemarkets.com/" target="_blank" rel="noopener noreferrer" data-vantage-ib class="text-emerald-400 underline hover:text-emerald-300">Vantage Markets RAW ECN MT5</a> recomendada).',
+        req1_vc: '• <strong>Corretora e Execução:</strong> <a href="https://www.vantagemarkets.com/" target="_blank" rel="noopener noreferrer" data-vantage-ib class="text-amber-300 underline hover:text-amber-200">Vantage Markets RAW ECN (MT5 Hedging)</a> — paridade exata no mesmo servidor.',
+        req1_mql: "• <strong>Corretora e Conta:</strong> Qualquer corretora MT5 Raw Spread / ECN Hedging com spreads competitivos em índices e ouro.",
         req2: "• <strong>Alavancagem:</strong> 1:500 recomendada (mantém baixa carga de margem em operações simultâneas).",
-        req3: "• <strong>Capital Mínimo Recomendado:</strong> a partir de $1.200 no MQL5 Signals (ou a partir de $50 no Copy Trading nativo da Vantage, sem mensalidade).",
-        req4: "• <strong>VPS:</strong> MQL5 VPS integrada ou VPS Windows de baixa latência 24/5.",
+        req3_vc: "• <strong>Capital Inicial:</strong> A partir de <strong>$50+</strong> no Copy Trading nativo da Vantage com <strong>$0/mês</strong> de mensalidade.",
+        req3_mql: "• <strong>Capital Mínimo Recomendado:</strong> a partir de $1.200 para paridade proporcional de lote nos 6 motores.",
+        req4_vc: "• <strong>VPS:</strong> Zero VPS necessária — roda 100% nativamente na nuvem do App da Vantage.",
+        req4_mql: "• <strong>VPS:</strong> MQL5 VPS integrada (1 clique) ou VPS Windows de baixa latência 24/5.",
+        vc_tag: "SEM MENSALIDADE · A PARTIR DE $50",
+        vc_perf: "25%–30% Profit Sharing (Linha d'Água · Pague Só Sobre Lucro Novo)",
+        vc_sub: "Espelhe todos os 6 motores do QuantShield MultCore nativamente pelo <strong>App da Vantage</strong>, com zero mensalidade, zero custo de VPS e execução RAW ECN no mesmo servidor a partir de <strong>$50+</strong>.",
+        vc_f1_k: "Mensalidade & VPS",
+        vc_f1_v: "$0 / mês (Nuvem Integrada)",
+        vc_f2_k: "Capital Mínimo",
+        vc_f2_v: "A partir de $50+",
+        vc_f3_k: "Execução & Paridade",
+        vc_f3_v: "100% Nativa no Servidor Vantage",
+        vc_f4_k: "Modelo de Taxa",
+        vc_f4_v: "Somente Linha d'Água (HWM)",
+        vc_community: "Copy trading 100% não-custodial — seu capital permanece na <strong>SUA própria conta Vantage</strong>, com Relatórios Semanais e Mensais de Aderência.",
+        vc_cta: "Copiar Grátis no Vantage Copy Trading →",
+        vc_ib_cta: "Ainda não tem conta Vantage RAW ECN? Abrir pelo Link Oficial ↗",
+        vc_alt_mql: 'Já opera em outra corretora MT5? <a href="https://www.mql5.com/en/signals" target="_blank" rel="noopener noreferrer" data-mql5-link class="text-slate-400 underline hover:text-emerald-300 transition">Espelhar via MQL5 Signals ↗</a>',
         price_tag: "FAIXA INTRODUTÓRIA DE LANÇAMENTO",
+        mql_perf: "0% Taxa de Performance · Assinatura Mensal Fixa em Qualquer MT5",
         price_mo: "/ mês",
         price_sub: "Valor de lançamento durante a formação da primeira base verificada de assinantes. Reajustes programados para <strong>$39/mês</strong> (após 25 assinantes) e <strong>$49/mês</strong> (após 12 meses de histórico ao vivo).",
         tier1_lbl: "Fase 1 (Lançamento · 0–25 assinantes)",
@@ -1647,7 +1867,8 @@ Com base estritamente nos números recalculados do CSV anexo e na arquitetura de
         faq2_q: "Os gráficos desta página vêm de backtests reais do MetaTrader 5?",
         faq2_a: "Sim. Tanto as 6 curvas individuais quanto a curva consolidada do ecossistema são renderizadas diretamente dos logs de operações executadas no MT5 Strategy Tester no modo Every Tick Based on Real Ticks (histórico tick a tick da Vantage Markets RAW ECN, 2022–2026, com latência de 50 ms, spreads e comissões reais de $6/lote).",
         faq3_q: "Preciso enviar meu dinheiro para o QuantShield?",
-        faq3_a: "Não. A cópia funciona de forma nativa pelo MQL5 Signals da MetaQuotes. Seu dinheiro permanece 100% na sua própria conta na corretora, sob seu controle total para sacar ou desconectar quando desejar.",
+        faq3_a_vc: "Não. A cópia funciona de forma nativa pelo Vantage Copy Trading. Seu dinheiro permanece 100% na sua própria conta na corretora, sob seu controle total para sacar ou desconectar quando desejar.",
+        faq3_a_mql: "Não. A cópia funciona de forma nativa pelo MQL5 Signals da MetaQuotes. Seu dinheiro permanece 100% na sua própria conta na corretora, sob seu controle total para sacar ou desconectar quando desejar.",
         faq4_q: "Como vocês lidam com meses negativos?",
         faq4_a: "Meses negativos fazem parte da matemática de qualquer estratégia honesta (15 de 60 meses na auditoria de 5 anos). Nunca alteramos regras nem alargamos stops, e enviamos relatórios semanais e mensais de aderência para manter total clareza estatística.",
         ft_sub: "Ecossistema Quantitativo Multiativo · Desenvolvido por Tiago Donega",
